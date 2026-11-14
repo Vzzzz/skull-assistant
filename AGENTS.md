@@ -16,7 +16,7 @@
 |---|---|---|
 | **Исследователь** («ядро») | сессия планирования: архитектура, разбор публикаций, docs, постановка задач, приёмка результатов, подготовка статей | `docs/agents/RESEARCHER.md` |
 | **Исполнитель** | сессия в WSL (VS Code + агент): код, отладка, замеры по задачам из `docs/TASKS.md` | `docs/agents/EXECUTOR.md` |
-| **Ревьюер** | отдельная сессия после вехи или ~10 карточек: читает прод-код диапазона коммитов, сверяет с правилами и решениями, пишет `docs/REVIEWS.md`; код не правит, задач не ставит | `docs/agents/REVIEWER.md` |
+| **Ревьюер** | отдельная сессия после вехи или ~10 карточек: читает прод-код диапазона коммитов, сверяет с правилами и решениями, пишет `docs/REVIEWS.md` (файл создаёт первое ревью); код не правит, задач не ставит | `docs/agents/REVIEWER.md` |
 
 Если роль не названа: дали задачу T-NNN или просят править код — исполнитель; обсуждают план, публикации, решения — исследователь. Сомневаешься — спроси одним вопросом.
 
@@ -40,7 +40,7 @@ core/              общий код; диспетчер появится в M8
 deploy/systemd/    skull.target + юниты (@REPO@), install.sh, drop-in ollama; deploy/stand/ — запуск стенда из Git Bash; fetch_models.sh — кандидаты
 research/          bench/ (замеры), eval/ (оценочный набор, CTX-1), memory/ (прототип памяти и роутера), tts/ — ничего отсюда не запускается юнитом; results/ — CSV/JSON + сводки .md
 docs/              JOURNAL (журнал сессий), TASKS (очередь), OPEN_QUESTIONS (открытые вопросы), ROADMAP, DECISION_LOG, MEMORY_BUDGET,
-                   PUBLICATIONS, ISSUES, UX_BACKLOG, TTS_TRACK, AMBIENT_MODE, COGNITION_4B, MEMORY_TRACK, JETSON_BRINGUP, roadmap-v1; agents/ — онбординг ролей
+                   PUBLICATIONS, ISSUES, UX_BACKLOG, TTS_TRACK, AMBIENT_MODE, COGNITION_4B, MEMORY_TRACK, JETSON_BRINGUP, roadmap-v1; agents/ — онбординг ролей; archive/ — закрытые задачи и старые записи журнала (читать только по ссылке)
 persona/           system_prompt.md; dataset/ приватный (не в git)
 models/            веса (не в git) + README с источниками
 ```
