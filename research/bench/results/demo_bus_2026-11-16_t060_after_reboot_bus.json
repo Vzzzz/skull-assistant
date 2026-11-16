@@ -1,0 +1,1746 @@
+[
+{
+"t": 1794833529.359,
+"s": "events:mode",
+"f": {
+"id": "cfa2c17f",
+"from": "A",
+"to": "B",
+"phase": "begin",
+"service": "",
+"t_ms": "0",
+"ts": "1794833529.359",
+"reason": "manual",
+"rollback": "0"
+}
+},
+{
+"t": 1794833529.399,
+"s": "events:mode",
+"f": {
+"id": "cfa2c17f",
+"from": "A",
+"to": "B",
+"phase": "save",
+"service": "brain",
+"t_ms": "41",
+"ts": "1794833529.400",
+"dt_ms": "9",
+"file": "A-a879564a1b28.bin"
+}
+},
+{
+"t": 1794833529.357,
+"s": "cmd:mode",
+"f": {
+"mode": "B",
+"reason": "manual",
+"id": "cfa2c17f"
+}
+},
+{
+"t": 1794833530.243,
+"s": "events:mode",
+"f": {
+"id": "cfa2c17f",
+"from": "A",
+"to": "B",
+"phase": "stop",
+"service": "brain",
+"t_ms": "884",
+"ts": "1794833530.243",
+"dt_ms": "843",
+"unit": "skull-llm"
+}
+},
+{
+"t": 1794833530.248,
+"s": "events:mode",
+"f": {
+"id": "cfa2c17f",
+"from": "A",
+"to": "B",
+"phase": "stop",
+"service": "vision",
+"t_ms": "889",
+"ts": "1794833530.248",
+"dt_ms": "4",
+"unit": "skull-vision"
+}
+},
+{
+"t": 1794833530.249,
+"s": "events:mode",
+"f": {
+"id": "cfa2c17f",
+"from": "A",
+"to": "B",
+"phase": "switch",
+"service": "",
+"t_ms": "890",
+"ts": "1794833530.249"
+}
+},
+{
+"t": 1794833530.293,
+"s": "events:mode",
+"f": {
+"id": "cfa2c17f",
+"from": "A",
+"to": "B",
+"phase": "start",
+"service": "brain",
+"t_ms": "934",
+"ts": "1794833530.293",
+"dt_ms": "40"
+}
+},
+{
+"t": 1794833552.524,
+"s": "events:mode",
+"f": {
+"id": "cfa2c17f",
+"from": "A",
+"to": "B",
+"phase": "health",
+"service": "brain",
+"t_ms": "23165",
+"ts": "1794833552.524",
+"dt_ms": "22271",
+"budget_s": "10",
+"over": "1"
+}
+},
+{
+"t": 1794833552.526,
+"s": "events:mode",
+"f": {
+"id": "cfa2c17f",
+"from": "A",
+"to": "B",
+"phase": "restore_skipped",
+"service": "brain",
+"t_ms": "23167",
+"ts": "1794833552.526",
+"reason": "history changed"
+}
+},
+{
+"t": 1794833552.545,
+"s": "events:mode",
+"f": {
+"id": "cfa2c17f",
+"from": "A",
+"to": "B",
+"phase": "done",
+"service": "",
+"t_ms": "23186",
+"ts": "1794833552.545"
+}
+},
+{
+"t": 1794833552.791,
+"s": "cmd:mode",
+"f": {
+"mode": "A",
+"reason": "manual",
+"id": "6f887b9e"
+}
+},
+{
+"t": 1794833552.793,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "begin",
+"service": "",
+"t_ms": "0",
+"ts": "1794833552.793",
+"reason": "manual",
+"rollback": "0"
+}
+},
+{
+"t": 1794833552.833,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "save",
+"service": "brain",
+"t_ms": "40",
+"ts": "1794833552.833",
+"dt_ms": "4",
+"file": "B-a879564a1b28.bin"
+}
+},
+{
+"t": 1794833553.58,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "stop",
+"service": "brain",
+"t_ms": "787",
+"ts": "1794833553.580",
+"dt_ms": "747",
+"unit": "skull-llm"
+}
+},
+{
+"t": 1794833553.581,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "switch",
+"service": "",
+"t_ms": "788",
+"ts": "1794833553.581"
+}
+},
+{
+"t": 1794833553.618,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "start",
+"service": "brain",
+"t_ms": "825",
+"ts": "1794833553.618",
+"dt_ms": "33"
+}
+},
+{
+"t": 1794833560.935,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "health",
+"service": "brain",
+"t_ms": "8142",
+"ts": "1794833560.935",
+"dt_ms": "7350",
+"budget_s": "7",
+"over": "1"
+}
+},
+{
+"t": 1794833560.941,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "restore",
+"service": "brain",
+"t_ms": "8148",
+"ts": "1794833560.941",
+"dt_ms": "4",
+"file": "A-a879564a1b28.bin"
+}
+},
+{
+"t": 1794833560.994,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "start",
+"service": "vision",
+"t_ms": "8201",
+"ts": "1794833560.994",
+"dt_ms": "32"
+}
+},
+{
+"t": 1794833561.003,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "health",
+"service": "vision",
+"t_ms": "8210",
+"ts": "1794833561.003",
+"dt_ms": "41",
+"budget_s": "1",
+"over": "0"
+}
+},
+{
+"t": 1794833561.003,
+"s": "events:mode",
+"f": {
+"id": "6f887b9e",
+"from": "B",
+"to": "A",
+"phase": "done",
+"service": "",
+"t_ms": "8211",
+"ts": "1794833561.004"
+}
+},
+{
+"t": 1794833561.084,
+"s": "events:transcript",
+"f": {
+"text": "/reset"
+}
+},
+{
+"t": 1794833563.731,
+"s": "events:transcript",
+"f": {
+"text": "Костян, ты тут?",
+"lang": "ru",
+"ts": "1794833563.731",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "1.20",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833564.326,
+"s": "events:ambient",
+"f": {
+"text": "Костян, ты тут?",
+"decision": "respond",
+"why": "name",
+"state": "idle",
+"ts": "1794833563.731",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833564.457,
+"s": "events:reply",
+"f": {
+"text": "Да.",
+"reply_id": "37eb8c1b1b9b",
+"seq": "0",
+"final": "0",
+"ts": "1794833563.731"
+}
+},
+{
+"t": 1794833564.802,
+"s": "events:reply",
+"f": {
+"text": "Стою.",
+"reply_id": "37eb8c1b1b9b",
+"seq": "1",
+"final": "1",
+"ts": "1794833563.731",
+"meta": "{\"turn\": 1, \"window_turns\": 0, \"prompt_tokens\": 585, \"completion_tokens\": 6, \"calc\": null, \"net\": null, \"ttft_s\": 0.035, \"tok_s\": 38.8, \"finish_reason\": \"stop\", \"wall_s\": 1.07, \"max_tokens\": 200, \"reply\": \"Да. Стою.\", \"sentences\": 2, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"command\", \"raw\": \"Command\", \"probs\": {\"command\": 0.841, \"chat\": 0.148, \"memory\": 0.001}, \"s\": 0.592}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833566.417,
+"s": "events:transcript",
+"f": {
+"text": "Чем занят?",
+"lang": "ru",
+"ts": "1794833566.418",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "0.90",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833566.671,
+"s": "events:ambient",
+"f": {
+"text": "Чем занят?",
+"decision": "respond",
+"why": "question",
+"state": "engaged",
+"ts": "1794833566.418",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833566.829,
+"s": "events:reply",
+"f": {
+"text": "Наблюдаю.",
+"reply_id": "1d225763ba35",
+"seq": "0",
+"final": "0",
+"ts": "1794833566.418"
+}
+},
+{
+"t": 1794833567.053,
+"s": "events:reply",
+"f": {
+"text": "Ты, кажется, всё ещё здесь.",
+"reply_id": "1d225763ba35",
+"seq": "1",
+"final": "1",
+"ts": "1794833566.418",
+"meta": "{\"turn\": 2, \"window_turns\": 1, \"prompt_tokens\": 604, \"completion_tokens\": 14, \"calc\": null, \"net\": null, \"ttft_s\": 0.045, \"tok_s\": 47.5, \"finish_reason\": \"stop\", \"wall_s\": 0.63, \"max_tokens\": 300, \"reply\": \"Наблюдаю. Ты, кажется, всё ещё здесь.\", \"sentences\": 2, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.987, \"world\": 0.002}, \"s\": 0.25}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833568.674,
+"s": "events:transcript",
+"f": {
+"text": "…и вот тогда, говорит он, мы и поняли, что рынок перегрет, а инвесторы просто не замечают сигналов",
+"lang": "ru",
+"ts": "1794833568.675",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "5.50",
+"speaker": "other",
+"spk_score": "0.08",
+"bcast": "1"
+}
+},
+{
+"t": 1794833568.795,
+"s": "events:ambient",
+"f": {
+"text": "…и вот тогда, говорит он, мы и поняли, что рынок перегрет, а инвесторы просто не замечают сигналов",
+"decision": "silent",
+"why": "other voice",
+"state": "engaged",
+"ts": "1794833568.675",
+"speaker": "other",
+"spk_raw": "other",
+"spk_score": "0.08",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "1",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833570.411,
+"s": "events:transcript",
+"f": {
+"text": "Знаете, в девяностые всё было иначе, никто не думал о долгосрочных последствиях",
+"lang": "ru",
+"ts": "1794833570.411",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "4.80",
+"speaker": "other",
+"spk_score": "0.08",
+"bcast": "1"
+}
+},
+{
+"t": 1794833570.473,
+"s": "events:ambient",
+"f": {
+"text": "Знаете, в девяностые всё было иначе, никто не думал о долгосрочных последствиях",
+"decision": "silent",
+"why": "other voice",
+"state": "engaged",
+"ts": "1794833570.411",
+"speaker": "other",
+"spk_raw": "other",
+"spk_score": "0.08",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "1",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833588.068,
+"s": "events:tts",
+"f": {
+"reply_id": "37eb8c1b1b9b",
+"phase": "first_audio",
+"t": "1794833588.068",
+"ts": "1794833563.731"
+}
+},
+{
+"t": 1794833588.999,
+"s": "events:tts",
+"f": {
+"reply_id": "37eb8c1b1b9b",
+"phase": "end",
+"t": "1794833589.312",
+"ts": "1794833563.731"
+}
+},
+{
+"t": 1794833588.999,
+"s": "events:tts",
+"f": {
+"reply_id": "1d225763ba35",
+"phase": "first_audio",
+"t": "1794833589.000",
+"ts": "1794833566.418"
+}
+},
+{
+"t": 1794833597.53,
+"s": "events:transcript",
+"f": {
+"text": "так, это надо переделать",
+"lang": "ru",
+"ts": "1794833597.531",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "1.60",
+"speaker": "uncertain",
+"spk_score": "0.38"
+}
+},
+{
+"t": 1794833597.831,
+"s": "events:ambient",
+"f": {
+"text": "так, это надо переделать",
+"decision": "silent",
+"why": "uncertain voice",
+"state": "idle",
+"ts": "1794833597.531",
+"speaker": "uncertain",
+"spk_raw": "uncertain",
+"spk_score": "0.38",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833599.468,
+"s": "events:transcript",
+"f": {
+"text": "Костян, я купил синий чайник, он свистит громче старого",
+"lang": "ru",
+"ts": "1794833599.468",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "3.10",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833599.631,
+"s": "events:ambient",
+"f": {
+"text": "Костян, я купил синий чайник, он свистит громче старого",
+"decision": "respond",
+"why": "name",
+"state": "idle",
+"ts": "1794833599.468",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833599.858,
+"s": "events:reply",
+"f": {
+"text": "Свистит.",
+"reply_id": "5afdf1b2aff6",
+"seq": "0",
+"final": "0",
+"ts": "1794833599.468"
+}
+},
+{
+"t": 1794833599.977,
+"s": "events:reply",
+"f": {
+"text": "Значит, он работает.",
+"reply_id": "5afdf1b2aff6",
+"seq": "1",
+"final": "0",
+"ts": "1794833599.468"
+}
+},
+{
+"t": 1794833600.312,
+"s": "events:reply",
+"f": {
+"text": "Надеюсь, ты не собираешься его ломать.",
+"reply_id": "5afdf1b2aff6",
+"seq": "2",
+"final": "1",
+"ts": "1794833599.468",
+"meta": "{\"turn\": 3, \"window_turns\": 2, \"prompt_tokens\": 647, \"completion_tokens\": 24, \"calc\": null, \"net\": null, \"ttft_s\": 0.13, \"tok_s\": 54.5, \"finish_reason\": \"stop\", \"wall_s\": 0.84, \"max_tokens\": 300, \"reply\": \"Свистит. Значит, он работает. Надеюсь, ты не собираешься его ломать.\", \"sentences\": 3, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.998, \"memory\": 0.0}, \"s\": 0.16}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833601.964,
+"s": "events:transcript",
+"f": {
+"text": "Ладно, а что ты думаешь про понедельники?",
+"lang": "ru",
+"ts": "1794833601.965",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "2.00",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833602.096,
+"s": "events:ambient",
+"f": {
+"text": "Ладно, а что ты думаешь про понедельники?",
+"decision": "respond",
+"why": "question",
+"state": "engaged",
+"ts": "1794833601.965",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833602.34,
+"s": "events:reply",
+"f": {
+"text": "Понедельники — это просто начало очередного цикла.",
+"reply_id": "a0b35609cbe9",
+"seq": "0",
+"final": "0",
+"ts": "1794833601.965"
+}
+},
+{
+"t": 1794833602.908,
+"s": "events:reply",
+"f": {
+"text": "Ничего особенного.",
+"reply_id": "a0b35609cbe9",
+"seq": "1",
+"final": "1",
+"ts": "1794833601.965",
+"meta": "{\"turn\": 4, \"window_turns\": 3, \"prompt_tokens\": 693, \"completion_tokens\": 18, \"calc\": null, \"net\": null, \"ttft_s\": 0.035, \"tok_s\": 57.2, \"finish_reason\": \"stop\", \"wall_s\": 0.94, \"max_tokens\": 300, \"reply\": \"Понедельники — это просто начало очередного цикла. Ничего особенного.\", \"sentences\": 2, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.994}, \"s\": 0.128}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833604.525,
+"s": "events:transcript",
+"f": {
+"text": "Как тебе моя футболка?",
+"lang": "ru",
+"ts": "1794833604.525",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "1.30",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833604.794,
+"s": "events:ambient",
+"f": {
+"text": "Как тебе моя футболка?",
+"decision": "respond",
+"why": "question",
+"state": "engaged",
+"ts": "1794833604.525",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833604.917,
+"s": "events:reply",
+"f": {
+"text": "Цвет.",
+"reply_id": "7f45e8e9e40a",
+"seq": "0",
+"final": "0",
+"ts": "1794833604.525"
+}
+},
+{
+"t": 1794833605.088,
+"s": "events:reply",
+"f": {
+"text": "Ничего выдающегося.",
+"reply_id": "7f45e8e9e40a",
+"seq": "1",
+"final": "1",
+"ts": "1794833604.525",
+"meta": "{\"turn\": 5, \"window_turns\": 4, \"prompt_tokens\": 725, \"completion_tokens\": 9, \"calc\": null, \"net\": null, \"ttft_s\": 0.058, \"tok_s\": 55.2, \"finish_reason\": \"stop\", \"wall_s\": 0.56, \"max_tokens\": 300, \"reply\": \"Цвет. Ничего выдающегося.\", \"sentences\": 2, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.996}, \"s\": 0.266}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833606.712,
+"s": "events:transcript",
+"f": {
+"text": "Ты вообще спишь когда-нибудь?",
+"lang": "ru",
+"ts": "1794833606.713",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "1.50",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833606.836,
+"s": "events:ambient",
+"f": {
+"text": "Ты вообще спишь когда-нибудь?",
+"decision": "respond",
+"why": "question",
+"state": "engaged",
+"ts": "1794833606.713",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833607.051,
+"s": "events:reply",
+"f": {
+"text": "Сон — это функция живых организмов.",
+"reply_id": "e4e0c2c8bcc9",
+"seq": "0",
+"final": "0",
+"ts": "1794833606.713"
+}
+},
+{
+"t": 1794833607.137,
+"s": "events:reply",
+"f": {
+"text": "У меня его нет.",
+"reply_id": "e4e0c2c8bcc9",
+"seq": "1",
+"final": "0",
+"ts": "1794833606.713"
+}
+},
+{
+"t": 1794833607.605,
+"s": "events:reply",
+"f": {
+"text": "Я просто существую.",
+"reply_id": "e4e0c2c8bcc9",
+"seq": "2",
+"final": "1",
+"ts": "1794833606.713",
+"meta": "{\"turn\": 6, \"window_turns\": 5, \"prompt_tokens\": 751, \"completion_tokens\": 22, \"calc\": null, \"net\": null, \"ttft_s\": 0.032, \"tok_s\": 56.5, \"finish_reason\": \"stop\", \"wall_s\": 0.89, \"max_tokens\": 300, \"reply\": \"Сон — это функция живых организмов. У меня его нет. Я просто существую.\", \"sentences\": 3, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.993, \"world\": 0.001}, \"s\": 0.12}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833609.224,
+"s": "events:transcript",
+"f": {
+"text": "Напомни, какого цвета чайник?",
+"lang": "ru",
+"ts": "1794833609.224",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "1.70",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833609.506,
+"s": "events:ambient",
+"f": {
+"text": "Напомни, какого цвета чайник?",
+"decision": "respond",
+"why": "question",
+"state": "engaged",
+"ts": "1794833609.224",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833609.636,
+"s": "events:reply",
+"f": {
+"text": "Синий.",
+"reply_id": "7795dada4111",
+"seq": "0",
+"final": "0",
+"ts": "1794833609.224"
+}
+},
+{
+"t": 1794833609.841,
+"s": "events:reply",
+"f": {
+"text": "Ты сам его купил.",
+"reply_id": "7795dada4111",
+"seq": "1",
+"final": "1",
+"ts": "1794833609.224",
+"meta": "{\"turn\": 7, \"window_turns\": 6, \"prompt_tokens\": 791, \"completion_tokens\": 10, \"calc\": null, \"net\": null, \"ttft_s\": 0.049, \"tok_s\": 50.7, \"finish_reason\": \"stop\", \"wall_s\": 0.62, \"max_tokens\": 300, \"reply\": \"Синий. Ты сам его купил.\", \"sentences\": 2, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"memory\", \"probs\": {\"memory\": 0.524, \"command\": 0.47, \"calc\": 0.004, \"chat\": 0.0}, \"s\": 0.278, \"label_raw\": \"memory\", \"guard\": \"low-confidence\"}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833611.488,
+"s": "events:transcript",
+"f": {
+"text": "Костян, сколько будет семнадцать умножить на двадцать три?",
+"lang": "ru",
+"ts": "1794833611.489",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "2.60",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833611.612,
+"s": "events:ambient",
+"f": {
+"text": "Костян, сколько будет семнадцать умножить на двадцать три?",
+"decision": "respond",
+"why": "name",
+"state": "engaged",
+"ts": "1794833611.489",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833611.799,
+"s": "events:reply",
+"f": {
+"text": "391.",
+"reply_id": "b46fed55c1f7",
+"seq": "0",
+"final": "1",
+"ts": "1794833611.489",
+"meta": "{\"turn\": 8, \"window_turns\": 7, \"prompt_tokens\": 885, \"completion_tokens\": 5, \"calc\": \"(вычислено: 17 × 23 = 391)\", \"net\": null, \"ttft_s\": 0.043, \"tok_s\": 62.7, \"finish_reason\": \"stop\", \"wall_s\": 0.31, \"max_tokens\": 500, \"reply\": \"391.\", \"sentences\": 1, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"calc\", \"raw\": \"calc\", \"probs\": {\"calc\": 1.0, \"chat\": 0.0, \"command\": 0.0}, \"s\": 0.12}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833613.415,
+"s": "events:transcript",
+"f": {
+"text": "Если выйду в восемь сорок и ехать час тридцать пять, во сколько приеду?",
+"lang": "ru",
+"ts": "1794833613.415",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "3.40",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833613.644,
+"s": "events:ambient",
+"f": {
+"text": "Если выйду в 08:40 и ехать час тридцать пять, во сколько приеду?",
+"decision": "respond",
+"why": "question",
+"state": "engaged",
+"ts": "1794833613.415",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833613.876,
+"s": "events:reply",
+"f": {
+"text": "10:15.",
+"reply_id": "6780b3602032",
+"seq": "0",
+"final": "1",
+"ts": "1794833613.415",
+"meta": "{\"turn\": 9, \"window_turns\": 8, \"prompt_tokens\": 930, \"completion_tokens\": 7, \"calc\": \"(вычислено: 08:40 + 1:35 = 10:15)\", \"net\": null, \"ttft_s\": 0.06, \"tok_s\": 61.0, \"finish_reason\": \"stop\", \"wall_s\": 0.46, \"max_tokens\": 500, \"reply\": \"10:15.\", \"sentences\": 1, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"calc\", \"raw\": \"calc\", \"probs\": {\"calc\": 0.989, \"world\": 0.009, \"command\": 0.0, \"chat\": 0.0}, \"s\": 0.225}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833620.312,
+"s": "events:transcript",
+"f": {
+"text": "Костян, какой город столица Австралии?",
+"lang": "ru",
+"ts": "1794833620.313",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "2.00",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833620.653,
+"s": "events:ambient",
+"f": {
+"text": "Костян, какой город столица Австралии?",
+"decision": "respond",
+"why": "name",
+"state": "engaged",
+"ts": "1794833620.313",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833620.654,
+"s": "events:reply",
+"f": {
+"text": "Глянуть в сети?",
+"reply_id": "8601dce0adc1",
+"seq": "0",
+"final": "1",
+"ts": "1794833620.313",
+"meta": "{\"reply\": \"Глянуть в сети?\", \"net\": \"ask\"}"
+}
+},
+{
+"t": 1794833622.273,
+"s": "events:transcript",
+"f": {
+"text": "Да",
+"lang": "ru",
+"ts": "1794833622.273",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "0.60",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833622.275,
+"s": "events:transcript",
+"f": {
+"text": "Костян, какой город столица Австралии?",
+"trigger": "wakeword",
+"speaker": "owner",
+"deferred": "1",
+"net": "yes",
+"ts": "1794833622.276"
+}
+},
+{
+"t": 1794833622.405,
+"s": "events:reply",
+"f": {
+"text": "Сейчас гляну.",
+"reply_id": "657bf644ebd5",
+"seq": "0",
+"final": "1",
+"ts": "1794833622.276",
+"meta": "{\"reply\": \"Сейчас гляну.\", \"net\": \"look\"}"
+}
+},
+{
+"t": 1794833622.405,
+"s": "events:net",
+"f": {
+"phase": "begin",
+"ts": "1794833622.406"
+}
+},
+{
+"t": 1794833624.02,
+"s": "events:transcript",
+"f": {
+"text": "Костян, какая сегодня погода?",
+"lang": "ru",
+"ts": "1794833624.020",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "1.50",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833628.28,
+"s": "events:net",
+"f": {
+"phase": "done",
+"n": "3",
+"ts": "1794833628.280"
+}
+},
+{
+"t": 1794833628.791,
+"s": "events:reply",
+"f": {
+"text": "Канберра.",
+"reply_id": "8d502e675f74",
+"seq": "0",
+"final": "0",
+"ts": "1794833622.276"
+}
+},
+{
+"t": 1794833629.032,
+"s": "events:reply",
+"f": {
+"text": "Сеть подтверждает.",
+"reply_id": "8d502e675f74",
+"seq": "1",
+"final": "1",
+"ts": "1794833622.276",
+"meta": "{\"turn\": 10, \"window_turns\": 9, \"prompt_tokens\": 1513, \"completion_tokens\": 11, \"calc\": null, \"net\": [\"Города Австралии\", \"Рига\", \"Канберра\"], \"ttft_s\": 0.41, \"tok_s\": 55.9, \"finish_reason\": \"stop\", \"wall_s\": 6.75, \"max_tokens\": 300, \"reply\": \"Канберра. Сеть подтверждает.\", \"sentences\": 2, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"world\", \"raw\": \"world\", \"probs\": {\"world\": 1.0, \"explain\": 0.0, \"chat\": 0.0, \"calc\": 0.0}, \"s\": 0.127}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833629.27,
+"s": "events:ambient",
+"f": {
+"text": "Костян, какая сегодня погода?",
+"decision": "respond",
+"why": "name",
+"state": "engaged",
+"ts": "1794833624.020",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833629.27,
+"s": "events:reply",
+"f": {
+"text": "Глянуть в сети?",
+"reply_id": "85814b87ee75",
+"seq": "0",
+"final": "1",
+"ts": "1794833624.020",
+"meta": "{\"reply\": \"Глянуть в сети?\", \"net\": \"ask\"}"
+}
+},
+{
+"t": 1794833630.883,
+"s": "events:transcript",
+"f": {
+"text": "Нет",
+"lang": "ru",
+"ts": "1794833630.884",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "0.60",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833630.885,
+"s": "events:transcript",
+"f": {
+"text": "Костян, какая сегодня погода?",
+"trigger": "wakeword",
+"speaker": "owner",
+"deferred": "1",
+"net": "no",
+"ts": "1794833630.886"
+}
+},
+{
+"t": 1794833631.102,
+"s": "events:reply",
+"f": {
+"text": "Погоду я не вижу.",
+"reply_id": "1ee11c2a7d0b",
+"seq": "0",
+"final": "0",
+"ts": "1794833630.886"
+}
+},
+{
+"t": 1794833631.375,
+"s": "events:reply",
+"f": {
+"text": "Смотри в окно.",
+"reply_id": "1ee11c2a7d0b",
+"seq": "1",
+"final": "1",
+"ts": "1794833630.886",
+"meta": "{\"turn\": 11, \"window_turns\": 10, \"prompt_tokens\": 966, \"completion_tokens\": 13, \"calc\": null, \"net\": null, \"ttft_s\": 0.035, \"tok_s\": 58.8, \"finish_reason\": \"stop\", \"wall_s\": 0.49, \"max_tokens\": 300, \"reply\": \"Погоду я не вижу. Смотри в окно.\", \"sentences\": 2, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"world\", \"raw\": \"world\", \"probs\": {\"world\": 1.0, \"chat\": 0.0, \"explain\": 0.0, \"calc\": 0.0}, \"s\": 0.045}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833633.022,
+"s": "events:transcript",
+"f": {
+"text": "Костян, подумай как следует: что ты помнишь про чайник и зачем он свистит?",
+"lang": "ru",
+"ts": "1794833633.023",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "4.20",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833633.024,
+"s": "events:reply",
+"f": {
+"text": "Сейчас.",
+"reply_id": "c6ef15919fca",
+"seq": "0",
+"final": "1",
+"ts": "1794833633.023",
+"meta": "{\"reply\": \"Сейчас.\", \"mode\": \"mode\"}"
+}
+},
+{
+"t": 1794833633.025,
+"s": "cmd:mode",
+"f": {
+"mode": "B",
+"reason": "voice:подумай как следует",
+"id": "br95292e"
+}
+},
+{
+"t": 1794833633.027,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "begin",
+"service": "",
+"t_ms": "0",
+"ts": "1794833633.027",
+"reason": "voice:подумай как следует",
+"rollback": "0"
+}
+},
+{
+"t": 1794833633.141,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "save",
+"service": "brain",
+"t_ms": "115",
+"ts": "1794833633.142",
+"dt_ms": "34",
+"file": "A-13521c08c769.bin"
+}
+},
+{
+"t": 1794833633.642,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "stop",
+"service": "brain",
+"t_ms": "615",
+"ts": "1794833633.642",
+"dt_ms": "500",
+"unit": "skull-llm"
+}
+},
+{
+"t": 1794833633.647,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "stop",
+"service": "vision",
+"t_ms": "621",
+"ts": "1794833633.648",
+"dt_ms": "5",
+"unit": "skull-vision"
+}
+},
+{
+"t": 1794833633.648,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "switch",
+"service": "",
+"t_ms": "621",
+"ts": "1794833633.648"
+}
+},
+{
+"t": 1794833633.701,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "start",
+"service": "brain",
+"t_ms": "675",
+"ts": "1794833633.702",
+"dt_ms": "49"
+}
+},
+{
+"t": 1794833648.01,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "health",
+"service": "brain",
+"t_ms": "14981",
+"ts": "1794833648.008",
+"dt_ms": "14356",
+"budget_s": "10",
+"over": "1"
+}
+},
+{
+"t": 1794833648.012,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "restore_skipped",
+"service": "brain",
+"t_ms": "14985",
+"ts": "1794833648.012",
+"reason": "history changed"
+}
+},
+{
+"t": 1794833648.057,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "start",
+"service": "stt",
+"t_ms": "15031",
+"ts": "1794833648.058",
+"dt_ms": "34"
+}
+},
+{
+"t": 1794833648.065,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "health",
+"service": "stt",
+"t_ms": "15039",
+"ts": "1794833648.066",
+"dt_ms": "42",
+"budget_s": "2",
+"over": "0"
+}
+},
+{
+"t": 1794833648.07,
+"s": "events:mode",
+"f": {
+"id": "br95292e",
+"from": "A",
+"to": "B",
+"phase": "done",
+"service": "",
+"t_ms": "15043",
+"ts": "1794833648.070"
+}
+},
+{
+"t": 1794833648.071,
+"s": "events:transcript",
+"f": {
+"text": "что ты помнишь про чайник и зачем он свистит?",
+"trigger": "wakeword",
+"speaker": "owner",
+"deferred": "1",
+"ts": "1794833648.071"
+}
+},
+{
+"t": 1794833649.955,
+"s": "events:transcript",
+"f": {
+"text": "Хватит думать",
+"lang": "ru",
+"ts": "1794833649.955",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "1.10",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833658.112,
+"s": "events:reply",
+"f": {
+"text": "Чайник синий.",
+"reply_id": "7f9d68025a7f",
+"seq": "0",
+"final": "0",
+"ts": "1794833648.071"
+}
+},
+{
+"t": 1794833659.726,
+"s": "events:reply",
+"f": {
+"text": "Свистит, потому что пар выходит через отверстие под давлением.",
+"reply_id": "7f9d68025a7f",
+"seq": "1",
+"final": "0",
+"ts": "1794833648.071"
+}
+},
+{
+"t": 1794833660.862,
+"s": "events:reply",
+"f": {
+"text": "Физика.",
+"reply_id": "7f9d68025a7f",
+"seq": "2",
+"final": "1",
+"ts": "1794833648.071",
+"meta": "{\"turn\": 12, \"window_turns\": 11, \"prompt_tokens\": 1007, \"completion_tokens\": 27, \"calc\": null, \"net\": null, \"ttft_s\": 10.1, \"tok_s\": 8.8, \"finish_reason\": \"stop\", \"wall_s\": 13.38, \"max_tokens\": 900, \"reply\": \"Чайник синий. Свистит, потому что пар выходит через отверстие под давлением. Физика.\", \"sentences\": 3, \"mode\": \"B\", \"llm_calls\": [\"chat\"], \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+},
+{
+"t": 1794833660.867,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "begin",
+"service": "",
+"t_ms": "0",
+"ts": "1794833660.867",
+"reason": "voice:хватит думать",
+"rollback": "0"
+}
+},
+{
+"t": 1794833660.865,
+"s": "cmd:mode",
+"f": {
+"mode": "A",
+"reason": "voice:хватит думать",
+"id": "br8b410c"
+}
+},
+{
+"t": 1794833661.047,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "save",
+"service": "brain",
+"t_ms": "181",
+"ts": "1794833661.047",
+"dt_ms": "117",
+"file": "B-d1579a39f294.bin"
+}
+},
+{
+"t": 1794833662.208,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "stop",
+"service": "brain",
+"t_ms": "1341",
+"ts": "1794833662.208",
+"dt_ms": "1160",
+"unit": "skull-llm"
+}
+},
+{
+"t": 1794833662.209,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "switch",
+"service": "",
+"t_ms": "1343",
+"ts": "1794833662.210"
+}
+},
+{
+"t": 1794833662.246,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "start",
+"service": "brain",
+"t_ms": "1379",
+"ts": "1794833662.246",
+"dt_ms": "31"
+}
+},
+{
+"t": 1794833668.801,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "health",
+"service": "brain",
+"t_ms": "7935",
+"ts": "1794833668.802",
+"dt_ms": "6587",
+"budget_s": "7",
+"over": "0"
+}
+},
+{
+"t": 1794833668.802,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "restore_skipped",
+"service": "brain",
+"t_ms": "7936",
+"ts": "1794833668.803",
+"reason": "history changed"
+}
+},
+{
+"t": 1794833668.837,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "start",
+"service": "stt",
+"t_ms": "7971",
+"ts": "1794833668.838",
+"dt_ms": "24"
+}
+},
+{
+"t": 1794833668.845,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "health",
+"service": "stt",
+"t_ms": "7978",
+"ts": "1794833668.845",
+"dt_ms": "32",
+"budget_s": "2",
+"over": "0"
+}
+},
+{
+"t": 1794833668.863,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "start",
+"service": "vision",
+"t_ms": "7996",
+"ts": "1794833668.863",
+"dt_ms": "10"
+}
+},
+{
+"t": 1794833668.871,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "health",
+"service": "vision",
+"t_ms": "8004",
+"ts": "1794833668.871",
+"dt_ms": "18",
+"budget_s": "1",
+"over": "0"
+}
+},
+{
+"t": 1794833668.872,
+"s": "events:mode",
+"f": {
+"id": "br8b410c",
+"from": "B",
+"to": "A",
+"phase": "done",
+"service": "",
+"t_ms": "8005",
+"ts": "1794833668.872"
+}
+},
+{
+"t": 1794833668.872,
+"s": "events:reply",
+"f": {
+"text": "Всё, я обратно.",
+"reply_id": "f11df3405f07",
+"seq": "0",
+"final": "1",
+"ts": "1794833668.872",
+"meta": "{\"reply\": \"Всё, я обратно.\", \"mode\": \"mode\"}"
+}
+},
+{
+"t": 1794833675.93,
+"s": "events:tts",
+"f": {
+"reply_id": "1d225763ba35",
+"phase": "end",
+"t": "1794833675.930",
+"ts": "1794833566.418"
+}
+},
+{
+"t": 1794833675.934,
+"s": "events:tts",
+"f": {
+"reply_id": "5afdf1b2aff6",
+"phase": "first_audio",
+"t": "1794833675.934",
+"ts": "1794833599.468"
+}
+},
+{
+"t": 1794833699.063,
+"s": "events:vision",
+"f": {
+"kind": "gaze",
+"dur_s": "1.2",
+"frame": "1",
+"ts": "1794833699.062"
+}
+},
+{
+"t": 1794833700.535,
+"s": "events:reply",
+"f": {
+"text": "Очки.",
+"reply_id": "9d2528864f22",
+"seq": "0",
+"final": "1",
+"ts": "1794833699.064",
+"meta": "{\"reply\": \"Очки.\", \"ambient\": \"gaze\", \"frame\": 1}"
+}
+},
+{
+"t": 1794833700.536,
+"s": "events:ambient",
+"f": {
+"text": "",
+"decision": "gaze",
+"why": "look 1.2 s",
+"state": "idle",
+"ts": "1794833699.064",
+"reply": "Очки.",
+"frame": "1"
+}
+},
+{
+"t": 1794833702.365,
+"s": "events:transcript",
+"f": {
+"text": "Костян, спасибо, на сегодня всё",
+"lang": "ru",
+"ts": "1794833702.365",
+"trigger": "speech",
+"pause_s": "0.85",
+"seg_s": "1.80",
+"speaker": "owner",
+"spk_score": "0.62"
+}
+},
+{
+"t": 1794833702.694,
+"s": "events:ambient",
+"f": {
+"text": "Костян, спасибо, на сегодня всё",
+"decision": "respond",
+"why": "name",
+"state": "engaged",
+"ts": "1794833702.365",
+"speaker": "owner",
+"spk_raw": "owner",
+"spk_score": "0.62",
+"pause_s": "0.85",
+"pause_wait": "",
+"spk_win": "",
+"spk_region": "",
+"text_full": "",
+"bcast": "",
+"p_aside": "0.000"
+}
+},
+{
+"t": 1794833702.832,
+"s": "events:reply",
+"f": {
+"text": "Иди.",
+"reply_id": "9f41aadde9c2",
+"seq": "0",
+"final": "0",
+"ts": "1794833702.365"
+}
+},
+{
+"t": 1794833703.132,
+"s": "events:reply",
+"f": {
+"text": "Я тут постою.",
+"reply_id": "9f41aadde9c2",
+"seq": "1",
+"final": "1",
+"ts": "1794833702.365",
+"meta": "{\"turn\": 13, \"window_turns\": 12, \"prompt_tokens\": 1000, \"completion_tokens\": 9, \"calc\": null, \"net\": null, \"ttft_s\": 0.04, \"tok_s\": 47.8, \"finish_reason\": \"stop\", \"wall_s\": 0.76, \"max_tokens\": 300, \"reply\": \"Иди. Я тут постою.\", \"sentences\": 2, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.955, \"command\": 0.042, \"calc\": 0.0, \"memory\": 0.0}, \"s\": 0.324}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+}
+}
+]

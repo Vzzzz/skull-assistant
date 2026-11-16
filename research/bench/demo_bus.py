@@ -121,6 +121,13 @@ def run_scenes(frame, only=None):
         quiet(60)
         # the room stays out: a mode switch brings the residents back, so the mic and the camera go off before each turn
         subprocess.run(["systemctl", "--user", "stop", "skull-stt", "skull-vision"], check=False)
+        if text == "так, это надо переделать":
+            t_w = time.time()
+            while engaged_until(r) > time.time() and time.time() - t_w < 60:
+                time.sleep(0.5)
+            if engaged_until(r) > time.time():
+                raise RuntimeError("ENGAGED window did not close within 60 s before scene 2 muttering")
+            print(f"  (window closed after {time.time() - t_w:.0f} s)", flush=True)
         ids = {s: last(s) for s in ("events:reply", "events:ambient", "events:mode")}
         t = time.time()
         if expect == "gaze":
