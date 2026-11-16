@@ -189,6 +189,8 @@ def test_personal_questions_stay_offline(text, own):
     # T-060 (2): the owner went on — a question or a long turn is not an answer (the demo's «А кошки…» was eaten)
     ("А кошки правда видят в темноте?", "owner", 1.7, False, True, "new_turn"),
     ("Ладно, расскажи лучше про понедельники", "owner", 2.1, False, False, "new_turn"),
+    # T-061: three words without «?» from STT are a new turn
+    ("Ты меня слышишь", "owner", 1.0, False, False, "new_turn"),
     ("Хватит думать", "owner", 1.1, True, False, "no"),     # never reaches here: the mode phrase is checked first (step 1)
     # T-060 (5): a short yes / no of an `other` counts (the live «Да», other 0.12, 0.6 s); long or unclear — ignored
     ("Да", "other", 0.6, False, False, "yes"), ("Нет", "other", 0.8, True, False, "no"),

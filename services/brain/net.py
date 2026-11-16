@@ -146,7 +146,7 @@ def yesno(text):
 
 
 OTHER_YES_S = 1.0             # T-060 (5): an `other` shorter than this is no broadcast (bcast_min_speech_s): a yes / no counts
-NEW_TURN_WORDS = 4            # T-060 (2): an unclear answer this long (or a question) is a new turn, not an answer
+NEW_TURN_WORDS = 3            # T-060 (2): an unclear answer this long (or a question) is a new turn, not an answer; 3 by the core's answer (7)
 
 
 def window_answer(text, speaker, seg_s, thinking, question):
