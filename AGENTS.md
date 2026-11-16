@@ -36,7 +36,7 @@
 ```
 AGENTS.md          этот файл; CLAUDE.md — обёртка для Claude Code
 services/<name>/   прод: код + manifest.yaml (бюджет по пикам, резидентность A/B/C, freeze/thaw, топики)
-core/              общий код; диспетчер появится в M8
+core/              общий код; диспетчер M8-lite и манифесты
 deploy/systemd/    skull.target + юниты (@REPO@), install.sh, drop-in ollama; deploy/stand/ — запуск стенда из Git Bash; fetch_models.sh — кандидаты
 research/          bench/ (замеры), eval/ (оценочный набор, CTX-1), memory/ (прототип памяти и роутера), tts/ — ничего отсюда не запускается юнитом; results/ — CSV/JSON + сводки .md
 docs/              JOURNAL (журнал сессий), TASKS (очередь), OPEN_QUESTIONS (открытые вопросы), ROADMAP, DECISION_LOG, MEMORY_BUDGET,
