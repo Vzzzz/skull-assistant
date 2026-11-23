@@ -1,0 +1,1359 @@
+{
+  "task": "T-062",
+  "created": "2026-11-23T16:27:54.467032+07:00",
+  "rate": 22050,
+  "wav": "services/tts/sfx/thinking.wav",
+  "blocksize_variants": [
+    null,
+    1102,
+    2205,
+    4410
+  ],
+  "environment": {
+    "soundcard_version": "0.4.6",
+    "default_speaker": "RDP Sink",
+    "default_microphone": "RDP Source",
+    "speakers": [
+      "RDP Sink"
+    ],
+    "microphones": [
+      "RDP Source"
+    ],
+    "python": "3.10.12",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "wsl": {
+      "seconds": 0.061272,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Версия WSL: 3.0.5.0\r\nВерсия ядра: 6.18.58.1-1\r\nВерсия WSLg: 1.0.79\r\nВерсия MSRDC: 1.2.7391\r\nВерсия Direct3D: 1.611.1-81528511\r\nВерсия DXCore: 10.0.26100.1-240331-1435.ge-release\r\nВерсия Windows: 10.0.26300.9974"
+    },
+    "windows": {
+      "seconds": 0.036773,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Microsoft Windows [Version 10.0.26300.9974]\r\n\"\\\\wsl.localhost\\Ubuntu-22.04\\home\\valeriy\\skull-assistant\"\r\nУказанный путь был использован при запуске CMD.EXE в качестве текущей папки.\r\nCMD.EXE не поддерживает пути UNC. По умолчанию выбрана системная папка Windows."
+    },
+    "windows_audio_devices": {
+      "seconds": 0.650531,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "[{\"Name\":\"NVIDIA High Definition Audio\",\"Status\":\"OK\"},{\"Name\":\"AMD High Definition Audio Device\",\"Status\":\"OK\"},{\"Name\":\"Realtek High Definition Audio\",\"Status\":\"OK\"},{\"Name\":\"NVIDIA Virtual Audio Device (Wave Extensible) (WDM)\",\"Status\":\"OK\"},{\"Name\":\"ASUS Utility\",\"Status\":\"OK\"}]"
+    },
+    "wslg_versions": "WSLg: 1.0.79\nArchitecture: x86_64\nBuilt: 2026-06-25T17:27:16Z\nOS: Microsoft Azure Linux 3.0\n\nwslg:            6942bb534b537302a7a22617261d9274db3cfa37\nDirectX-Headers: v1.608.0\nFreeRDP:         c4030980b29322a9cb2190711a5fadeeeb8b6a33\nmesa:            23.1.0\npulseaudio:      c33051f2296af748ac5cd13e51abfac4d129e4c7\nweston:          a7e35fdab455dce5774b43b8aff682f748307e31\n",
+    "os_release": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n",
+    "soundcard_buffer_source": []
+  },
+  "initial": {
+    "timestamp": "2026-11-23T16:27:55.333699+07:00",
+    "capture_state": "active",
+    "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
+    "mute": {
+      "seconds": 0.004469,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Mute: no"
+    },
+    "pactl_info": {
+      "seconds": 0.003926,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 10\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 55fe:90aa"
+    },
+    "sinks_short": {
+      "seconds": 0.004385,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "1\tRDPSink\tmodule-rdp-sink.c\ts16le 2ch 44100Hz\tRUNNING"
+    },
+    "sinks": {
+      "seconds": 0.003835,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 859708 usec, configured 980000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+    },
+    "sink_inputs": {
+      "seconds": 0.003923,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 869968 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+    },
+    "mic_realtime_x": 1.0,
+    "pulse_log_tail": [
+      "(   0.000|   0.000) W: [pulseaudio] authkey.c: Failed to open cookie file '/home/wslg/.config/pulse/cookie': No such file or directory",
+      "(   0.000|   0.000) W: [pulseaudio] authkey.c: Failed to load authentication key '/home/wslg/.config/pulse/cookie': No such file or directory",
+      "(   0.000|   0.000) W: [pulseaudio] authkey.c: Failed to open cookie file '/home/wslg/.pulse-cookie': No such file or directory",
+      "(   0.000|   0.000) W: [pulseaudio] authkey.c: Failed to load authentication key '/home/wslg/.pulse-cookie': No such file or directory",
+      "(   0.008|   0.008) E: [pulseaudio] module-console-kit.c: GetSessionsForUnixUser() call failed: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ConsoleKit was not provided by any .service files",
+      "(   0.009|   0.000) E: [pulseaudio] module.c: Failed to load module \"module-console-kit\" (argument: \"\"): initialization failed.",
+      "(   0.014|   0.005) W: [pulseaudio] cli-command.c: stat('/etc/pulse/default.pa.d'): No such file or directory",
+      "(   0.733|   0.718) E: [rdp-sink] module-rdp-sink.c: RDP Sink - Trying to connect to /mnt/wslg/PulseAudioRDPSink",
+      "(   0.733|   0.000) E: [rdp-sink] module-rdp-sink.c: Connected failed",
+      "(   2.464|   1.728) E: [rdp-sink] module-rdp-sink.c: RDP Sink - Trying to connect to /mnt/wslg/PulseAudioRDPSink",
+      "(   2.465|   0.000) E: [rdp-sink] module-rdp-sink.c: RDP Sink - Connected to fd 26",
+      "(   2.488|   0.022) E: [rdp-source] module-rdp-source.c: RDP Source - Trying to connect to /mnt/wslg/PulseAudioRDPSource",
+      "(   2.488|   0.000) E: [rdp-source] module-rdp-source.c: RDP Source - Connected to fd 29"
+    ]
+  },
+  "measurements": [
+    {
+      "timestamp": "2026-11-23T16:28:19.476118+07:00",
+      "phase": "preflight",
+      "audible": false,
+      "blocksize": null,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "player_latency_s": 0.0,
+      "rdp_latency_us": 259990,
+      "rdp_configured_latency_us": 980000,
+      "pactl_sinks_s": 0.005133,
+      "pactl_sink_inputs_s": 0.004371,
+      "pactl_sinks_detail": {
+        "seconds": 0.005133,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 259990 usec, configured 980000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004371,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 274144 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #1\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 14\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 0 usec\n\tSink Latency: 274144 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"5598\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 362,
+          "sink_latency_us": 274144,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 274144 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "1",
+          "buffer_latency_us": 0,
+          "sink_latency_us": 274144,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #1\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 14\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 0 usec\n\tSink Latency: 274144 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"5598\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 0,
+      "sink_input_sink_us": 274144,
+      "close_s": 0.051247,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:28:19.541923+07:00",
+      "phase": "preflight",
+      "audible": false,
+      "blocksize": 1102,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "player_latency_s": 0.0,
+      "rdp_latency_us": 316894,
+      "rdp_configured_latency_us": 12517,
+      "pactl_sinks_s": 0.004967,
+      "pactl_sink_inputs_s": 0.004781,
+      "pactl_sinks_detail": {
+        "seconds": 0.004967,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 316894 usec, configured 12517 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004781,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 316894 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #2\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 14\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 0 usec\n\tSink Latency: 316894 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"5598\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 362,
+          "sink_latency_us": 316894,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 316894 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "2",
+          "buffer_latency_us": 0,
+          "sink_latency_us": 316894,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #2\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 14\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 0 usec\n\tSink Latency: 316894 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"5598\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 0,
+      "sink_input_sink_us": 316894,
+      "close_s": 0.036322,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:28:19.591624+07:00",
+      "phase": "preflight",
+      "audible": false,
+      "blocksize": 2205,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "player_latency_s": 0.0,
+      "rdp_latency_us": 370619,
+      "rdp_configured_latency_us": 30000,
+      "pactl_sinks_s": 0.005112,
+      "pactl_sink_inputs_s": 0.004917,
+      "pactl_sinks_detail": {
+        "seconds": 0.005112,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 370619 usec, configured 30000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004917,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 370619 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #3\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 14\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 0 usec\n\tSink Latency: 370619 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"5598\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 362,
+          "sink_latency_us": 370619,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 370619 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "3",
+          "buffer_latency_us": 0,
+          "sink_latency_us": 370619,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #3\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 14\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 0 usec\n\tSink Latency: 370619 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"5598\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 0,
+      "sink_input_sink_us": 370619,
+      "close_s": 0.036713,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:28:19.642082+07:00",
+      "phase": "preflight",
+      "audible": false,
+      "blocksize": 4410,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "player_latency_s": 0.0,
+      "rdp_latency_us": 413609,
+      "rdp_configured_latency_us": 80000,
+      "pactl_sinks_s": 0.005152,
+      "pactl_sink_inputs_s": 0.004375,
+      "pactl_sinks_detail": {
+        "seconds": 0.005152,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 413609 usec, configured 80000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004375,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 424060 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #4\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 14\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 0 usec\n\tSink Latency: 424060 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"5598\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 362,
+          "sink_latency_us": 424060,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 424060 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "4",
+          "buffer_latency_us": 0,
+          "sink_latency_us": 424060,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #4\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 14\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 0 usec\n\tSink Latency: 424060 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"5598\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 0,
+      "sink_input_sink_us": 424060,
+      "close_s": 0.035974,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:29:42.561733+07:00",
+      "phase": "A",
+      "audible": true,
+      "blocksize": null,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 1.433548,
+      "player_latency_s": 1.655146,
+      "rdp_latency_us": 705107,
+      "rdp_configured_latency_us": 980000,
+      "pactl_sinks_s": 0.004769,
+      "pactl_sink_inputs_s": 0.00512,
+      "pactl_sinks_detail": {
+        "seconds": 0.004769,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 705107 usec, configured 980000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.00512,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 4080 usec\n\tSink Latency: 1018666 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #5\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 24\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 960362 usec\n\tSink Latency: 1016005 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"6148\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 4080,
+          "sink_latency_us": 1018666,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 4080 usec\n\tSink Latency: 1018666 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "5",
+          "buffer_latency_us": 960362,
+          "sink_latency_us": 1016005,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #5\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 24\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 960362 usec\n\tSink Latency: 1016005 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"6148\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 960362,
+      "sink_input_sink_us": 1016005,
+      "close_s": 2.491028,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:29:46.068715+07:00",
+      "phase": "A",
+      "audible": true,
+      "blocksize": 1102,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 3.949088,
+      "player_latency_s": 0.376387,
+      "rdp_latency_us": 199683,
+      "rdp_configured_latency_us": 12517,
+      "pactl_sinks_s": 0.00441,
+      "pactl_sink_inputs_s": 0.004075,
+      "pactl_sinks_detail": {
+        "seconds": 0.00441,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 199683 usec, configured 12517 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004075,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 407 usec\n\tSink Latency: 199683 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #6\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 24\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 26393 usec\n\tSink Latency: 199683 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"6148\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 407,
+          "sink_latency_us": 199683,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 407 usec\n\tSink Latency: 199683 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "6",
+          "buffer_latency_us": 26393,
+          "sink_latency_us": 199683,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #6\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 24\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 26393 usec\n\tSink Latency: 199683 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"6148\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 26393,
+      "sink_input_sink_us": 199683,
+      "close_s": 4.024564,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:29:51.111648+07:00",
+      "phase": "A",
+      "audible": true,
+      "blocksize": 2205,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 2.87888,
+      "player_latency_s": 0.373902,
+      "rdp_latency_us": 283965,
+      "rdp_configured_latency_us": 30000,
+      "pactl_sinks_s": 0.004445,
+      "pactl_sink_inputs_s": 0.004142,
+      "pactl_sinks_detail": {
+        "seconds": 0.004445,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 283965 usec, configured 30000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004142,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 208195 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #7\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 24\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 89998 usec\n\tSink Latency: 208195 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"6148\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 362,
+          "sink_latency_us": 208195,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 208195 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "7",
+          "buffer_latency_us": 89998,
+          "sink_latency_us": 208195,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #7\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 24\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 89998 usec\n\tSink Latency: 208195 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"6148\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 89998,
+      "sink_input_sink_us": 208195,
+      "close_s": 3.031324,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:29:55.157698+07:00",
+      "phase": "A",
+      "audible": true,
+      "blocksize": 4410,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 2.854232,
+      "player_latency_s": 0.375503,
+      "rdp_latency_us": 239833,
+      "rdp_configured_latency_us": 80000,
+      "pactl_sinks_s": 0.004413,
+      "pactl_sink_inputs_s": 0.00473,
+      "pactl_sinks_detail": {
+        "seconds": 0.004413,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 239833 usec, configured 80000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.00473,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 724 usec\n\tSink Latency: 243204 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #8\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 24\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 40362 usec\n\tSink Latency: 243204 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"6148\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 724,
+          "sink_latency_us": 243204,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 724 usec\n\tSink Latency: 243204 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "8",
+          "buffer_latency_us": 40362,
+          "sink_latency_us": 243204,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #8\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 24\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 40362 usec\n\tSink Latency: 243204 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"6148\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 40362,
+      "sink_input_sink_us": 243204,
+      "close_s": 2.997973,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:33:26.194960+07:00",
+      "phase": "B",
+      "audible": true,
+      "blocksize": null,
+      "capture_state": "inactive",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 1.522418,
+      "player_latency_s": 1.654163,
+      "rdp_latency_us": 1018710,
+      "rdp_configured_latency_us": 980000,
+      "pactl_sinks_s": 0.004434,
+      "pactl_sink_inputs_s": 0.004237,
+      "pactl_sinks_detail": {
+        "seconds": 0.004434,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 1018710 usec, configured 980000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004237,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 4080 usec\n\tSink Latency: 1014276 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #9\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 34\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 960362 usec\n\tSink Latency: 1012234 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"7367\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 4080,
+          "sink_latency_us": 1014276,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 4080 usec\n\tSink Latency: 1014276 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "9",
+          "buffer_latency_us": 960362,
+          "sink_latency_us": 1012234,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #9\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 34\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 960362 usec\n\tSink Latency: 1012234 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"7367\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 960362,
+      "sink_input_sink_us": 1012234,
+      "close_s": 2.582075,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:33:29.792749+07:00",
+      "phase": "B",
+      "audible": true,
+      "blocksize": 1102,
+      "capture_state": "inactive",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 3.966987,
+      "player_latency_s": 0.368227,
+      "rdp_latency_us": 197768,
+      "rdp_configured_latency_us": 12517,
+      "pactl_sinks_s": 0.004451,
+      "pactl_sink_inputs_s": 0.00408,
+      "pactl_sinks_detail": {
+        "seconds": 0.004451,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 197768 usec, configured 12517 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.00408,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 384 usec\n\tSink Latency: 204269 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #10\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 34\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 13876 usec\n\tSink Latency: 204269 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"7367\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 384,
+          "sink_latency_us": 204269,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 384 usec\n\tSink Latency: 204269 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "10",
+          "buffer_latency_us": 13876,
+          "sink_latency_us": 204269,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #10\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 34\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 13876 usec\n\tSink Latency: 204269 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"7367\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 13876,
+      "sink_input_sink_us": 204269,
+      "close_s": 4.029342,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:33:34.836924+07:00",
+      "phase": "B",
+      "audible": true,
+      "blocksize": 2205,
+      "capture_state": "inactive",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 2.918518,
+      "player_latency_s": 0.312192,
+      "rdp_latency_us": 211285,
+      "rdp_configured_latency_us": 30000,
+      "pactl_sinks_s": 0.004523,
+      "pactl_sink_inputs_s": 0.004309,
+      "pactl_sinks_detail": {
+        "seconds": 0.004523,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 211285 usec, configured 30000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004309,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 211285 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #11\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 34\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 29998 usec\n\tSink Latency: 211285 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"7367\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 362,
+          "sink_latency_us": 211285,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 211285 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "11",
+          "buffer_latency_us": 29998,
+          "sink_latency_us": 211285,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #11\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 34\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 29998 usec\n\tSink Latency: 211285 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"7367\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 29998,
+      "sink_input_sink_us": 211285,
+      "close_s": 3.001296,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:33:38.852712+07:00",
+      "phase": "B",
+      "audible": true,
+      "blocksize": 4410,
+      "capture_state": "inactive",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 2.842291,
+      "player_latency_s": 0.422968,
+      "rdp_latency_us": 241796,
+      "rdp_configured_latency_us": 80000,
+      "pactl_sinks_s": 0.004691,
+      "pactl_sink_inputs_s": 0.004157,
+      "pactl_sinks_detail": {
+        "seconds": 0.004691,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 241796 usec, configured 80000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004157,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 40724 usec\n\tSink Latency: 241796 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #12\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 34\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 80362 usec\n\tSink Latency: 241796 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"7367\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 40724,
+          "sink_latency_us": 241796,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 40724 usec\n\tSink Latency: 241796 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "12",
+          "buffer_latency_us": 80362,
+          "sink_latency_us": 241796,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #12\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 34\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 80362 usec\n\tSink Latency: 241796 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"7367\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 80362,
+      "sink_input_sink_us": 241796,
+      "close_s": 2.986481,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:35:42.128382+07:00",
+      "phase": "B_repeat",
+      "audible": true,
+      "blocksize": null,
+      "capture_state": "inactive",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 1.372135,
+      "player_latency_s": 1.681258,
+      "rdp_latency_us": 1017631,
+      "rdp_configured_latency_us": 980000,
+      "pactl_sinks_s": 0.004283,
+      "pactl_sink_inputs_s": 0.003759,
+      "pactl_sinks_detail": {
+        "seconds": 0.004283,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 1017631 usec, configured 980000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.003759,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 4080 usec\n\tSink Latency: 1013581 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #13\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 43\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 960362 usec\n\tSink Latency: 1011777 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"8391\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 4080,
+          "sink_latency_us": 1013581,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 4080 usec\n\tSink Latency: 1013581 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "13",
+          "buffer_latency_us": 960362,
+          "sink_latency_us": 1011777,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #13\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 43\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 960362 usec\n\tSink Latency: 1011777 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"8391\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 960362,
+      "sink_input_sink_us": 1011777,
+      "close_s": 2.431162,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:35:45.575925+07:00",
+      "phase": "B_repeat",
+      "audible": true,
+      "blocksize": 1102,
+      "capture_state": "inactive",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 3.964742,
+      "player_latency_s": 0.398764,
+      "rdp_latency_us": 384901,
+      "rdp_configured_latency_us": 12517,
+      "pactl_sinks_s": 0.004474,
+      "pactl_sink_inputs_s": 0.003822,
+      "pactl_sinks_detail": {
+        "seconds": 0.004474,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 384901 usec, configured 12517 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.003822,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 475 usec\n\tSink Latency: 217132 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #14\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 43\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 13967 usec\n\tSink Latency: 217132 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"8391\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 475,
+          "sink_latency_us": 217132,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 475 usec\n\tSink Latency: 217132 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "14",
+          "buffer_latency_us": 13967,
+          "sink_latency_us": 217132,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #14\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 43\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 13967 usec\n\tSink Latency: 217132 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"8391\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 13967,
+      "sink_input_sink_us": 217132,
+      "close_s": 4.026968,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:35:50.619957+07:00",
+      "phase": "B_repeat",
+      "audible": true,
+      "blocksize": 2205,
+      "capture_state": "inactive",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 2.925564,
+      "player_latency_s": 0.343599,
+      "rdp_latency_us": 313100,
+      "rdp_configured_latency_us": 30000,
+      "pactl_sinks_s": 0.004375,
+      "pactl_sink_inputs_s": 0.004291,
+      "pactl_sinks_detail": {
+        "seconds": 0.004375,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 313100 usec, configured 30000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004291,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 267458 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #15\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 43\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 29998 usec\n\tSink Latency: 267458 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"8391\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 362,
+          "sink_latency_us": 267458,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 267458 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "15",
+          "buffer_latency_us": 29998,
+          "sink_latency_us": 267458,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #15\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 43\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 29998 usec\n\tSink Latency: 267458 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"8391\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 29998,
+      "sink_input_sink_us": 267458,
+      "close_s": 2.998346,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:35:54.633032+07:00",
+      "phase": "B_repeat",
+      "audible": true,
+      "blocksize": 4410,
+      "capture_state": "inactive",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 2.842909,
+      "player_latency_s": 0.458164,
+      "rdp_latency_us": 242418,
+      "rdp_configured_latency_us": 80000,
+      "pactl_sinks_s": 0.004296,
+      "pactl_sink_inputs_s": 0.004106,
+      "pactl_sinks_detail": {
+        "seconds": 0.004296,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 242418 usec, configured 80000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004106,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 242418 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #16\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 43\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 119999 usec\n\tSink Latency: 242418 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"8391\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 362,
+          "sink_latency_us": 242418,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 242418 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "16",
+          "buffer_latency_us": 119999,
+          "sink_latency_us": 242418,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #16\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 43\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 119999 usec\n\tSink Latency: 242418 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"8391\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 119999,
+      "sink_input_sink_us": 242418,
+      "close_s": 3.0667,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:40:38.838944+07:00",
+      "phase": "C",
+      "audible": true,
+      "blocksize": null,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 1.929078,
+      "player_latency_s": 1.70555,
+      "rdp_latency_us": 760454,
+      "rdp_configured_latency_us": 980000,
+      "pactl_sinks_s": 0.004764,
+      "pactl_sink_inputs_s": 0.00484,
+      "pactl_sinks_detail": {
+        "seconds": 0.004764,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 760454 usec, configured 980000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.00484,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 4080 usec\n\tSink Latency: 760454 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #17\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 55\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 960362 usec\n\tSink Latency: 760454 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"10215\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 4080,
+          "sink_latency_us": 760454,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 4080 usec\n\tSink Latency: 760454 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "17",
+          "buffer_latency_us": 960362,
+          "sink_latency_us": 760454,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #17\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 55\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 960362 usec\n\tSink Latency: 760454 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"10215\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 960362,
+      "sink_input_sink_us": 760454,
+      "close_s": 3.001302,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:40:42.857402+07:00",
+      "phase": "C",
+      "audible": true,
+      "blocksize": 1102,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 3.955196,
+      "player_latency_s": 0.443176,
+      "rdp_latency_us": 250099,
+      "rdp_configured_latency_us": 12517,
+      "pactl_sinks_s": 0.004755,
+      "pactl_sink_inputs_s": 0.004372,
+      "pactl_sinks_detail": {
+        "seconds": 0.004755,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 250099 usec, configured 12517 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004372,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 498 usec\n\tSink Latency: 250099 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #18\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 55\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 26484 usec\n\tSink Latency: 250099 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"10215\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 498,
+          "sink_latency_us": 250099,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 498 usec\n\tSink Latency: 250099 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "18",
+          "buffer_latency_us": 26484,
+          "sink_latency_us": 250099,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #18\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 55\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 26484 usec\n\tSink Latency: 250099 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"10215\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 26484,
+      "sink_input_sink_us": 250099,
+      "close_s": 4.028538,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:40:47.900468+07:00",
+      "phase": "C",
+      "audible": true,
+      "blocksize": 2205,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 2.887318,
+      "player_latency_s": 0.40202,
+      "rdp_latency_us": 208889,
+      "rdp_configured_latency_us": 30000,
+      "pactl_sinks_s": 0.004416,
+      "pactl_sink_inputs_s": 0.003753,
+      "pactl_sinks_detail": {
+        "seconds": 0.004416,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 208889 usec, configured 30000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.003753,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 9296 usec\n\tSink Latency: 216227 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #19\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 55\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 68933 usec\n\tSink Latency: 216227 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"10215\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 9296,
+          "sink_latency_us": 216227,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 9296 usec\n\tSink Latency: 216227 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "19",
+          "buffer_latency_us": 68933,
+          "sink_latency_us": 216227,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #19\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 55\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 68933 usec\n\tSink Latency: 216227 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"10215\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 68933,
+      "sink_input_sink_us": 216227,
+      "close_s": 3.001697,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-23T16:40:51.917819+07:00",
+      "phase": "C",
+      "audible": true,
+      "blocksize": 4410,
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "player_latency_before_s": 0.0,
+      "buffer_write_s": 2.842003,
+      "player_latency_s": 0.454542,
+      "rdp_latency_us": 241879,
+      "rdp_configured_latency_us": 80000,
+      "pactl_sinks_s": 0.004365,
+      "pactl_sink_inputs_s": 0.004287,
+      "pactl_sinks_detail": {
+        "seconds": 0.004365,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 241879 usec, configured 80000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "pactl_sink_inputs_detail": {
+        "seconds": 0.004287,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 245401 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #20\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 55\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 119999 usec\n\tSink Latency: 245401 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"10215\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+      },
+      "sink_inputs": [
+        {
+          "id": "0",
+          "buffer_latency_us": 362,
+          "sink_latency_us": 245401,
+          "corked": "no",
+          "application": "speaker.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 245401 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+        },
+        {
+          "id": "20",
+          "buffer_latency_us": 119999,
+          "sink_latency_us": 245401,
+          "corked": "no",
+          "application": "soundcard_latency.py",
+          "rate": 22050,
+          "channels": 1,
+          "raw": "Sink Input #20\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 55\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 119999 usec\n\tSink Latency: 245401 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"soundcard_latency.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"10215\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:soundcard_latency.py\""
+        }
+      ],
+      "sink_input_buffer_us": 119999,
+      "sink_input_sink_us": 245401,
+      "close_s": 3.066106,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    }
+  ],
+  "controls": [
+    {
+      "timestamp": "2026-11-23T16:42:12.972370+07:00",
+      "command": [
+        "pacat",
+        "--playback",
+        "--latency-msec=100",
+        "/home/valeriy/skull-assistant/services/tts/sfx/thinking.wav"
+      ],
+      "sinks": {
+        "seconds": 0.004619,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 662881 usec, configured 30000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "sink_inputs_raw": {
+        "seconds": 0.004729,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 362 usec\n\tSink Latency: 515301 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"418\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\"\n\nSink Input #21\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 66\n\tSink: 1\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tFormat: pcm, format.sample_format = \"\\\"s16le\\\"\"  format.rate = \"44100\"  format.channels = \"2\"  format.channel_map = \"\\\"front-left,front-right\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 70000 usec\n\tSink Latency: 515301 usec\n\tResample method: n/a\n\tProperties:\n\t\tapplication.name = \"pacat\"\n\t\tmedia.name = \"/home/valeriy/skull-assistant/services/tts/sfx/thinking.wav\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"10912\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"pacat\"\n\t\tapplication.language = \"C.UTF-8\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:pacat\""
+      },
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_s": 1.5511,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      }
+    }
+  ],
+  "notes": [
+    {
+      "timestamp": "2026-11-23T16:32:55.983458+07:00",
+      "phase": "A",
+      "kind": "owner_hearing",
+      "text": "Владелец: задержка запуска и разница задержки между вариантами неразличимы; длительность всех сигналов кажется одинаковой; четыре сигнала чётко сегментированы во времени."
+    },
+    {
+      "timestamp": "2026-11-23T16:40:38.379706+07:00",
+      "phase": "B",
+      "kind": "owner_missed",
+      "text": "Первый прогон B владелец пропустил; слуховое сравнение выполнено отдельным повтором B_repeat."
+    },
+    {
+      "timestamp": "2026-11-23T16:40:38.586984+07:00",
+      "phase": "B_repeat",
+      "kind": "owner_hearing",
+      "text": "Владелец: разницы с тестом A не заметил."
+    },
+    {
+      "timestamp": "2026-11-23T16:42:12.780277+07:00",
+      "phase": "C",
+      "kind": "owner_hearing",
+      "text": "Владелец: всё ровно так же, как в тестах A и B; различий задержки, длительности и сегментации не замечено."
+    },
+    {
+      "timestamp": "2026-11-23T16:47:48.317131+07:00",
+      "phase": "control",
+      "kind": "owner_hearing",
+      "text": "Владелец: после запуска pacat слышен только небольшой фрагмент, похожий на помехи/закрытие буфера, затем тишина; полный 3-секундный сигнал не прозвучал. Контроль невалиден для сравнения задержки."
+    }
+  ]
+}
