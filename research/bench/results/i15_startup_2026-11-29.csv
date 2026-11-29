@@ -1,0 +1,5 @@
+timestamp,check,phase,capture_state,mic_realtime_x,returncode,wall_s,pactl_sinks_s,pactl_sink_inputs_s,rdp_latency_us,rdp_configured_latency_us,sink_input_buffer_us,sink_input_sink_us,q_overrun_count,q_underrun_count,error
+2026-11-29T13:55:56.186781+07:00,windows_beep,windows,active,1.0,0,0.525911,,,,,,,,,
+2026-11-29T13:56:34.327368+07:00,paplay,A,active,1.0,0,0.562605,0.004811,0.004718,522180,980000,400000,522180,0,0,
+2026-11-29T13:58:53.703698+07:00,paplay,B,inactive,,0,0.110341,0.004866,0.004668,523161,980000,,,0,0,
+2026-11-29T14:00:54.164620+07:00,paplay,C,active,1.0,0,0.975897,0.325173,0.004686,267601,980000,400000,462361,0,0,
