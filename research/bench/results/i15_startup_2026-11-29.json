@@ -1,0 +1,530 @@
+{
+  "task": "T-064",
+  "created": "2026-11-29T13:53:07.977271+07:00",
+  "rate": 22050,
+  "target": "Костян, ты тут?",
+  "environment": {
+    "soundcard_version": "0.4.6",
+    "rate": 22050,
+    "python": "3.10.12",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "wsl": {
+      "seconds": 0.205024,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Версия WSL: 3.0.5.0\r\nВерсия ядра: 6.18.58.1-1\r\nВерсия WSLg: 1.0.79\r\nВерсия MSRDC: 1.2.7391\r\nВерсия Direct3D: 1.611.1-81528511\r\nВерсия DXCore: 10.0.26100.1-240331-1435.ge-release\r\nВерсия Windows: 10.0.26300.9974"
+    },
+    "windows": {
+      "seconds": 0.041425,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Microsoft Windows [Version 10.0.26300.9974]\r\n\"\\\\wsl.localhost\\Ubuntu-22.04\\home\\valeriy\\skull-assistant\"\r\nУказанный путь был использован при запуске CMD.EXE в качестве текущей папки.\r\nCMD.EXE не поддерживает пути UNC. По умолчанию выбрана системная папка Windows."
+    },
+    "windows_defaults": {
+      "seconds": 4.007851,
+      "returncode": null,
+      "timed_out": true,
+      "text": "Command '('/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe', '-NoProfile', '-Command', '\\n[Console]::OutputEncoding = [Text.Encoding]::UTF8\\n[Windows.Media.Devices.MediaDevice,Windows.Media.Devices,ContentType=WindowsRuntime] | Out-Null\\n$eps = Get-PnpDevice -Class AudioEndpoint\\nfunction name($id) { $g = ($id -split \"#\")[2]; ($eps | Where-Object { $_.InstanceId -like \"*$g\" } | Select-Object -First 1).FriendlyName }\\n\"OUT|\" + (name ([Windows.Media.Devices.MediaDevice]::GetDefaultAudioRenderId(0)))\\n\"IN|\" + (name ([Windows.Media.Devices.MediaDevice]::GetDefaultAudioCaptureId(0)))\\n')' timed out after 4 seconds"
+    },
+    "wslg_versions": "WSLg: 1.0.79\nArchitecture: x86_64\nBuilt: 2026-06-25T17:27:16Z\nOS: Microsoft Azure Linux 3.0\n\nwslg:            6942bb534b537302a7a22617261d9274db3cfa37\nDirectX-Headers: v1.608.0\nFreeRDP:         c4030980b29322a9cb2190711a5fadeeeb8b6a33\nmesa:            23.1.0\npulseaudio:      c33051f2296af748ac5cd13e51abfac4d129e4c7\nweston:          a7e35fdab455dce5774b43b8aff682f748307e31\n",
+    "os_release": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nVERSION=\"22.04.5 LTS (Jammy Jellyfish)\"\nVERSION_CODENAME=jammy\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=jammy\n"
+  },
+  "initial": {
+    "timestamp": "2026-11-29T13:53:12.238153+07:00",
+    "capture_state": "active",
+    "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
+    "mute": {
+      "seconds": 0.004966,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Mute: no"
+    },
+    "volume": {
+      "seconds": 0.004355,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Volume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n        balance 0.00"
+    },
+    "pactl_info": {
+      "seconds": 0.004071,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 7\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 7e66:bd54"
+    },
+    "sinks": {
+      "seconds": 0.005124,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 922574 usec, configured 980000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+    },
+    "sink_inputs": {
+      "seconds": 0.004638,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 0 usec\n\tSink Latency: 933400 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"441\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+    },
+    "mic_realtime_x": 1.0,
+    "pulse_log_tail": [
+      "(   0.000|   0.000) W: [pulseaudio] authkey.c: Failed to open cookie file '/home/wslg/.config/pulse/cookie': No such file or directory",
+      "(   0.000|   0.000) W: [pulseaudio] authkey.c: Failed to load authentication key '/home/wslg/.config/pulse/cookie': No such file or directory",
+      "(   0.000|   0.000) W: [pulseaudio] authkey.c: Failed to open cookie file '/home/wslg/.pulse-cookie': No such file or directory",
+      "(   0.000|   0.000) W: [pulseaudio] authkey.c: Failed to load authentication key '/home/wslg/.pulse-cookie': No such file or directory",
+      "(   0.016|   0.016) E: [pulseaudio] module-console-kit.c: GetSessionsForUnixUser() call failed: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ConsoleKit was not provided by any .service files",
+      "(   0.016|   0.000) E: [pulseaudio] module.c: Failed to load module \"module-console-kit\" (argument: \"\"): initialization failed.",
+      "(   0.022|   0.005) W: [pulseaudio] cli-command.c: stat('/etc/pulse/default.pa.d'): No such file or directory",
+      "(   1.324|   1.302) E: [rdp-sink] module-rdp-sink.c: RDP Sink - Trying to connect to /mnt/wslg/PulseAudioRDPSink",
+      "(   1.324|   0.000) E: [rdp-sink] module-rdp-sink.c: RDP Sink - Connected to fd 20",
+      "(   3.570|   2.241) E: [rdp-source] module-rdp-source.c: RDP Source - Trying to connect to /mnt/wslg/PulseAudioRDPSource",
+      "(   3.570|   0.000) E: [rdp-source] module-rdp-source.c: RDP Source - Connected to fd 27"
+    ],
+    "event_cursors_only": {
+      "events:reply": "1795850821022-0",
+      "events:tts": "1795850821369-0",
+      "events:ambient": "1795853993341-0"
+    }
+  },
+  "signal": {
+    "duration_s": 0.4,
+    "frequency_hz": 880,
+    "format": {
+      "rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "frames": 8820
+    },
+    "pcm_sha256": "641ee722b9af3fa6102b740fe5ce4a9ddd21e1df0ba3e1908fab0da2df7a2bfd",
+    "sox_info": {
+      "seconds": 0.00707,
+      "returncode": 0,
+      "timed_out": false,
+      "text": "Input File     : '/tmp/t064-startup-mju9tt63/signal.wav'\nChannels       : 1\nSample Rate    : 22050\nPrecision      : 16-bit\nDuration       : 00:00:00.40 = 8820 samples ~ 30 CDDA sectors\nFile Size      : 17.7k\nBit Rate       : 354k\nSample Encoding: 16-bit Signed Integer PCM"
+    },
+    "temporary_file_removed": true
+  },
+  "measurements": [
+    {
+      "timestamp": "2026-11-29T13:55:56.186781+07:00",
+      "check": "windows_beep",
+      "phase": "windows",
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "command": [
+        "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe",
+        "-NoProfile",
+        "-Command",
+        "[Console]::Beep(880,300)"
+      ],
+      "wall_s": 0.525911,
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "timestamp": "2026-11-29T13:56:34.327368+07:00",
+      "check": "paplay",
+      "phase": "A",
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "signal_sha256": "641ee722b9af3fa6102b740fe5ce4a9ddd21e1df0ba3e1908fab0da2df7a2bfd",
+      "wall_s": 0.562605,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "rdp_latency_us": 522180,
+      "rdp_configured_latency_us": 980000,
+      "pactl_sinks_s": 0.004811,
+      "pactl_sink_inputs_s": 0.004718,
+      "sink_inputs": [
+        {
+          "id": "1",
+          "buffer_latency_us": 400000,
+          "sink_latency_us": 522180,
+          "corked": "no",
+          "application": "paplay",
+          "raw": "Sink Input #1\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 10\n\tSink: 1\n\tSample Specification: s16le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"s16le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 400000 usec\n\tSink Latency: 522180 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.format = \"WAV (Microsoft)\"\n\t\tapplication.name = \"paplay\"\n\t\tmedia.name = \"/tmp/t064-startup-pvkfc8gk/signal.wav\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"15378\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"pacat\"\n\t\tapplication.language = \"C.UTF-8\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:paplay\""
+        }
+      ],
+      "sink_input_buffer_us": 400000,
+      "sink_input_sink_us": 522180,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-29T13:58:53.703698+07:00",
+      "check": "paplay",
+      "phase": "B",
+      "capture_state": "inactive",
+      "mic_realtime_x": null,
+      "error": null,
+      "signal_sha256": "641ee722b9af3fa6102b740fe5ce4a9ddd21e1df0ba3e1908fab0da2df7a2bfd",
+      "wall_s": 0.110341,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "rdp_latency_us": 523161,
+      "rdp_configured_latency_us": 980000,
+      "pactl_sinks_s": 0.004866,
+      "pactl_sink_inputs_s": 0.004668,
+      "sink_inputs": [],
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    },
+    {
+      "timestamp": "2026-11-29T14:00:54.164620+07:00",
+      "check": "paplay",
+      "phase": "C",
+      "capture_state": "active",
+      "mic_realtime_x": 1.0,
+      "error": null,
+      "signal_sha256": "641ee722b9af3fa6102b740fe5ce4a9ddd21e1df0ba3e1908fab0da2df7a2bfd",
+      "wall_s": 0.975897,
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "rdp_latency_us": 267601,
+      "rdp_configured_latency_us": 980000,
+      "pactl_sinks_s": 0.325173,
+      "pactl_sink_inputs_s": 0.004686,
+      "sink_inputs": [
+        {
+          "id": "3",
+          "buffer_latency_us": 400000,
+          "sink_latency_us": 462361,
+          "corked": "no",
+          "application": "paplay",
+          "raw": "Sink Input #3\n\tDriver: protocol-native.c\n\tOwner Module: 21\n\tClient: 17\n\tSink: 1\n\tSample Specification: s16le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"s16le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 400000 usec\n\tSink Latency: 462361 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.format = \"WAV (Microsoft)\"\n\t\tapplication.name = \"paplay\"\n\t\tmedia.name = \"/tmp/t064-startup-7tmsi__f/signal.wav\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"16993\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"pacat\"\n\t\tapplication.language = \"C.UTF-8\"\n\t\twindow.x11.display = \":0\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:paplay\""
+        }
+      ],
+      "sink_input_buffer_us": 400000,
+      "sink_input_sink_us": 462361,
+      "q": {
+        "overrun_count": 0,
+        "underrun_count": 0,
+        "lines": []
+      },
+      "q_overrun_count": 0,
+      "q_underrun_count": 0
+    }
+  ],
+  "assistant_tests": {
+    "synthetic": {
+      "published_at": "2026-11-29T14:02:40.708099+07:00",
+      "published_ts": 1795935760.7077575,
+      "event_id": "1795935760707-0",
+      "published": {
+        "text": "Костян, ты тут?",
+        "lang": "ru",
+        "ts": "1795935760.708",
+        "trigger": "speech",
+        "speaker": "owner",
+        "spk_score": "0.62",
+        "seg_s": "1.20",
+        "pause_s": "0.85"
+      },
+      "capture_state": "active",
+      "first_audio": 1795935769.377,
+      "end_audio": 1795935769.947,
+      "replies": [
+        {
+          "event_id": "1795935769110-0",
+          "text": "Здесь.",
+          "reply_id": "abf910feabc2",
+          "seq": "0",
+          "final": "1",
+          "ts": "1795935760.708",
+          "meta": "{\"turn\": 187, \"window_turns\": 186, \"prompt_tokens\": 6496, \"completion_tokens\": 4, \"calc\": null, \"net\": null, \"ttft_s\": 0.068, \"tok_s\": null, \"finish_reason\": \"stop\", \"wall_s\": 7.91, \"max_tokens\": 300, \"reply\": \"Здесь.\", \"sentences\": 1, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.691, \"command\": 0.229, \"memory\": 0.076, \"aside\": 0.001}, \"s\": 5.336}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+        }
+      ],
+      "tts": [
+        {
+          "event_id": "1795935769377-0",
+          "reply_id": "abf910feabc2",
+          "phase": "first_audio",
+          "t": "1795935769.377",
+          "ts": "1795935760.708"
+        },
+        {
+          "event_id": "1795935769385-0",
+          "reply_id": "abf910feabc2",
+          "phase": "end",
+          "t": "1795935769.947",
+          "ts": "1795935760.708"
+        }
+      ],
+      "ambient": [
+        {
+          "event_id": "1795935766537-0",
+          "text": "Костян, ты тут?",
+          "decision": "respond",
+          "why": "name",
+          "state": "idle",
+          "ts": "1795935760.708",
+          "speaker": "owner",
+          "spk_raw": "owner",
+          "spk_score": "0.62",
+          "pause_s": "0.85",
+          "pause_wait": "",
+          "spk_win": "",
+          "spk_region": "",
+          "text_full": "",
+          "bcast": "",
+          "p_aside": "0.001"
+        }
+      ],
+      "first_audio_delay_s": 8.66924262046814,
+      "sinks_after": {
+        "seconds": 0.005367,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink #1\n\tState: RUNNING\n\tName: RDPSink\n\tDescription: RDP Sink\n\tDriver: module-rdp-sink.c\n\tSample Specification: s16le 2ch 44100Hz\n\tChannel Map: front-left,front-right\n\tOwner Module: 19\n\tMute: no\n\tVolume: front-left: 65536 / 100% / 0.00 dB,   front-right: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBase Volume: 65536 / 100% / 0.00 dB\n\tMonitor Source: RDPSink.monitor\n\tLatency: 532679 usec, configured 980000 usec\n\tFlags: DECIBEL_VOLUME LATENCY \n\tProperties:\n\t\tdevice.description = \"RDP Sink\"\n\t\tdevice.class = \"abstract\"\n\t\tdevice.icon_name = \"audio-card\"\n\tFormats:\n\t\tpcm"
+      },
+      "sink_inputs_after": {
+        "seconds": 0.005573,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Sink Input #0\n\tDriver: protocol-native.c\n\tOwner Module: 6\n\tClient: 1\n\tSink: 1\n\tSample Specification: float32le 1ch 22050Hz\n\tChannel Map: mono\n\tFormat: pcm, format.sample_format = \"\\\"float32le\\\"\"  format.rate = \"22050\"  format.channels = \"1\"  format.channel_map = \"\\\"mono\\\"\"\n\tCorked: no\n\tMute: no\n\tVolume: mono: 65536 / 100% / 0.00 dB\n\t        balance 0.00\n\tBuffer Latency: 568888 usec\n\tSink Latency: 436133 usec\n\tResample method: ffmpeg\n\tProperties:\n\t\tmedia.name = \"outputstream\"\n\t\tapplication.name = \"speaker.py\"\n\t\tnative-protocol.peer = \"UNIX socket client\"\n\t\tnative-protocol.version = \"35\"\n\t\tapplication.process.id = \"441\"\n\t\tapplication.process.user = \"valeriy\"\n\t\tapplication.process.host = \"LAPTOP-UVLAM3Q7\"\n\t\tapplication.process.binary = \"python3.10\"\n\t\tapplication.language = \"C\"\n\t\tapplication.process.machine_id = \"e3fde752611c4b688b5221347b07ad32\"\n\t\tmodule-stream-restore.id = \"sink-input-by-application-name:speaker.py\""
+      }
+    },
+    "live": {
+      "started_at": "2026-11-29T14:03:45.981219+07:00",
+      "started_ts": 1795935825.981245,
+      "capture_state": "active",
+      "attempts": [
+        {
+          "event_id": "1795935834100-0",
+          "text": "Костян, ты тут",
+          "lang": "ru",
+          "ts": "1795935833.600",
+          "stt_s": "0.359",
+          "trigger": "speech",
+          "pause_s": "1.31",
+          "pause_wait": "",
+          "seg_s": "0.99",
+          "speaker": "uncertain",
+          "spk_score": "0.374",
+          "spk_ms": "104"
+        },
+        {
+          "event_id": "1795935843574-0",
+          "text": "Костян, ты тут?",
+          "lang": "ru",
+          "ts": "1795935843.471",
+          "stt_s": "0.073",
+          "trigger": "speech",
+          "pause_s": "0.92",
+          "pause_wait": "",
+          "seg_s": "1.20",
+          "speaker": "uncertain",
+          "spk_score": "0.446",
+          "spk_ms": "25"
+        },
+        {
+          "event_id": "1795935853922-0",
+          "text": "Костян, ты тут",
+          "lang": "ru",
+          "ts": "1795935853.818",
+          "stt_s": "0.075",
+          "trigger": "speech",
+          "pause_s": "0.92",
+          "pause_wait": "",
+          "seg_s": "1.17",
+          "speaker": "owner",
+          "spk_score": "0.472",
+          "spk_ms": "25"
+        }
+      ],
+      "ambient": [
+        {
+          "event_id": "1795935836650-0",
+          "text": "Костян, ты тут",
+          "decision": "respond",
+          "why": "name",
+          "state": "idle",
+          "ts": "1795935833.600",
+          "speaker": "uncertain",
+          "spk_raw": "uncertain",
+          "spk_score": "0.374",
+          "pause_s": "1.31",
+          "pause_wait": "",
+          "spk_win": "",
+          "spk_region": "",
+          "text_full": "",
+          "bcast": "",
+          "p_aside": "0.000"
+        },
+        {
+          "event_id": "1795935846114-0",
+          "text": "Костян, ты тут?",
+          "decision": "respond",
+          "why": "name",
+          "state": "engaged",
+          "ts": "1795935843.471",
+          "speaker": "uncertain",
+          "spk_raw": "uncertain",
+          "spk_score": "0.446",
+          "pause_s": "0.92",
+          "pause_wait": "",
+          "spk_win": "",
+          "spk_region": "",
+          "text_full": "",
+          "bcast": "",
+          "p_aside": "0.000"
+        },
+        {
+          "event_id": "1795935856559-0",
+          "text": "Костян, ты тут",
+          "decision": "respond",
+          "why": "name",
+          "state": "engaged",
+          "ts": "1795935853.818",
+          "speaker": "owner",
+          "spk_raw": "owner",
+          "spk_score": "0.472",
+          "pause_s": "0.92",
+          "pause_wait": "",
+          "spk_win": "",
+          "spk_region": "",
+          "text_full": "",
+          "bcast": "",
+          "p_aside": "0.000"
+        }
+      ],
+      "replies": [
+        {
+          "event_id": "1795935839179-0",
+          "text": "Да.",
+          "reply_id": "11ef16f060a7",
+          "seq": "0",
+          "final": "1",
+          "ts": "1795935833.600",
+          "meta": "{\"turn\": 188, \"window_turns\": 187, \"prompt_tokens\": 6515, \"completion_tokens\": 3, \"calc\": null, \"net\": null, \"ttft_s\": 0.161, \"tok_s\": null, \"finish_reason\": \"stop\", \"wall_s\": 5.08, \"max_tokens\": 300, \"reply\": \"Да.\", \"sentences\": 1, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.983, \"command\": 0.011, \"memory\": 0.002}, \"s\": 2.546}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+        },
+        {
+          "event_id": "1795935848815-0",
+          "text": "Здесь.",
+          "reply_id": "bb66243771b0",
+          "seq": "0",
+          "final": "1",
+          "ts": "1795935843.471",
+          "meta": "{\"turn\": 189, \"window_turns\": 188, \"prompt_tokens\": 6534, \"completion_tokens\": 4, \"calc\": null, \"net\": null, \"ttft_s\": 0.156, \"tok_s\": null, \"finish_reason\": \"stop\", \"wall_s\": 5.24, \"max_tokens\": 300, \"reply\": \"Здесь.\", \"sentences\": 1, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.981, \"command\": 0.012, \"memory\": 0.004, \"aside\": 0.0}, \"s\": 2.535}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+        },
+        {
+          "event_id": "1795935859263-0",
+          "text": "Да.",
+          "reply_id": "a85362f1fea2",
+          "seq": "0",
+          "final": "1",
+          "ts": "1795935853.818",
+          "meta": "{\"turn\": 190, \"window_turns\": 189, \"prompt_tokens\": 6553, \"completion_tokens\": 3, \"calc\": null, \"net\": null, \"ttft_s\": 0.157, \"tok_s\": null, \"finish_reason\": \"stop\", \"wall_s\": 5.34, \"max_tokens\": 300, \"reply\": \"Да.\", \"sentences\": 1, \"mode\": \"A\", \"llm_calls\": [\"router\", \"chat\"], \"route\": {\"label\": \"chat\", \"raw\": \"chat\", \"probs\": {\"chat\": 0.976, \"command\": 0.017, \"memory\": 0.002}, \"s\": 2.632}, \"mem_hits\": [], \"note\": \"\", \"guard\": []}"
+        }
+      ],
+      "tts": [
+        {
+          "event_id": "1795935839247-0",
+          "reply_id": "11ef16f060a7",
+          "phase": "first_audio",
+          "t": "1795935839.248",
+          "ts": "1795935833.600"
+        },
+        {
+          "event_id": "1795935839249-0",
+          "reply_id": "11ef16f060a7",
+          "phase": "end",
+          "t": "1795935839.387",
+          "ts": "1795935833.600"
+        },
+        {
+          "event_id": "1795935848885-0",
+          "reply_id": "bb66243771b0",
+          "phase": "first_audio",
+          "t": "1795935848.885",
+          "ts": "1795935843.471"
+        },
+        {
+          "event_id": "1795935849080-0",
+          "reply_id": "bb66243771b0",
+          "phase": "end",
+          "t": "1795935849.385",
+          "ts": "1795935843.471"
+        },
+        {
+          "event_id": "1795935859291-0",
+          "reply_id": "a85362f1fea2",
+          "phase": "first_audio",
+          "t": "1795935859.291",
+          "ts": "1795935853.818"
+        },
+        {
+          "event_id": "1795935859292-0",
+          "reply_id": "a85362f1fea2",
+          "phase": "end",
+          "t": "1795935859.419",
+          "ts": "1795935853.818"
+        }
+      ],
+      "finished_at": "2026-11-29T14:04:44.079645+07:00",
+      "capture_state_end": "active"
+    }
+  },
+  "notes": [
+    {
+      "timestamp": "2026-11-29T13:54:31.879122+07:00",
+      "phase": "initial",
+      "kind": "environment",
+      "text": "Повторный read-only запрос Windows: OUT=Динамики (Realtek(R) Audio), IN=Набор микрофонов (Realtek(R) Audio). Внутри snapshot PowerShell запрос однажды завершился timeout 4 с; PulseAudio при этом отвечал нормально."
+    },
+    {
+      "timestamp": "2026-11-29T13:56:34.082504+07:00",
+      "phase": "windows_beep",
+      "kind": "owner_hearing",
+      "text": "Владелец: одиночный Windows beep слышен."
+    },
+    {
+      "timestamp": "2026-11-29T13:58:23.006484+07:00",
+      "phase": "A",
+      "kind": "owner_hearing",
+      "text": "Владелец: второй запуск (paplay A) отработал корректно, сигнал слышен; он большей длительности, чем предыдущий Windows beep."
+    },
+    {
+      "timestamp": "2026-11-29T14:00:53.894172+07:00",
+      "phase": "B",
+      "kind": "owner_hearing",
+      "text": "Владелец: после paplay B сигнал был слышен. Дополнительных различий по задержке владелец не отметил. Длинные фразы не проверяются: это отдельная T-063."
+    },
+    {
+      "timestamp": "2026-11-29T14:02:40.455843+07:00",
+      "phase": "C",
+      "kind": "owner_hearing",
+      "text": "Владелец: сигнал C есть. Уверенно сравнить A/B/C по синусоиде и длительным паузам сложно; это не считается доказательством отсутствия различий."
+    },
+    {
+      "timestamp": "2026-11-29T14:03:45.712975+07:00",
+      "phase": "synthetic",
+      "kind": "owner_hearing",
+      "text": "Владелец: никакого звука не слышал после синтетического теста, хотя brain создал 'Здесь.', а events:tts содержит first_audio/end."
+    },
+    {
+      "timestamp": "2026-11-29T14:05:34.975556+07:00",
+      "phase": "live",
+      "kind": "owner_hearing",
+      "text": "Владелец: ответ прозвучал только после второй фразы, с явным наложением двух ответов. Ответа на третью реплику не было. Первый ответ отдельно не слышен."
+    },
+    {
+      "timestamp": "2026-11-29T14:06:57.129343+07:00",
+      "phase": "live",
+      "kind": "owner_clarification",
+      "text": "Уточнение владельца: на вторую реплику был слышен ответ 'Здесь, здесь'."
+    }
+  ]
+}
