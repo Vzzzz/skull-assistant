@@ -2,6 +2,7 @@ import csv
 import json
 import sys
 import threading
+import types
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -9,6 +10,15 @@ import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "research/bench"))
+
+# Offline tests must import the harness without optional audio packages (CI has no SoundCard or Piper).
+soundcard = types.ModuleType("soundcard")
+soundcard.default_speaker = lambda: None
+soundcard.default_microphone = lambda: None
+sys.modules.setdefault("soundcard", soundcard)
+piper = types.ModuleType("piper")
+piper.PiperVoice = Mock()
+sys.modules.setdefault("piper", piper)
 
 import paired_audio as paired
 
