@@ -189,7 +189,7 @@ def test_fast_synth_blocks_on_full_pcm_without_reordering(monkeypatch, fx_enable
     speaker.fx = Mock(side_effect=lambda audio: (audio, 0.0))
     speaker.fake_voice.audio = np.ones(speaker.BLOCK * 2, dtype=np.int16)
     speaker.texts = ScriptedTexts([("rid", 7, "test", 1.0), ("rid", 7, None, 1.0)])
-    speaker.pending = 1
+    speaker.pending = 2  # one text and one sentinel, matching the main loop accounting
     for i in range(50):
         speaker.pcm.put(("old", i, np.zeros(1, dtype=np.float32), None))
 
@@ -218,6 +218,7 @@ def test_fast_synth_blocks_on_full_pcm_without_reordering(monkeypatch, fx_enable
     assert tail[1][2].shape == (speaker.BLOCK,)
     assert tail[2][2] is None
     assert speaker.fx.called is fx_enabled
+    assert speaker.pending == 0
 
 
 class ScriptedPCM:
@@ -347,3 +348,81 @@ def test_mode_done_does_not_stop_net_sfx(monkeypatch):
 
     assert speaker.sfx_cur["audio"] is speaker.sfx_net
     assert speaker.sfx_on.is_set(), "mode done stopped the unrelated net sound"
+
+
+def test_sentinel_decrements_pending_and_heartbeat_allows_idle(monkeypatch):
+    speaker, fake_redis = load_speaker(monkeypatch)
+
+    class IdlePCM(queue.Queue):
+        deadline = None
+
+        def get(self, timeout=None, block=True):
+            try:
+                return super().get(block=False)
+            except queue.Empty:
+                time.sleep(min(timeout or 0.05, 0.005))
+                if self.deadline is not None and time.monotonic() >= self.deadline:
+                    raise StopModule
+                raise
+
+    audio = np.ones(speaker.BLOCK, dtype=np.float32)
+    speaker.pcm = IdlePCM()
+    speaker.pcm.put(("rid", 0, audio, 100.0))
+    speaker.pending = 1
+    speaker.texts = ScriptedTexts([("rid", 0, None, 100.0)])
+    synth_errors = []
+    synth_thread = run_catching(speaker.synth, synth_errors)
+    synth_thread.join(0.5)
+    pending_after_sentinel = speaker.pending
+    assert [(item[0], item[1], item[2] is None) for item in speaker.pcm.queue] == [("rid", 0, False), ("rid", 0, True)]
+
+    real_monotonic = time.monotonic
+    monotonic_start = real_monotonic()
+    clock = lambda: 2000.0 + real_monotonic() - monotonic_start
+    fake_redis.clock = clock
+    monkeypatch.setattr(time, "time", clock)
+    speaker.SPEAKING_TTL_S = 0.04
+    speaker.TAIL_S = 0.01
+    deleted = threading.Event()
+    original_delete = fake_redis.delete
+
+    def delete_and_stop(key):
+        result = original_delete(key)
+        if key == "tts:speaking":
+            deleted.set()
+            raise StopModule
+        return result
+
+    fake_redis.delete = delete_and_stop
+
+    class Player:
+        latency = 0.0
+
+        def play(self, chunk):
+            pass
+
+    class PlayerContext:
+        def __enter__(self):
+            return Player()
+
+        def __exit__(self, *args):
+            return None
+
+    speaker.sc = SimpleNamespace(default_speaker=lambda: SimpleNamespace(
+        player=lambda **kwargs: PlayerContext(),
+    ))
+    play_errors = []
+    speaker.pcm.deadline = time.monotonic() + 0.35
+    play_thread = run_catching(speaker.play, play_errors)
+    time.sleep(0.12)
+    speaking_during_idle = fake_redis.exists("tts:speaking")
+    play_thread.join(0.5)
+
+    assert not synth_thread.is_alive() and not play_thread.is_alive()
+    assert all(isinstance(exc, StopModule) for exc in synth_errors + play_errors), repr(synth_errors + play_errors)
+    assert pending_after_sentinel == 0, "sentinel did not complete exactly one pending item"
+    assert not speaking_during_idle, "heartbeat kept tts:speaking alive after the tail"
+    assert deleted.is_set()
+    assert not fake_redis.exists("tts:speaking")
+    phases = [call[2]["phase"] for call in fake_redis.calls if call[0] == "xadd"]
+    assert phases == ["first_audio", "end"]

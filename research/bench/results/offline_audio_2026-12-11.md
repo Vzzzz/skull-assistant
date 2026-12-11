@@ -69,3 +69,37 @@ git diff --check
 Все четыре группы аудита №7–10 покрыты mocks и минимальными правками. Это **не доказательство акустического исправления I-15**. Следующий шаг — отдельный живой гейт после приёмки кода: очереди/TTL/SFX и захват проверить на стенде без изменения blocksize, с сохранением прежней методики T-066.
 
 Merge, rebase и изменения main не выполнялись. Разрешён только push `feat/T-068-offline-audio`.
+
+## Дополнение по приёмке: I-29
+
+BASE исправления: `80c0fd38c9db457196bc763868d81a28954a9d77`.
+
+**Причина.** Ветка `text is None` в `synth()` выполняла `continue` до `try/finally`, поэтому sentinel не завершал свой queue item в `pending`. Для idle требуется `pending == 0 and pcm.empty()`; при несогласованном счётчике `play()` не снимал `tts:speaking`, а независимый heartbeat продолжал его продлевать.
+
+**Правка.** Sentinel перенесён внутрь `try`, поэтому общий `finally` выполняется ровно один раз и для sentinel. Постановка sentinel в main теперь симметрично увеличивает `pending`: каждый поставленный в `texts` элемент имеет один decrement. Это необходимо, чтобы обычная пара «текст + sentinel» завершалась с `pending == 0`, а не уходила в `-1`. События шины, PCM и порядок `reply_id/seq` не изменены.
+
+**Доказательство.** Новый `test_sentinel_decrements_pending_and_heartbeat_allows_idle`:
+
+- на исходном BASE: `pending 1 → 1`, флаг остаётся в idle, удаление не происходит — тест падает;
+- после правки: `pending 1 → 0`; после последнего PCM и `TAIL_S` вызывается удаление `tts:speaking`, heartbeat останавливается вместе с `play()` и флаг не восстанавливается;
+- порядок в PCM: последний audio → sentinel; `events:tts`: `first_audio` → `end`;
+- существующий backpressure-тест с парой «текст + sentinel» дополнительно подтверждает `pending 2 → 0`, порядок двух PCM-кусков и sentinel и FX off/on.
+
+```bash
+/home/valeriy/skull-assistant/.venv/bin/pytest -o addopts='' -q \
+  tests/unit/test_tts_audio.py::test_sentinel_decrements_pending_and_heartbeat_allows_idle
+# 1 passed.
+
+/home/valeriy/skull-assistant/.venv/bin/pytest -o addopts='' -q \
+  tests/unit/test_tts_audio.py tests/unit/test_capture_audio.py
+# 9 passed.
+
+/home/valeriy/skull-assistant/.venv/bin/pytest -q
+/home/valeriy/skull-assistant/.venv/bin/pytest -o addopts='' -q
+# Штатный suite зелёный; для счётчика: 544 passed, 1 warning in 1.29s.
+
+git diff --check
+# Чисто.
+```
+
+Diff I-29 затрагивает только `services/tts/speaker.py`, `tests/unit/test_tts_audio.py` и этот MD. Итоговый HEAD и stat указываются в отчёте после commit. Живой звук по-прежнему не проверялся; доказано только состояние очереди/Redis на mocks. Merge и push main не выполняются.

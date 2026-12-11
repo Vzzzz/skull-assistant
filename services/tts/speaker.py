@@ -52,7 +52,7 @@ SFX_BLOCK = RATE // 10       # 0.1-s pieces of the loop (0.2 s, two queued: the 
 
 texts = queue.Queue(maxsize=64)  # (reply_id, seq, text, ts); full input applies backpressure to the bus reader
 pcm = queue.Queue(maxsize=50)    # (reply_id, seq, float32 mono chunk, ts); 50 x 0.2 s at most
-pending = 0                  # sentences taken by the main loop and not yet fully synthesized
+pending = 0                  # text/sentinel entries queued by the main loop and not yet processed by synth
 lock = threading.Lock()
 pcm_lock = threading.Lock()  # one check/insert order for speech and SFX producers
 sfx_lock = threading.Lock()  # current mode/net sound selection
@@ -76,10 +76,10 @@ def synth():
     global pending
     while True:
         reply_id, seq, text, ts = texts.get()
-        if text is None:            # end of a reply: passes the player in order, after its last chunk
-            put_pcm((reply_id, seq, None, ts))
-            continue
         try:
+            if text is None:        # end of a reply: passes the player in order, after its last chunk
+                put_pcm((reply_id, seq, None, ts))
+                continue
             t0 = time.perf_counter()
             audio = np.concatenate([c.audio_int16_array for c in voice.synthesize(text)])
             print(f"tts: synth {(time.perf_counter() - t0) * 1000:.0f} ms for {len(audio) / RATE:.1f} s (#{seq})", flush=True)
@@ -278,4 +278,6 @@ while True:
                 pending += 1
             texts.put((reply_id, seq, text, ts))
         if fields.get(b'final') == b'1' or b'reply_id' not in fields:
+            with lock:
+                pending += 1
             texts.put((reply_id, seq, None, ts))
