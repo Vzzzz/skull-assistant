@@ -6,17 +6,18 @@ player blocksize; the same PCM bytes are fed in 200 ms chunks. Hearing notes are
 separately from automatic acoustic candidates.
 """
 import argparse
+import copy
 import csv
 import hashlib
 import json
 import subprocess
+import threading
 import time
 import wave
 from pathlib import Path
 
 import numpy as np
 import soundcard as sc
-from piper import PiperVoice
 
 import soundcard_latency as base
 import startup_audio as prior
@@ -58,7 +59,9 @@ def load_data(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def save(path, data):
+def save(path, data, only_run=None):
+    if only_run is not None:
+        data = {**data, "runs": {only_run: data["runs"][only_run]}}
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     rows = []
     for variant, run in data["runs"].items():
@@ -132,6 +135,8 @@ def write_wav(path, pcm):
 
 
 def prepare(args):
+    from piper import PiperVoice
+
     data = load_data(args.output)
     if data["pcm"]:
         raise SystemExit("PCM already prepared")
@@ -216,6 +221,83 @@ def current_metrics(player=None):
     return result
 
 
+def model_monitor_pause(player, pactl_call, save_call, clock=time.monotonic):
+    """Model a paused PCM feeder; this is not an acoustic measurement."""
+    start = clock()
+    initial_buffer = float(player.latency)
+    pactl_call()
+    after_pactl = clock()
+    save_call()
+    end = clock()
+    pause = end - start
+    return {
+        "initial_buffer_s": initial_buffer,
+        "pactl_s": after_pactl - start,
+        "save_s": end - after_pactl,
+        "pause_s": pause,
+        "buffer_depleted_after_s": initial_buffer if pause >= initial_buffer else None,
+        "remaining_buffer_s": max(0.0, initial_buffer - pause),
+    }
+
+
+def feed_pcm(player, audio, record, seconds, stop_event, clock=time.time):
+    pos = 0
+    while not stop_event.is_set() and clock() - record["started_ts"] < seconds:
+        player.play(audio[pos:pos + FEED_CHUNK])
+        record["chunks"] += 1
+        pos = (pos + FEED_CHUNK) % len(audio)
+
+
+class RunMonitor:
+    def __init__(self, path, data, variant, player, total_offset):
+        self.path = path
+        self.data = data
+        self.variant = variant
+        self.record = data["runs"][variant]
+        self.player = player
+        self.offset = total_offset
+        self.stop_event = threading.Event()
+        self.thread = threading.Thread(target=self._run, name=f"{variant}-monitor", daemon=True)
+
+    def start(self):
+        self.thread.start()
+
+    def close(self):
+        self.stop_event.set()
+        self.thread.join()
+
+    def probe(self):
+        elapsed = time.time() - self.record["started_ts"]
+        sample = {
+            "elapsed_s": round(elapsed, 3),
+            "timestamp": base.stamp(),
+            "chunks": self.record["chunks"],
+            **current_metrics(self.player),
+        }
+        q = base.q_events(self.offset)
+        self.offset = base.log_offset()
+        sample["q_overrun_count"] = q["overrun_count"]
+        sample["q_underrun_count"] = q["underrun_count"]
+        self.record["samples"].append(sample)
+        save(OUT_DIR / f"{self.variant}-checkpoint.json", self.data, only_run=self.variant)
+        if sample["pactl_timed_out"] or q["overrun_count"] or q["underrun_count"]:
+            self.record["degradation"] = sample
+            print(f"DEGRADATION {self.variant} at {elapsed:.1f} s; stop PCM", flush=True)
+            self.stop_event.set()
+        elif round(elapsed) % 30 < 5:
+            print(f"RUN {self.variant}: {elapsed:.0f}/{self.record['requested_s']} s", flush=True)
+
+    def _run(self):
+        try:
+            while not self.stop_event.is_set():
+                self.probe()
+                self.stop_event.wait(5.0)
+        except Exception as e:
+            self.record["error"] = f"{type(e).__name__}: {e}"
+            self.record["degradation"] = self.record["degradation"] or {"error": self.record["error"]}
+            self.stop_event.set()
+
+
 def run(args):
     data = load_data(args.output)
     variant = args.variant
@@ -237,42 +319,20 @@ def run(args):
         "error": None,
     }
     data["runs"][variant] = record
-    save(args.output, data)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     total_offset = base.log_offset()
-    offset = total_offset
-    pos = 0
-    next_probe = 0.0
+    monitor = None
     try:
         with sc.default_speaker().player(samplerate=RATE, channels=1, blocksize=blocksize) as player:
-            while time.time() - record["started_ts"] < args.seconds:
-                player.play(audio[pos:pos + FEED_CHUNK])
-                record["chunks"] += 1
-                pos = (pos + FEED_CHUNK) % len(audio)
-                elapsed = time.time() - record["started_ts"]
-                if elapsed < next_probe:
-                    continue
-                next_probe = elapsed + 5.0
-                sample = {
-                    "elapsed_s": round(elapsed, 3),
-                    "timestamp": base.stamp(),
-                    "chunks": record["chunks"],
-                    **current_metrics(player),
-                }
-                q = base.q_events(offset)
-                offset = base.log_offset()
-                sample["q_overrun_count"] = q["overrun_count"]
-                sample["q_underrun_count"] = q["underrun_count"]
-                record["samples"].append(sample)
-                save(args.output, data)
-                if sample["pactl_timed_out"] or q["overrun_count"] or q["underrun_count"]:
-                    record["degradation"] = sample
-                    print(f"DEGRADATION {variant} at {elapsed:.1f} s; stop PCM", flush=True)
-                    break
-                if round(elapsed) % 30 < 5:
-                    print(f"RUN {variant}: {elapsed:.0f}/{args.seconds} s", flush=True)
+            monitor = RunMonitor(args.output, data, variant, player, total_offset)
+            monitor.start()
+            feed_pcm(player, audio, record, args.seconds, monitor.stop_event)
     except Exception as e:
         record["error"] = f"{type(e).__name__}: {e}"
         record["degradation"] = record["degradation"] or {"error": record["error"]}
+    finally:
+        if monitor is not None:
+            monitor.close()
     record["finished_at"] = base.stamp()
     record["wall_s"] = time.time() - record["started_ts"]
     record["q_total"] = base.q_events(total_offset)
@@ -326,7 +386,7 @@ def control(args):
             sample["q_overrun_count"] = q["overrun_count"]
             sample["q_underrun_count"] = q["underrun_count"]
             record["samples"].append(sample)
-            save(args.output, data)
+            save(OUT_DIR / "paplay-checkpoint.json", data, only_run="paplay")
             if sample["pactl_timed_out"] or q["overrun_count"] or q["underrun_count"]:
                 record["degradation"] = sample
                 p.terminate()
@@ -428,33 +488,46 @@ def marker_candidates(audio):
     }
 
 
-def acoustic_analysis(audio, expected_period):
-    markers, detection = marker_candidates(audio)
+def analyze_markers(markers, expected_period, duration_s=None):
+    markers = copy.deepcopy(markers)
     intervals = [round(markers[i + 1]["start_s"] - m["start_s"], 4) for i, m in enumerate(markers[:-1])]
-    offsets = [round(m["start_s"] - markers[0]["start_s"] - i * expected_period, 4) for i, m in enumerate(markers)] if markers else []
-    missing = sum(max(0, round(x / expected_period) - 1) for x in intervals if x > expected_period * 1.5)
     duplicates = [i for i, x in enumerate(intervals) if x < expected_period * 0.5]
+    grid_indices = [0] if markers else []
+    for i, interval in enumerate(intervals):
+        step = 0 if i in duplicates else max(1, round(interval / expected_period))
+        grid_indices.append(grid_indices[-1] + step)
+    for marker, grid_index in zip(markers, grid_indices):
+        marker["grid_index"] = grid_index
+    offsets = [
+        round(m["start_s"] - markers[0]["start_s"] - grid_index * expected_period, 4)
+        for m, grid_index in zip(markers, grid_indices)
+    ] if markers else []
+    missing = sum(max(0, b - a - 1) for a, b in zip(grid_indices, grid_indices[1:]))
     candidates = []
     if intervals:
         normal_i = min(range(len(intervals)), key=lambda i: abs(intervals[i] - expected_period))
         defect_i = max(range(len(intervals)), key=lambda i: abs(intervals[i] - expected_period))
         for kind, i in (("normal", normal_i), ("max_interval_deviation", defect_i)):
             start = max(0.0, markers[i]["start_s"] - 5.0)
+            end = start + 30.0 if duration_s is None else min(duration_s, start + 30.0)
             candidates.append({
                 "kind": kind,
                 "start_s": round(start, 3),
-                "end_s": round(min(len(audio) / RATE, start + 30.0), 3),
+                "end_s": round(end, 3),
                 "marker_index": i,
+                "marker_grid_index": markers[i]["grid_index"],
                 "interval_s": intervals[i],
                 "interval_deviation_s": round(intervals[i] - expected_period, 4),
             })
     elif markers:
-        candidates.append({"kind": "single_marker", "start_s": max(0.0, markers[0]["start_s"] - 5.0), "end_s": min(len(audio) / RATE, markers[0]["start_s"] + 25.0)})
+        start = max(0.0, markers[0]["start_s"] - 5.0)
+        end = markers[0]["start_s"] + 25.0 if duration_s is None else min(duration_s, markers[0]["start_s"] + 25.0)
+        candidates.append({"kind": "single_marker", "start_s": start, "end_s": end})
     return {
         "markers": markers,
-        "detection": detection,
         "count": len(markers),
         "intervals_s": intervals,
+        "grid_indices": grid_indices,
         "grid_offsets_s": offsets,
         "drift_s": round(offsets[-1] - offsets[0], 4) if offsets else None,
         "missing_count": missing,
@@ -463,22 +536,90 @@ def acoustic_analysis(audio, expected_period):
     }
 
 
-def analyze(args):
-    data = load_data(args.output)
-    source = Path(args.record)
+def acoustic_analysis(audio, expected_period):
+    markers, detection = marker_candidates(audio)
+    return {
+        "detection": detection,
+        **analyze_markers(markers, expected_period, len(audio) / RATE),
+    }
+
+
+def analysis_period(data, label):
+    return 1.2 if label == "calibration" else data["pcm"]["unit"]["duration_s"]
+
+
+def analyze_source(data, source, label):
     original_sha = hashlib.sha256(source.read_bytes()).hexdigest()
     audio = read_external(source)
-    result = {
-        "label": args.label,
+    return {
+        "label": label,
         "source_name": source.name,
         "source_sha256": original_sha,
         "source_duration_s": len(audio) / RATE,
         "source_rate": RATE,
-        **acoustic_analysis(audio, 1.2 if args.label == "calibration" else data["pcm"]["unit"]["duration_s"]),
+        **acoustic_analysis(audio, analysis_period(data, label)),
+        "analysis_origin": "offline decode of the saved recording",
+        "playback_performed": False,
     }
+
+
+def reindex_analysis(analysis, expected_period):
+    result = copy.deepcopy(analysis)
+    result.update(analyze_markers(
+        analysis.get("markers", []),
+        expected_period,
+        analysis.get("source_duration_s"),
+    ))
+    result["analysis_origin"] = "offline reindex of saved marker detections"
+    result["playback_performed"] = False
+    return result
+
+
+def analyze(args):
+    data = load_data(args.output)
+    result = analyze_source(data, Path(args.record), args.label)
     data["acoustic"][args.label] = result
     save(args.output, data)
     print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+def reanalyze(args):
+    if args.output.exists():
+        raise SystemExit(f"refusing to overwrite existing results: {args.output}")
+    source_path = Path(args.source)
+    data = load_data(source_path)
+    original = copy.deepcopy(data)
+    data["reanalysis_created"] = base.stamp()
+    data["acoustic"] = {}
+    for label, analysis in original["acoustic"].items():
+        data["acoustic"][label] = reindex_analysis(analysis, analysis_period(data, label))
+    data["acoustic"][args.label] = analyze_source(data, Path(args.record), args.label)
+    data["offline_step0"] = {
+        "timestamp": base.stamp(),
+        "analysis_only": True,
+        "new_audio_playback": False,
+        "source_result": str(source_path),
+        "source_result_sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+        "original_acoustic": original["acoustic"],
+        "reindexed_labels": list(original["acoustic"]),
+        "decoded_labels": [args.label],
+        "programmatic_runs_copied_unchanged": data["runs"] == original["runs"],
+        "original_runs_sha256": hashlib.sha256(json.dumps(
+            original["runs"], ensure_ascii=False, sort_keys=True,
+        ).encode()).hexdigest(),
+        "production_speaker_used": False,
+    }
+    save(args.output, data)
+    print(json.dumps({
+        "acoustic": {label: {
+            "count": result["count"],
+            "missing_count": result["missing_count"],
+            "duplicate_interval_indices": result["duplicate_interval_indices"],
+            "drift_s": result["drift_s"],
+            "analysis_origin": result["analysis_origin"],
+        } for label, result in data["acoustic"].items()},
+        "offline_step0": {k: v for k, v in data["offline_step0"].items() if k != "original_acoustic"},
+    }, ensure_ascii=False, indent=2))
 
 
 def mark_degraded(args):
@@ -521,6 +662,10 @@ def main():
     an = sub.add_parser("analyze")
     an.add_argument("--record", required=True)
     an.add_argument("--label", required=True)
+    re = sub.add_parser("reanalyze")
+    re.add_argument("--source", required=True)
+    re.add_argument("--record", required=True)
+    re.add_argument("--label", required=True)
     md = sub.add_parser("mark-degraded")
     md.add_argument("--variant", required=True)
     md.add_argument("--last-sample", type=float, required=True)
@@ -538,6 +683,7 @@ def main():
         "run": run,
         "control": control,
         "analyze": analyze,
+        "reanalyze": reanalyze,
         "mark-degraded": mark_degraded,
         "note": note,
     }[args.command](args)
