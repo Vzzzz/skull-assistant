@@ -1,0 +1,425 @@
+{
+  "task": "T-067",
+  "created": "2026-12-11T16:26:42+0700",
+  "base": "f5a6cd98c6aff6d5d6f82869ac498e51527c7718",
+  "model": {
+    "id": "deepvk/USER2-small",
+    "revision": "23f65b34cf7632032061f5cc66c14714e6d4cee4",
+    "license": "apache-2.0",
+    "url": "https://huggingface.co/deepvk/USER2-small",
+    "source_sha256": "f4fb765b2302192d3ac2315fd3ee0951f23efca4ad4ad19636b637e81d790529",
+    "source_bytes": 137572816,
+    "context": 8192,
+    "hidden_dim": 384,
+    "mrl_dims": [
+      128,
+      256,
+      384
+    ]
+  },
+  "runtime": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "onnxruntime": "1.23.2",
+    "onnx": "1.23.2",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.20.2",
+    "huggingface_hub": "2.7.0"
+  },
+  "threads": 4,
+  "method": {
+    "runs": [
+      "ctx_probe_gemma4_e4b-it-qat_v5_mem-dropped-hybrid-k3_trim_2048.json",
+      "ctx_probe_gemma4_e4b-it-qat_s7_v5_mem-dropped-hybrid-k3_trim_2048.json"
+    ],
+    "top_k": 3,
+    "hybrid_kw_weight": 0.5,
+    "scope": "dropped, FIFO window_turns from the saved logs",
+    "documents": "saved user/reply exchanges; no new LLM calls",
+    "latency_shared_by_mrl_dims": true,
+    "texts_and_vectors_saved": false
+  },
+  "measurements": [
+    {
+      "name": "embeddinggemma",
+      "runtime": "llama.cpp CPU llama-server",
+      "cold_start_s": 1.3739985300016997,
+      "cold_start_scope": "process spawn to /health, including model load",
+      "latency": {
+        "count": 240,
+        "p50_s": 0.06538375899890525,
+        "p95_s": 0.2036107402001107,
+        "mean_s": 0.0876899472083475,
+        "first_cold_s": 0.07710121800118941
+      },
+      "memory": {
+        "rss_without_model_mb": null,
+        "rss_loaded_mb": 382.8203125,
+        "rss_after_dataset_mb": 398.5625,
+        "hwm_mb": 398.5625,
+        "note": "llama-server loads during process startup; no-model server RSS is not available"
+      },
+      "model_file_bytes": 333590944,
+      "model_sha256": "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63",
+      "dims": {
+        "768": {
+          "runs": [
+            {
+              "seed": 42,
+              "modes": {
+                "embed": {
+                  "hits": 12,
+                  "probes": 15,
+                  "recall": 0.8
+                },
+                "hybrid": {
+                  "hits": 12,
+                  "probes": 15,
+                  "recall": 0.8
+                },
+                "kw": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                }
+              }
+            },
+            {
+              "seed": 7,
+              "modes": {
+                "embed": {
+                  "hits": 14,
+                  "probes": 15,
+                  "recall": 0.9333333333333333
+                },
+                "hybrid": {
+                  "hits": 14,
+                  "probes": 15,
+                  "recall": 0.9333333333333333
+                },
+                "kw": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "USER2-small",
+      "runtime": "ONNX Runtime CPU, mean pooling",
+      "cold_start_s": 0.9146933400006674,
+      "cold_start_scope": "tokenizer plus ONNX session creation in an already started harness",
+      "latency": {
+        "count": 240,
+        "p50_s": 0.012975616000403534,
+        "p95_s": 0.025284397950872513,
+        "mean_s": 0.01495414242078823,
+        "first_cold_s": 0.016176520000954042
+      },
+      "memory": {
+        "rss_without_model_mb": 333.08984375,
+        "rss_loaded_mb": 524.09375,
+        "rss_after_dataset_mb": 544.69140625,
+        "hwm_mb": 579.22265625
+      },
+      "model_file_bytes": 137825021,
+      "model_sha256": "0d603b2b67deef2065ea320f7ee5a55c90046f161488e1796ea0f58d77e64e6e",
+      "dims": {
+        "128": {
+          "runs": [
+            {
+              "seed": 42,
+              "modes": {
+                "embed": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                },
+                "hybrid": {
+                  "hits": 12,
+                  "probes": 15,
+                  "recall": 0.8
+                },
+                "kw": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                }
+              }
+            },
+            {
+              "seed": 7,
+              "modes": {
+                "embed": {
+                  "hits": 14,
+                  "probes": 15,
+                  "recall": 0.9333333333333333
+                },
+                "hybrid": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                },
+                "kw": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                }
+              }
+            }
+          ]
+        },
+        "256": {
+          "runs": [
+            {
+              "seed": 42,
+              "modes": {
+                "embed": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                },
+                "hybrid": {
+                  "hits": 12,
+                  "probes": 15,
+                  "recall": 0.8
+                },
+                "kw": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                }
+              }
+            },
+            {
+              "seed": 7,
+              "modes": {
+                "embed": {
+                  "hits": 14,
+                  "probes": 15,
+                  "recall": 0.9333333333333333
+                },
+                "hybrid": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                },
+                "kw": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                }
+              }
+            }
+          ]
+        },
+        "384": {
+          "runs": [
+            {
+              "seed": 42,
+              "modes": {
+                "embed": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                },
+                "hybrid": {
+                  "hits": 12,
+                  "probes": 15,
+                  "recall": 0.8
+                },
+                "kw": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                }
+              }
+            },
+            {
+              "seed": 7,
+              "modes": {
+                "embed": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                },
+                "hybrid": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                },
+                "kw": {
+                  "hits": 13,
+                  "probes": 15,
+                  "recall": 0.8666666666666667
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "export_validation": {
+    "model_id": "deepvk/USER2-small",
+    "revision": "23f65b34cf7632032061f5cc66c14714e6d4cee4",
+    "source": "/home/valeriy/skull-assistant/models/hf/USER2-small",
+    "source_sha256": "f4fb765b2302192d3ac2315fd3ee0951f23efca4ad4ad19636b637e81d790529",
+    "source_bytes": 137572816,
+    "onnx": "/home/valeriy/skull-assistant/models/hf/USER2-small/model.onnx",
+    "onnx_sha256": "0d603b2b67deef2065ea320f7ee5a55c90046f161488e1796ea0f58d77e64e6e",
+    "onnx_bytes": 137825021,
+    "load_and_export_s": 6.4073021589993004,
+    "validation_max_abs_diff": 6.984919309616089e-07,
+    "validation_samples": 2,
+    "runtime": {
+      "python": "3.10.12",
+      "numpy": "2.2.6",
+      "onnxruntime": "1.23.2",
+      "onnx": "1.23.2",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.20.2",
+      "huggingface_hub": "2.7.0"
+    },
+    "providers": [
+      "CPUExecutionProvider"
+    ]
+  },
+  "gate": {
+    "dims": {
+      "128": {
+        "per_set": [
+          {
+            "seed": 42,
+            "modes": {
+              "embed": {
+                "baseline": 0.8,
+                "candidate": 0.8666666666666667,
+                "delta": 0.06666666666666665,
+                "passed": true
+              },
+              "hybrid": {
+                "baseline": 0.8,
+                "candidate": 0.8,
+                "delta": 0.0,
+                "passed": true
+              }
+            }
+          },
+          {
+            "seed": 7,
+            "modes": {
+              "embed": {
+                "baseline": 0.9333333333333333,
+                "candidate": 0.9333333333333333,
+                "delta": 0.0,
+                "passed": true
+              },
+              "hybrid": {
+                "baseline": 0.9333333333333333,
+                "candidate": 0.8666666666666667,
+                "delta": -0.06666666666666665,
+                "passed": false
+              }
+            }
+          }
+        ],
+        "recall_passed": false
+      },
+      "256": {
+        "per_set": [
+          {
+            "seed": 42,
+            "modes": {
+              "embed": {
+                "baseline": 0.8,
+                "candidate": 0.8666666666666667,
+                "delta": 0.06666666666666665,
+                "passed": true
+              },
+              "hybrid": {
+                "baseline": 0.8,
+                "candidate": 0.8,
+                "delta": 0.0,
+                "passed": true
+              }
+            }
+          },
+          {
+            "seed": 7,
+            "modes": {
+              "embed": {
+                "baseline": 0.9333333333333333,
+                "candidate": 0.9333333333333333,
+                "delta": 0.0,
+                "passed": true
+              },
+              "hybrid": {
+                "baseline": 0.9333333333333333,
+                "candidate": 0.8666666666666667,
+                "delta": -0.06666666666666665,
+                "passed": false
+              }
+            }
+          }
+        ],
+        "recall_passed": false
+      },
+      "384": {
+        "per_set": [
+          {
+            "seed": 42,
+            "modes": {
+              "embed": {
+                "baseline": 0.8,
+                "candidate": 0.8666666666666667,
+                "delta": 0.06666666666666665,
+                "passed": true
+              },
+              "hybrid": {
+                "baseline": 0.8,
+                "candidate": 0.8,
+                "delta": 0.0,
+                "passed": true
+              }
+            }
+          },
+          {
+            "seed": 7,
+            "modes": {
+              "embed": {
+                "baseline": 0.9333333333333333,
+                "candidate": 0.8666666666666667,
+                "delta": -0.06666666666666665,
+                "passed": false
+              },
+              "hybrid": {
+                "baseline": 0.9333333333333333,
+                "candidate": 0.8666666666666667,
+                "delta": -0.06666666666666665,
+                "passed": false
+              }
+            }
+          }
+        ],
+        "recall_passed": false
+      }
+    },
+    "recall_tolerance_abs": 0.02,
+    "hwm_limit_mb": 421,
+    "hwm_passed": false,
+    "p95_limit_s": 0.22397181422012177,
+    "p95_passed": true,
+    "advantages": {
+      "memory": false,
+      "latency": true,
+      "context_at_not_lower_recall": false
+    },
+    "passed_dims": [],
+    "passed": false
+  }
+}
