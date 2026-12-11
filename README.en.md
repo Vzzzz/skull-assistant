@@ -39,7 +39,7 @@ The full voice loop runs as a set of systemd units on a Redis Streams bus:
 
 The evaluation set **CTX-1** (60 turns with anchors for memory, arithmetic and "don't make things up") was run on 14 models from 1.7B to 9B; it picked the brain and measured what memory and the router add (`research/eval/`). The memory budget of the whole mode A — voice stack, VLM with projector, embedder, YOLO detector — was measured all at once: **6.3–6.5 GB of the 7.6 GB available on Orin** (bench-based estimate, `docs/MEMORY_BUDGET.md` §2).
 
-Not there yet: a live voice dialogue on the Jetson (mode A is resident; the sound and camera components still need to be ordered), an own wake word on an MCU (sibling project), interrupting the skull while it speaks (barge-in), an object detector for the scene (full M7); fact checking via the network is done as a reference lookup (Wikipedia, D-031) — whole-web search and an agentic mode are outside the current priority. Tests on `core/` — **535** in seconds, no models or GPU, the same run in CI. Queue: `docs/TASKS.md`; milestone plan: `docs/ROADMAP.md` §7a.
+Not there yet: a live voice dialogue on the Jetson (mode A is resident; the sound and camera components still need to be ordered), an own wake word on an MCU (sibling project), interrupting the skull while it speaks (barge-in), an object detector for the scene (full M7); fact checking via the network is done as a reference lookup (Wikipedia, D-031) — whole-web search and an agentic mode are outside the current priority. Tests on `core/` — **561** in seconds, no models or GPU, the same run in CI. Queue: `docs/TASKS.md`; milestone plan: `docs/ROADMAP.md` §7a.
 
 ## First numbers from the device (Jetson Orin Nano Super 8 GB, November 2, 2026)
 
