@@ -102,3 +102,16 @@ GitHub API: PR открыт, HEAD по-прежнему `ba407159aca170954aca7ca
 **Для обновления прода — отдельный гейт после успешного rebase:** на стенде и Jetson — CUDA-сборка, текстовый сценарий с mmproj и edit/shift reuse; CTX-1 через шину, три точки памяти skull-llm и пик режима A; на Orin — OOM 0 и соблюдение гейта 7.0 ГБ. Старые числа на новый upstream автоматически не переносятся. Если прод не обновляем, Jetson для разрешения конфликта PR не трогаем.
 
 Работу выполнять только в отдельном `~/llama.cpp-pr`, не в прод-клоне. `git push --force-with-lease`, комментарии и описание PR — только после проверки и действием владельца.
+
+### Приёмка стендовых проверок (ядро, 2026-12-18)
+
+Принят локальный HEAD `52da2dcd7e728ba40a5f579a169e737a21f8b9a3` поверх upstream/master `0e66caddc718cfabf35b7c04c4097a8cfa26eb4e`. Исходный HEAD сохранён в `backup/pr31621-ba40715`. Range-diff показал только заданную интеграцию shares_cells и fixture; шесть файлов PR, `git diff --check` чистый, `GGML_CUDA=OFF`, `LLAMA_BUILD_SERVER=ON`.
+
+Независимые прогоны ядра:
+- focused: `test_cache_reuse_mtmd.py`, `test_vision_api.py`, `test_ctx_shift.py`, `test_slot_save.py`, `test_share_prompt.py` — **70 passed**;
+- контроль на неизменённом master: `test_cache_reuse_text_prompt_with_mmproj` ожидаемо падает на `assert 69 < 69`; на PR проходит;
+- полный стандартный `tools/server/tests` без `SLOW_TESTS=1`: **745 passed, 10 skipped** за 465,48 с.
+
+Тестовые серверы остановлены, временный worktree удалён. Продовые процессы, `~/llama.cpp`, `~/llama.cpp-fork` и Jetson не затрагивались. GitHub PR по-прежнему содержит старый `ba40715`; push и внешние комментарии не выполнялись.
+
+**Вердикт:** ветка готова к ревью владельца и `push --force-with-lease`. CUDA и латентность нового upstream на стенде/Orin не измерялись; гейт прода не переносится автоматически.
