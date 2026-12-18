@@ -73,10 +73,32 @@
 
 Полный отчёт — [`PR_31621_REVIEW.md`](PR_31621_REVIEW.md). Проверены PR HEAD `ba40715` и `upstream/master` `a946eb541`; ядро независимо подтвердило оба finding по объектам git. **Блокеров в текущем PR не найдено.** Динамические тесты в этой задаче не запускались.
 
-При следующем rebase обязательно:
+При rebase на проверенную тогда ревизию `a946eb541` требовалось:
 
-1. Сохранить появившуюся в upstream после базы PR инвалидацию running hashes (`hashes.resize()` в `server_tokens::set_token`, коммит `429460dc0`). Потеря строки при ручном разрешении переноса может дать неправильную границу общего префикса.
+1. Сохранить появившуюся в upstream после базы PR инвалидацию running hashes (`hashes.resize()` в `server_tokens::set_token`, коммит `429460dc0`). Это требование относится к старой ревизии; актуализация — §9.
 2. Обновить тестовый fixture после переезда ресурсов `ggml-org` → `ggml-org-dev` (коммит `664f031f4`); предпочтителен локальный/кешированный image fixture, минимум — `timeout` и `raise_for_status()` у HTTP-запроса.
 3. Прогнать `test_cache_reuse_mtmd.py`, `test_vision_api.py`, `test_ctx_shift.py`, `test_slot_save.py`; желательно добавить динамические сценарии text→image и image→image с разными изображениями.
 
-До rebase текущий PR остаётся mergeable, другого решения исходной проблемы в проверенном upstream нет. Публичные комментарии и любые изменения PR — только по решению владельца.
+На 2026-11-16 PR оставался mergeable. Публичные комментарии и любые изменения PR — только по решению владельца.
+
+## 9. Конфликт с prompt sharing (ядро, 2026-12-18)
+
+GitHub API: PR открыт, HEAD по-прежнему `ba407159aca170954aca7ca4c97a683918f64b14`, один коммит автора; новых review или комментариев мейнтейнеров нет. `mergeable: false`, `mergeable_state: dirty`, `rebaseable: false`. Актуальный upstream/master при проверке — `0e66caddc718cfabf35b7c04c4097a8cfa26eb4e`.
+
+Временный `git merge-tree` от merge-base `6b9c0cfcba5ef1e86c14f0d4925578e245274d95` показал **один конфликтующий файл**: `tools/server/server-context.cpp`; остальные пять файлов PR объединяются автоматически. Причина — принятый upstream PR [#32358](https://github.com/ggml-org/llama.cpp/pull/32358) (`7de71dc21235e82cec08abff967df6b1eec3c755`, 2026-12-17): prompt sharing между слотами добавил запрет сдвига общих KV-ячеек `!slot.shares_cells` и соответствующее предупреждение.
+
+Разрешение должно сохранить **оба инварианта**: `can_cache_reuse = can_shift && !has_media && !slot.shares_cells`. В предупреждении сохранить причину `for a prompt shared with another slot` для shared cells и `for prompts with media` для медиа. Нельзя выбирать только нашу или только upstream-версию условия. Сейчас prompt sharing сам отключается при `n_cache_reuse > 0`, но защитный guard нужен всё равно.
+
+Исходная проблема в master **не решена**: при mmproj `params_base.n_cache_reuse` по-прежнему обнуляется (`server-context.cpp:1517-1519`), `has_media()` в upstream нет. PR не стал избыточным.
+
+Старое предупреждение §8 о running hashes **не применять**: #34449 (`038fad827ba6df58a8d400c1ab9eb969c4e9b3c8`, 2026-12-12) удалил chained running hashes. В текущем `set_token()` только проверка `has_mtmd` и запись токена; восстанавливать `hashes.resize()` не нужно. `get_hash()` вычисляется по содержимому для новых cache-функций.
+
+При rebase обновить `IMG_URL` на `ggml-org-dev/tinygemma3-GGUF`, добавить `raise_for_status()` и timeout к загрузке изображения.
+
+### Проверки после rebase
+
+**Для обновления PR, на стенде, без изменения прода:** CPU-сборка; `test_cache_reuse_mtmd.py`, `test_vision_api.py`, `test_ctx_shift.py`, `test_slot_save.py`, `test_share_prompt.py`; отсутствие конфликт-маркеров, полный diff и `git diff --check`. Сравнение fail/pass нашего теста на текущем master и обновлённой ветке. Полный `tools/server/tests` прогнать перед push, поскольку свежий CI ещё не approved. Новые динамические text→image и image→image желательны.
+
+**Для обновления прода — отдельный гейт после успешного rebase:** на стенде и Jetson — CUDA-сборка, текстовый сценарий с mmproj и edit/shift reuse; CTX-1 через шину, три точки памяти skull-llm и пик режима A; на Orin — OOM 0 и соблюдение гейта 7.0 ГБ. Старые числа на новый upstream автоматически не переносятся. Если прод не обновляем, Jetson для разрешения конфликта PR не трогаем.
+
+Работу выполнять только в отдельном `~/llama.cpp-pr`, не в прод-клоне. `git push --force-with-lease`, комментарии и описание PR — только после проверки и действием владельца.
