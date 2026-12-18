@@ -115,3 +115,9 @@ GitHub API: PR открыт, HEAD по-прежнему `ba407159aca170954aca7ca
 Тестовые серверы остановлены, временный worktree удалён. Продовые процессы, `~/llama.cpp`, `~/llama.cpp-fork` и Jetson не затрагивались. GitHub PR по-прежнему содержит старый `ba40715`; push и внешние комментарии не выполнялись.
 
 **Вердикт:** ветка готова к ревью владельца и `push --force-with-lease`. CUDA и латентность нового upstream на стенде/Orin не измерялись; гейт прода не переносится автоматически.
+
+### Push и статус GitHub (2026-12-18)
+
+С разрешения владельца выполнен `git push --force-with-lease origin server-cache-reuse-mtmd`: `ba40715` → `52da2dcd7`. GitHub подтверждает **`mergeable: true`, `rebaseable: true`** даже после продвижения base до `77ea610b2b9e84cc5b97ba6196b7066d0861f192`; `mergeable_state: unstable` относится к проверкам, не к конфликту.
+
+На новом HEAD 11 workflow имеют `action_required`: нужен approval мейнтейнера. Например, Server run `50261283943` содержит 0 jobs — кодовые тесты CI ещё не запускались. Pull Request Labeler успешен, video-demo-label в очереди. Новых комментариев нет; локальная ветка синхронизирована с origin, сохраняется только untracked `.venv-tests/`.
