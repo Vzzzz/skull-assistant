@@ -137,3 +137,7 @@ Workflow запустился на push в форке, потому что ег�
 Синхронизация `master` форка (2026-12-23): первоначальный блокер — нестабильный DNS WSL при жёстком `nameserver 1.1.1.1` и `generateResolvConf=false`. Системный `getaddrinfo`, curl и git местами получали timeout; DNS-шлюз Windows `172.27.208.1` отвечал во всех трёх раундах. С разрешения владельца `/etc/resolv.conf` временно переключён на этот шлюз; исходник сохранён в `/tmp/skull-resolv-conf.before`. После этого пять из пяти раундов `getaddrinfo` + curl + `git ls-remote` успешны, git — код 0.
 
 Затем выполнен штатный fast-forward без force: `master` форка `0f35d6d7` → **`fb681a34c587db77a4b64006448270ae4df033ff`**, что совпадает с upstream. PR остаётся `52da2dcd7`, rebase не выполнялся. `/etc/wsl.conf`, VPN, прод и Jetson не менялись.
+
+CI (cpu) форка `51331421577` на `fb681a34c`: шаг Test упал в Windows x64 OpenBLAS и Ubuntu x64 на `test-download-model`; `test-thread-safety` — `Not Run`, поскольку в `tests/CMakeLists.txt` ему требуется fixture `test-download-model`. Это не две независимые ошибки.
+
+Тот же `cmake/download-models.cmake` запущен на WSL без изменений: `stories15M-q4_0.gguf` скачан (19 МБ), SHA256 совпал с ожидаемым `66967fbece6dbe97886593fdbb73589584927e29119ec31f08090732d1861739`; HEAD URL вернул 200. Локально ошибка не воспроизводится. Это согласуется с временным сбоем сети Hugging Face, но без `LastTest.log` причина CI не доказана. Временный файл удалён. Разумный следующий шаг — один повторный запуск только CI (cpu), без правки PR; при повторе нужен текст ошибки CMake из шага Test.
