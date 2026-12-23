@@ -121,3 +121,11 @@ GitHub API: PR открыт, HEAD по-прежнему `ba407159aca170954aca7ca
 С разрешения владельца выполнен `git push --force-with-lease origin server-cache-reuse-mtmd`: `ba40715` → `52da2dcd7`. GitHub подтверждает **`mergeable: true`, `rebaseable: true`** даже после продвижения base до `77ea610b2b9e84cc5b97ba6196b7066d0861f192`; `mergeable_state: unstable` относится к проверкам, не к конфликту.
 
 На новом HEAD 11 workflow имеют `action_required`: нужен approval мейнтейнера. Например, Server run `50261283943` содержит 0 jobs — кодовые тесты CI ещё не запускались. Pull Request Labeler успешен, video-demo-label в очереди. Новых комментариев нет; локальная ветка синхронизирована с origin, сохраняется только untracked `.venv-tests/`.
+
+### Фоновая проверка (2026-12-23)
+
+PR открыт, HEAD остаётся `52da2dcd7`, merge отсутствует, новых review и inline-замечаний нет. API видит только два комментария владельца от 2026-11-07 и 2026-12-11; комментария о rebase в списке нет. Upstream: прежние 11 workflow `action_required`, Server jobs 0.
+
+Форк: `check-requirements` и `copilot-setup-steps` успешны; `pre-tokenizer-hashes` и `python type-check` отменены после суток ожидания (не провал тестов); `update-ops-docs` остаётся queued, runner не назначен. Эти проверки не заменяют upstream CI.
+
+Актуальный master — `b73db588ec6e54fec6a08850c596d951e0731901`. Временный `git merge-tree --write-tree` с merge-base `0e66caddc`, нашим HEAD и этим master завершился кодом 0, конфликтов нет. Rebase не нужен. Push, внешние комментарии и изменения кода не выполнялись.
