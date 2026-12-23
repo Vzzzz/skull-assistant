@@ -129,3 +129,7 @@ PR открыт, HEAD остаётся `52da2dcd7`, merge отсутствует
 Форк: `check-requirements` и `copilot-setup-steps` успешны; `pre-tokenizer-hashes` и `python type-check` отменены после суток ожидания (не провал тестов); `update-ops-docs` остаётся queued, runner не назначен. Эти проверки не заменяют upstream CI.
 
 Актуальный master — `b73db588ec6e54fec6a08850c596d951e0731901`. Временный `git merge-tree --write-tree` с merge-base `0e66caddc`, нашим HEAD и этим master завершился кодом 0, конфликтов нет. Rebase не нужен. Push, внешние комментарии и изменения кода не выполнялись.
+
+CANN failure форка (2026-12-23): run `51305108604` на `52da2dcd7` имеет 0 jobs и `Invalid workflow file` на `.github/workflows/build-cann.yml:40`. Там `jobs:` не содержит активных задач: единственная задача закомментирована после отключения CANN в upstream #23705 ради экономии ресурсов. SHA256 файла на нашем HEAD и на текущем upstream master одинаков: `9e7d4b1a4c50336b1c1422ce7a998c7ec6fc63e7538d19e3729c43bef16b2158`. Наш PR файл не менял.
+
+Workflow запустился на push в форке, потому что его push-фильтр включает любые `*.h/*.cpp`, в том числе наши server-файлы. Для upstream `pull_request` фильтр включает только `ggml/src/ggml-cann/**` и сам workflow, поэтому наш PR его не запускает. Это дефект давно отключённого workflow, не регрессия PR и не блокер merge; повторно запускать его бессмысленно. Отдельно его отключать или исправлять в рамках нашего PR не требуется.
