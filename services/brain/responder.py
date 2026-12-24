@@ -186,7 +186,6 @@ def reply_stream(messages, max_tokens, tail):
     """Recheck the transition at the main LLM call and turn request failures into a bounded reply."""
     if r.exists(TRANSITION):
         tail["error"] = "mode transition"
-        yield HOLD
         return
     emitted = False
     try:
@@ -196,8 +195,7 @@ def reply_stream(messages, max_tokens, tail):
     except requests.RequestException as e:
         tail["error"] = f"{type(e).__name__}: {e}"
         print(f"brain: chat failed: {e}")
-        if not emitted:
-            yield LLM_UNAVAILABLE
+        yield (" " if emitted else "") + LLM_UNAVAILABLE
 
 
 # sentence end: punctuation (+ closing quote/bracket) followed by whitespace, or a line break (calc steps come as lines)
@@ -482,6 +480,10 @@ restore_pending()
 print(f"brain: system~{sys_tokens} tokens, {r.llen(HISTORY)} exchanges in {HISTORY}, waiting for transcripts...")
 while True:
     ev = r.xread({'events:transcript': last_ev, 'events:vision': last_vis, 'events:mode': last_mode}, count=1, block=5000)
+    if ev and ev[0][0] == b'events:mode':
+        _, ((ev_id, fields),) = ev[0]
+        on_mode_event(fields, event_id=ev_id)   # an already received terminal wins over the pending timeout
+        continue
     if net_pending and time.time() > net_pending["until"]:      # T-054: no answer to «Глянуть в сети?» -> offline
         print(f"brain: net ask timed out -> offline")
         net_republish(net_pending["q"], "no")
@@ -500,9 +502,6 @@ while True:
     if not ev:
         continue
     stream, ((ev_id, fields),) = ev[0]
-    if stream == b'events:mode':
-        on_mode_event(fields, event_id=ev_id)
-        continue
     if stream == b'events:vision':
         last_vis = ev_id
         if fields.get(b'kind') == b'gaze':
@@ -737,6 +736,8 @@ while True:
             "tok_s": round(timings["predicted_per_second"], 1) if timings.get("predicted_per_second") and ec >= 5 else None,
             "finish_reason": tail.get("finish_reason"), "wall_s": round(wall, 2), "max_tokens": max_tokens,
             "reply": reply, "sentences": seq + 1, "mode": mode, "llm_calls": list(calls)}
+    if tail.get("error"):
+        meta["error"] = tail["error"]
     if route:
         meta["route"] = route
     if mem is not None:

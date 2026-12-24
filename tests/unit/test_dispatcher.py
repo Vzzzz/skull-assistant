@@ -317,3 +317,142 @@ def test_crash_after_last_cmd_before_pending_cleanup_does_not_switch_again(monke
     d.recover_pending()
     d.switch.assert_not_called()
     assert not fake.exists(dispatcher.PENDING_CMD)
+
+
+def resume_service(thaw="start"):
+    return {
+        "name": "llm", "unit": "llm-unit", "healthcheck": "http://llm/health",
+        "never_evict": False, "cuda_context": True,
+        "residency": {"A": "evacuated", "B": "resident", "C": "evacuated"},
+        "lifecycle": {"freeze": "slot-save-kill", "thaw": thaw},
+    }
+
+
+def active_dispatcher(monkeypatch, service):
+    d, fake = hardening_dispatcher(monkeypatch)
+    d.manifests = {"llm": service}
+    fake.set(dispatcher.CURRENT, "B")
+    monkeypatch.setattr(dispatcher, "is_enabled", lambda unit: True)
+    monkeypatch.setattr(dispatcher, "is_active", lambda unit: True)
+    calls = Mock(return_value=SimpleNamespace(stdout="active\n", returncode=0))
+    monkeypatch.setattr(dispatcher, "systemctl", calls)
+    return d, fake, calls
+
+
+def test_resume_active_unit_waits_for_health_without_restarting(monkeypatch):
+    d, fake, systemctl_calls = active_dispatcher(monkeypatch, resume_service())
+    health = Mock(side_effect=[SimpleNamespace(status_code=503), SimpleNamespace(status_code=200)])
+    monkeypatch.setattr(dispatcher.requests, "get", health)
+    monkeypatch.setattr(dispatcher.time, "sleep", lambda seconds: None)
+    assert d.switch("B", "resume", req_id="br-resume", resume=True, src="A") is True
+    assert health.call_count == 2
+    assert not any(call.args[0] == "start" for call in systemctl_calls.call_args_list)
+    events = [item[1] for item in fake.xrange(dispatcher.EVENTS)]
+    assert [item[b"phase"] for item in events if item[b"phase"] in (b"health", b"done")] == [b"health", b"done"]
+
+
+def test_resume_active_healthy_unit_restores_with_original_id(monkeypatch):
+    d, fake, systemctl_calls = active_dispatcher(monkeypatch, resume_service("start-slot-restore"))
+    fake.set("mode:slot:B", json.dumps({"file": "saved.bin", "hash": "same"}))
+    monkeypatch.setattr(dispatcher, "history_hash", lambda: "same")
+    monkeypatch.setattr(dispatcher.requests, "get", lambda *args, **kwargs: SimpleNamespace(status_code=200))
+    post = Mock(return_value=SimpleNamespace(raise_for_status=lambda: None))
+    monkeypatch.setattr(dispatcher.requests, "post", post)
+    assert d.switch("B", "resume", req_id="br-resume", resume=True, src="A") is True
+    assert "/slots/0?action=restore" in post.call_args.args[0]
+    assert not any(call.args[0] == "start" for call in systemctl_calls.call_args_list)
+    events = [item[1] for item in fake.xrange(dispatcher.EVENTS)]
+    assert any(item[b"phase"] == b"restore" and item[b"id"] == b"br-resume" for item in events)
+
+
+def test_stale_partial_switch_rolls_back_and_clears_transition(monkeypatch):
+    d, fake = hardening_dispatcher(monkeypatch)
+    old = f"{int(1000 * (time.time() - dispatcher.CMD_MAX_AGE_S - 5))}-0"
+    fake.set(dispatcher.CURRENT, "B")
+    fake.set(dispatcher.TRANSITION, "partial")
+    fake.set(dispatcher.PENDING_CMD, json.dumps({
+        "entry": old, "id": "br-old", "src": "A", "to": "B", "reason": "test", "phase": "switch",
+    }))
+    d.switch = Mock(return_value=True)
+    d.recover_pending()
+    assert d.switch.call_args.args[0] == "A"
+    assert d.switch.call_args.kwargs["src"] == "B"
+    assert d.switch.call_args.kwargs["rollback"] is True
+    assert d.switch.call_args.kwargs["req_id"] == "br-old-rb"
+    assert not fake.exists(dispatcher.TRANSITION)
+    assert not fake.exists(dispatcher.PENDING_CMD)
+    events = [item[1] for item in fake.xrange(dispatcher.EVENTS)]
+    assert any(item[b"id"] == b"br-old" and item[b"phase"] == b"failed" for item in events)
+    assert not any(item[b"id"] == b"br-old" and item[b"phase"] == b"done" for item in events)
+
+
+class ScriptedAskRedis:
+    def __init__(self, events):
+        self.events = list(events)
+        self.reads = 0
+
+    def exists(self, key):
+        return True
+
+    def xinfo_stream(self, key):
+        return {"last-generated-id": "0-0"}
+
+    def xadd(self, *args, **kwargs):
+        pass
+
+    def xread(self, *args, **kwargs):
+        self.reads += 1
+        if not self.events:
+            return []
+        event_id, fields = self.events.pop(0)
+        return [(dispatcher.EVENTS.encode(), [(event_id, fields)])]
+
+
+def ask_event(request_id, phase, error=None):
+    fields = {
+        b"id": request_id.encode(), b"from": b"A", b"to": b"B", b"phase": phase.encode(), b"t_ms": b"0",
+    }
+    if error is not None:
+        fields[b"error"] = error.encode()
+    return fields
+
+
+def run_scripted_ask(monkeypatch, capsys, events):
+    fake = ScriptedAskRedis(events)
+    monkeypatch.setattr(dispatcher, "r", fake)
+    monkeypatch.setattr(dispatcher.uuid, "uuid4", lambda: SimpleNamespace(hex="req123"))
+    clock = [0.0]
+
+    def tick():
+        clock[0] += 1.0
+        return clock[0]
+
+    monkeypatch.setattr(dispatcher.time, "time", tick)
+    result = dispatcher.ask("B", "test", timeout_s=10)
+    return result, fake.reads, capsys.readouterr().out
+
+
+def test_preflight_failure_returns_immediately(monkeypatch, capsys):
+    result, reads, out = run_scripted_ask(monkeypatch, capsys, [
+        ("1-0", ask_event("req123", "failed", "preflight: unsupported lifecycle")),
+    ])
+    assert result is False and reads == 1
+    assert "rolling back" not in out and "timeout" not in out
+
+
+def test_runtime_failure_waits_for_rollback_done(monkeypatch, capsys):
+    result, reads, out = run_scripted_ask(monkeypatch, capsys, [
+        ("1-0", ask_event("req123", "failed", "RuntimeError: start failed")),
+        ("2-0", ask_event("req123-rb", "done")),
+    ])
+    assert result is False and reads == 2
+    assert "rolling back" in out and "timeout" not in out
+
+
+def test_rollback_failure_returns_on_rollback_terminal(monkeypatch, capsys):
+    result, reads, out = run_scripted_ask(monkeypatch, capsys, [
+        ("1-0", ask_event("req123", "failed", "RuntimeError: start failed")),
+        ("2-0", ask_event("req123-rb", "failed", "RuntimeError: rollback failed")),
+    ])
+    assert result is False and reads == 2
+    assert "rolling back" in out and "timeout" not in out

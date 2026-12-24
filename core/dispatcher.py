@@ -256,7 +256,7 @@ class Dispatcher:
                 r.set(CURRENT, dst)
                 sw.event("switch")
             for n, m in thaw:
-                if (m.get("server_unit") and not is_active(m["server_unit"])) or not all(is_active(u) for u in self.units(m)):
+                if resume or (m.get("server_unit") and not is_active(m["server_unit"])) or not all(is_active(u) for u in self.units(m)):
                     self.thaw(sw, n, m, dst)
             sw.event("done")
             return True
@@ -294,7 +294,7 @@ class Dispatcher:
         r.delete(PENDING_CMD)
 
     def recover_pending(self):
-        """Resume a persisted command without replacing its request ID by a reconcile-only ID."""
+        """Resume a command, or roll a stale partial switch back without executing its destination."""
         raw = r.get(PENDING_CMD)
         if not raw:
             return False
@@ -302,21 +302,23 @@ class Dispatcher:
         last = r.get(LAST_CMD)
         if last and last.decode() == pending["entry"]:
             r.delete(PENDING_CMD)
+            r.delete(TRANSITION)
             return True
         req = pending["id"]
-        if stale(pending["entry"], time.time()):
-            Switch(pending["src"], pending["to"], pending["reason"], req).event(
-                "failed", error=f"stale command {pending['entry']}")
-        elif pending.get("phase") == "rollback":
-            Switch(pending["src"], pending["to"], pending["reason"], req).event(
-                "failed", error="dispatcher restarted; completing rollback")
-            self.switch(pending["src"], reason=f"rollback of {req}", req_id=req + "-rb", rollback=True,
-                        resume=True, src=pending["to"])
-        else:
-            self.switch(pending["to"], pending["reason"], req_id=req, resume=True, src=pending["src"])
-        r.set(LAST_CMD, pending["entry"])
-        r.delete(PENDING_CMD)
-        return True
+        try:
+            if stale(pending["entry"], time.time()) or pending.get("phase") == "rollback":
+                error = (f"stale command {pending['entry']}" if stale(pending["entry"], time.time())
+                         else "dispatcher restarted; completing rollback")
+                Switch(pending["src"], pending["to"], pending["reason"], req).event("failed", error=error)
+                self.switch(pending["src"], reason=f"rollback of {req}", req_id=req + "-rb", rollback=True,
+                            resume=True, src=pending["to"])
+            else:
+                self.switch(pending["to"], pending["reason"], req_id=req, resume=True, src=pending["src"])
+            r.set(LAST_CMD, pending["entry"])
+            r.delete(PENDING_CMD)
+            return True
+        finally:
+            r.delete(TRANSITION)
 
     def reconcile(self):
         """Converge an uninterrupted startup; an enabled inactive wake word is started, never stopped."""
@@ -359,11 +361,11 @@ class Dispatcher:
 
 
 def ask(dst, reason, timeout_s=300):
-    """Send cmd:mode and return on the request's first terminal event, including an immediate stale failure."""
+    """Return immediately for stale/preflight failures; a runtime failure waits for its rollback terminal."""
     req = uuid.uuid4().hex[:8]
     last = r.xinfo_stream(EVENTS)["last-generated-id"] if r.exists(EVENTS) else "0-0"
     r.xadd(CMD, {"mode": dst, "reason": reason, "id": req})
-    t_end = time.time() + timeout_s
+    t_end, failed = time.time() + timeout_s, False
     while time.time() < t_end:
         ev = r.xread({EVENTS: last}, count=50, block=1000)
         for _, items in ev or []:
@@ -374,10 +376,18 @@ def ask(dst, reason, timeout_s=300):
                 print(f"{f['t_ms']:>7} ms  {f['phase']:<16} {f.get('service', ''):<10} "
                       + (f"{f['dt_ms']} ms" if "dt_ms" in f else "")
                       + "".join(f" {k}={v}" for k, v in f.items() if k in ("file", "unit", "reason", "error", "over")))
-                if f["phase"] in ("done", "noop"):
-                    return f["id"] == req
                 if f["phase"] == "failed":
-                    return False
+                    if f["id"].endswith("-rb"):
+                        return False
+                    error = f.get("error", "")
+                    if error.startswith("stale command") or error.startswith("preflight:"):
+                        return False
+                    failed = True
+                    print("  rolling back...")
+                elif f["phase"] in ("done", "noop"):
+                    if f["id"].endswith("-rb"):
+                        return False                    # a recovered source does not make the original switch successful
+                    return not failed
     print("timeout: is skull-dispatcher running?")
     return False
 

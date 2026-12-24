@@ -23,19 +23,32 @@ class FakeRedis(fakeredis.FakeRedis):
     def __init__(self, scripts=None):
         super().__init__()
         self.scripts = list(scripts or [])
+        self.stop_on_final = False
 
     def xread(self, *args, **kwargs):
         if self.scripts:
             return self.scripts.pop(0)
         raise StopBrain
 
+    def xadd(self, stream, fields, **kwargs):
+        entry = super().xadd(stream, fields, **kwargs)
+        if self.stop_on_final and stream == "events:reply" and fields.get("final") == 1:
+            raise StopBrain("final reply published")
+        return entry
+
 
 class FakeMemory:
     def __init__(self, *args, **kwargs):
         pass
 
+    def retrieve(self, *args, **kwargs):
+        return []
 
-def load_responder(monkeypatch, fake=None):
+    def add(self, *args, **kwargs):
+        return None
+
+
+def load_responder(monkeypatch, fake=None, post=None):
     fake = fake or FakeRedis()
     monkeypatch.syspath_prepend(str(ROOT / "services/brain"))
     monkeypatch.setattr(redis, "Redis", lambda **kwargs: fake)
@@ -46,7 +59,9 @@ def load_responder(monkeypatch, fake=None):
     response = Mock(status_code=200)
     response.json.return_value = {"default_generation_settings": {"n_ctx": 8192}}
     monkeypatch.setattr(requests, "get", Mock(return_value=response))
-    monkeypatch.setattr(requests, "post", Mock(side_effect=AssertionError("real LLM request is forbidden")))
+    if post is None:
+        post = Mock(side_effect=AssertionError("real LLM request is forbidden"))
+    monkeypatch.setattr(requests, "post", post)
 
     spec = importlib.util.spec_from_file_location("responder_under_test", ROOT / "services/brain/responder.py")
     module = importlib.util.module_from_spec(spec)
@@ -150,7 +165,7 @@ def test_transition_before_main_chat_request_skips_llm(monkeypatch):
     brain.requests.post = Mock()
     tail = {}
     stream = getattr(brain, "reply_stream", brain.chat_stream)
-    assert list(stream([], 10, tail)) == [brain.HOLD]
+    assert list(stream([], 10, tail)) == []
     assert tail["error"] == "mode transition"
     brain.requests.post.assert_not_called()
 
@@ -167,3 +182,91 @@ def test_terminal_failed_clears_recoverable_pending_once(monkeypatch):
     replies = [item for item in fake.xrange("events:reply")
                if item[1].get(b"text") == brain.LINES["failed"].encode()]
     assert len(replies) == 1
+
+
+def test_ready_terminal_is_processed_before_pending_timeout(monkeypatch):
+    fake = FakeRedis()
+    pending = saved_pending()
+    pending["t"] -= 30
+    fake.set(PENDING_KEY, json.dumps(pending))
+    fields = {"id": "br-original", "from": "A", "to": "B", "phase": "done"}
+    done_id = fake.xadd("events:mode", fields)
+    done_fields = {key.encode(): str(value).encode() for key, value in fields.items()}
+    fake.scripts = [[(b"events:mode", [(done_id, done_fields)])]]
+    brain, _ = load_responder(monkeypatch, fake)
+    questions = [item for item in fake.xrange("events:transcript") if item[1].get(b"text") == "почему?".encode()]
+    assert len(questions) == 1
+    assert brain.pending is None
+    assert not any(item[1].get(b"text") == brain.LINES["failed"].encode() for item in fake.xrange("events:reply"))
+
+
+def transcript_script(fake):
+    fake.set("mode:current", "B")
+    fake.scripts = [[(b"events:transcript", [("1-0", {
+        b"text": "Синяя ткань.".encode(), b"ts": f"{time.time():.3f}".encode(),
+        b"speaker": b"owner", b"trigger": b"wakeword",
+    })])]]
+
+
+def test_transition_race_publishes_one_hold_and_one_final(monkeypatch):
+    class RaceRedis(FakeRedis):
+        transition_checks = 0
+
+        def exists(self, key):
+            if key == "mode:transition":
+                self.transition_checks += 1
+                return self.transition_checks > 2
+            return super().exists(key)
+
+    fake = RaceRedis()
+    transcript_script(fake)
+    fake.stop_on_final = True
+    post = Mock()
+    brain, _ = load_responder(monkeypatch, fake, post=post)
+    replies = fake.xrange("events:reply")
+    assert len(replies) == 1
+    fields = replies[0][1]
+    assert fields[b"text"] == brain.HOLD.encode()
+    assert fields[b"final"] == b"1"
+    post.assert_not_called()
+
+
+def test_sse_break_after_delta_publishes_explicit_degradation(monkeypatch):
+    class BrokenResponse:
+        status_code = 200
+
+        def raise_for_status(self):
+            pass
+
+        def iter_lines(self, decode_unicode=True):
+            yield 'data: {"choices":[{"delta":{"content":"Неп"}}]}'
+            raise requests.ConnectionError("stream lost")
+
+    fake = FakeRedis()
+    transcript_script(fake)
+    fake.stop_on_final = True
+    post = Mock(return_value=BrokenResponse())
+    brain, _ = load_responder(monkeypatch, fake, post=post)
+    replies = fake.xrange("events:reply")
+    assert replies
+    final = replies[-1][1]
+    assert final[b"final"] == b"1"
+    text = " ".join(item[1][b"text"].decode() for item in replies)
+    assert brain.LLM_UNAVAILABLE in text
+    meta = json.loads(final[b"meta"])
+    assert "ConnectionError" in meta["error"]
+    assert post.call_count == 1
+
+
+def test_missing_terminal_still_uses_bounded_pending_timeout(monkeypatch):
+    fake = FakeRedis()
+    pending = saved_pending()
+    pending["t"] -= 30
+    fake.set(PENDING_KEY, json.dumps(pending))
+    fake.scripts = [[]]
+    brain, _ = load_responder(monkeypatch, fake)
+    assert brain.pending is None
+    assert not fake.exists(PENDING_KEY)
+    assert not fake.xrange("events:transcript")
+    replies = [item[1] for item in fake.xrange("events:reply")]
+    assert sum(item[b"text"] == brain.LINES["failed"].encode() for item in replies) == 1
