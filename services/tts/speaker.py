@@ -37,6 +37,7 @@ voice = PiperVoice.load(VOICE)
 RATE = voice.config.sample_rate
 FX = ["pitch", "-300", "reverb", "30", "50", "100"]   # the voice before T-003 (sox on files)
 BLOCK = RATE // 5                                    # 0.2-s pieces for the player
+SOX_TIMEOUT_S = 60                                   # one sentence; subprocess.run kills and waits on timeout
 SPEAKING_TTL_S = 3       # tts:speaking expires unless the player renews it: a stopped / crashed TTS must not leave the
                          # whole stand deaf (2026-10-29: the flag stayed set after `systemctl stop`, every phrase dropped)
 TAIL_S = 1.0                                         # tts:speaking after the sound: the echo is not a new phrase
@@ -56,6 +57,8 @@ pending = 0                  # text/sentinel entries queued by the main loop and
 lock = threading.Lock()
 pcm_lock = threading.Lock()  # one check/insert order for speech and SFX producers
 sfx_lock = threading.Lock()  # current mode/net sound selection
+player_failed = threading.Event()
+player_error = None
 
 
 def fx(audio):
@@ -63,7 +66,7 @@ def fx(audio):
     t0 = time.perf_counter()
     out = subprocess.run(["sox", "-t", "raw", "-r", str(RATE), "-e", "signed", "-b", "16", "-c", "1", "-",
                           "-t", "raw", "-r", str(RATE), "-e", "signed", "-b", "16", "-c", "1", "-", *FX],
-                         input=audio.tobytes(), capture_output=True, check=True).stdout
+                         input=audio.tobytes(), capture_output=True, check=True, timeout=SOX_TIMEOUT_S).stdout
     return np.frombuffer(out, dtype=np.int16), time.perf_counter() - t0
 
 
@@ -117,7 +120,16 @@ def speaking_heartbeat(stop_event):
         r.expire('tts:speaking', SPEAKING_TTL_S)
 
 
+def check_player():
+    """A dead player is fatal: systemd must restart TTS instead of consuming replies without sound."""
+    if player_failed.is_set():
+        print(f"tts: player failed, requesting process restart: {player_error}", flush=True)
+        r.delete('tts:speaking')
+        raise SystemExit(1)
+
+
 def play():
+    global player_error
     speaking, first, last, until = False, set(), None, 0.0   # until: estimated end of the PulseAudio buffer
     heartbeat_stop = threading.Event()
     heartbeat = threading.Thread(target=speaking_heartbeat, args=(heartbeat_stop,), daemon=True)
@@ -160,6 +172,10 @@ def play():
                     if reply_id != "sfx":
                         tts_event(reply_id, "first_audio", written_at, ts)
                 last = f"{reply_id} #{seq}"
+    except Exception as e:
+        player_error = e
+        player_failed.set()
+        raise
     finally:
         heartbeat_stop.set()
         heartbeat.join()
@@ -179,6 +195,55 @@ def load_sfx(path):
 
 
 sfx_cur = {"audio": None}    # the loop playing now: the transition clicks or the modem (T-051)
+sfx_transition = {"id": None}
+
+
+def take_sfx_hold(request_id):
+    """Consume only the hold belonging to this transition; a newer request's value stays untouched."""
+    return bool(r.eval(
+        "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end",
+        1, SFX_HOLD, request_id,
+    ))
+
+
+def expire_sfx_hold(now):
+    global held_since
+    if not sfx_held.is_set() or now - held_since <= SFX_HOLD_MAX_S:
+        return
+    sfx_held.clear()
+    with sfx_lock:
+        transition_playing = sfx_cur["audio"] is sfx
+        if transition_playing:
+            sfx_on.clear()
+    if transition_playing:
+        print("tts: transition sound off (no line after the switch)", flush=True)
+
+
+def on_mode_event(fields):
+    global held_since
+    phase = fields.get(b'phase', b'').decode()
+    request_id = fields.get(b'id', b'').decode()
+    if phase == "begin":
+        sfx_transition["id"] = request_id
+        if sfx is not None:
+            with sfx_lock:
+                sfx_cur["audio"] = sfx
+                sfx_on.set()
+            print(f"tts: transition sound on ({fields.get(b'from', b'').decode()}->{fields.get(b'to', b'').decode()})",
+                  flush=True)
+    elif phase in ("done", "failed", "noop"):
+        if request_id != sfx_transition["id"] or not sfx_on.is_set():
+            return
+        with sfx_lock:
+            if sfx_cur["audio"] is not sfx:
+                return
+            if take_sfx_hold(request_id):
+                sfx_held.set()
+                held_since = time.time()
+                print(f"tts: transition {phase}, sound held until the line", flush=True)
+            elif not sfx_held.is_set():
+                sfx_on.clear()
+                print(f"tts: transition sound off ({phase})", flush=True)
 
 
 def sfx_loop():
@@ -220,15 +285,10 @@ held_since = 0.0
 print(f"speaker: dmitri ready ({RATE} Hz), transition sound {'on' if sfx is not None else 'off'}, waiting for replies...",
       flush=True)
 while True:
+    check_player()
     ev = r.xread({'events:reply': last_ev, 'events:mode': last_mode, 'events:net': last_net}, count=10, block=1000)
-    if sfx_held.is_set() and time.time() - held_since > SFX_HOLD_MAX_S:
-        sfx_held.clear()
-        with sfx_lock:
-            transition_playing = sfx_cur["audio"] is sfx
-            if transition_playing:
-                sfx_on.clear()
-        if transition_playing:
-            print("tts: transition sound off (no line after the switch)", flush=True)
+    check_player()
+    expire_sfx_hold(time.time())
     if not ev:
         continue
     for stream, items in ev:
@@ -249,23 +309,7 @@ while True:
                         print(f"tts: net sound off ({f.get(b'n', b'?').decode()} results)", flush=True)
         if stream == b'events:mode':
             for last_mode, f in items:
-                phase = f.get(b'phase', b'').decode()
-                if phase == "begin" and sfx is not None:
-                    with sfx_lock:
-                        sfx_cur["audio"] = sfx
-                        sfx_on.set()
-                    print(f"tts: transition sound on ({f.get(b'from', b'').decode()}->{f.get(b'to', b'').decode()})", flush=True)
-                elif phase in ("done", "failed", "noop") and sfx_on.is_set():
-                    with sfx_lock:
-                        if sfx_cur["audio"] is not sfx:
-                            continue
-                        if r.delete(SFX_HOLD):   # brain promised a line: keep clicking until it is ready
-                            sfx_held.set()
-                            held_since = time.time()
-                            print(f"tts: transition {phase}, sound held until the line", flush=True)
-                        elif not sfx_held.is_set():
-                            sfx_on.clear()
-                            print(f"tts: transition sound off ({phase})", flush=True)
+                on_mode_event(f)
     for ev_id, fields in next((items for stream, items in ev if stream == b'events:reply'), []):
         last_ev = ev_id
         text = fields[b'text'].decode().strip()

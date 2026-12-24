@@ -95,6 +95,13 @@ def test_only_phrase():
     assert not only_phrase("Вернись домой", find_phrase("Вернись домой", EXIT))
 
 
+def test_one_word_deferred_question():
+    span = find_phrase("Подумай как следует: почему?", ENTER)
+    assert span and deferred_question("Подумай как следует: почему?", span) == "почему?"
+    span = find_phrase("Подумай как следует", ENTER)
+    assert span and deferred_question("Подумай как следует", span) == ""
+
+
 def test_policy_b_is_explain_with_soft_hedge_and_memory():
     assert POLICY_B == {"max_tokens": POLICY["explain"]["max_tokens"], "memory": True, "prefix": WORLD_SOFT}
 

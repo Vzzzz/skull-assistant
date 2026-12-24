@@ -115,3 +115,19 @@ def test_all_problems_listed_at_once(tree):
     edit(tree, "services/voice/manifest.yaml", lambda d: d["budget"].pop("measured_on"))
     msg = errors(tree)
     assert "exactly one" in msg and "measured_on" in msg
+
+
+def test_never_evict_is_only_for_wake_word(tree):
+    edit(tree, "services/kws/manifest.yaml", lambda d: d.update(never_evict=False))
+    edit(tree, "services/voice/manifest.yaml", lambda d: d.update(never_evict=True))
+    assert "only wake word/KWS" in errors(tree)
+
+
+@pytest.mark.parametrize("field, verb", [
+    ("freeze", "serialize-kill"),
+    ("thaw", "start-restore-queue"),
+])
+def test_unsupported_lifecycle_fails_preflight(tree, field, verb):
+    edit(tree, "services/llm/manifest.yaml", lambda d: d["lifecycle"].update({field: verb}))
+    msg = errors(tree)
+    assert verb in msg and "not implemented" in msg

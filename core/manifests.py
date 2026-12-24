@@ -3,7 +3,7 @@
 Loads services/*/manifest.yaml and deploy/modes.yaml and validates the §2 rules:
   - required fields; residency per mode is resident | evacuated; lifecycle verbs from the contract;
   - budget.measured_on in every manifest (no admission without it);
-  - never_evict on exactly one service, and that service resident in every mode (the dispatcher never touches it);
+  - never_evict on exactly one wake word/KWS service, resident in every mode; reconcile starts it if enabled but inactive;
   - per mode and target: sum of the residents' peaks + the mode's KV reserve <= the mode budget
     (stand: VRAM and RAM separately; Orin: VRAM + RAM against one unified pool).
 A service may override its budget per mode (`modes.<M>.budget`, e.g. brain runs another model in B). A violation
@@ -92,6 +92,10 @@ def problems(manifests, modes, target):
             errs.append(f"{where} lifecycle.freeze {lc.get('freeze')!r} not in {FREEZE}")
         if lc.get("thaw") not in THAW:
             errs.append(f"{where} lifecycle.thaw {lc.get('thaw')!r} not in {THAW}")
+        if lc.get("freeze") == "serialize-kill":
+            errs.append(f"{where} lifecycle.freeze 'serialize-kill' is not implemented")
+        if lc.get("thaw") == "start-restore-queue":
+            errs.append(f"{where} lifecycle.thaw 'start-restore-queue' is not implemented")
         if "slot" in f"{lc.get('freeze')}{lc.get('thaw')}" and not m.get("healthcheck"):
             errs.append(f"{where} slot lifecycle needs a healthcheck (the server's URL)")
         for mode in m.get("modes") or {}:
@@ -101,6 +105,8 @@ def problems(manifests, modes, target):
     if len(keepers) != 1:
         errs.append(f"never_evict must be true on exactly one service (the wake word), found {keepers or 'none'}")
     for n in keepers:
+        if n not in ("wakeword", "kws"):
+            errs.append(f"{manifests[n]['_file']}: never_evict is allowed only wake word/KWS, not {n}")
         off = [mode for mode in MODES if (manifests[n].get("residency") or {}).get(mode) != "resident"]
         if off:
             errs.append(f"{manifests[n]['_file']}: never_evict service must be resident in every mode, not in {off}")

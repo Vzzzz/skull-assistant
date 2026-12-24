@@ -47,7 +47,7 @@ def find_phrase(text, phrases):
 
 def _content(part):
     words = [w for w in _WORD.findall(part) if _norm(w) not in _EMPTY and not _norm(w).startswith("костян")]
-    return len(words) >= 2
+    return bool(words)
 
 
 def _trim(part):

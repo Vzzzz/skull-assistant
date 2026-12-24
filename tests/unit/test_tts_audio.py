@@ -1,5 +1,6 @@
 import importlib.util
 import queue
+import subprocess
 import sys
 import threading
 import time
@@ -123,8 +124,10 @@ class FakeWave(types.ModuleType):
         return FakeWaveFile()
 
 
-def load_speaker(monkeypatch, events=None):
+def load_speaker(monkeypatch, events=None, configure=None):
     fake_redis = FakeRedis(events)
+    if configure:
+        configure(fake_redis)
     voice = FakeVoice()
     real_thread = threading.Thread
     monkeypatch.setattr(redis, "Redis", lambda **kwargs: fake_redis)
@@ -426,3 +429,130 @@ def test_sentinel_decrements_pending_and_heartbeat_allows_idle(monkeypatch):
     assert not fake_redis.exists("tts:speaking")
     phases = [call[2]["phase"] for call in fake_redis.calls if call[0] == "xadd"]
     assert phases == ["first_audio", "end"]
+
+
+def configure_hold(fake, request_id):
+    fake.set("tts:sfx_hold", request_id)
+
+    def compare_delete(script, nkeys, key, value):
+        current = fake.data.get(key)
+        current = current.decode() if isinstance(current, bytes) else current
+        if nkeys == 1 and key == "tts:sfx_hold" and current == value:
+            return fake.delete(key)
+        return 0
+
+    fake.eval = compare_delete
+
+
+def test_stale_mode_terminal_does_not_consume_new_request_hold(monkeypatch):
+    events = [
+        [(b"events:mode", [("1-0", {b"phase": b"begin", b"id": b"old", b"from": b"A", b"to": b"B"})])],
+        [(b"events:mode", [("2-0", {b"phase": b"begin", b"id": b"new", b"from": b"B", b"to": b"A"})])],
+        [(b"events:mode", [("3-0", {b"phase": b"done", b"id": b"old", b"from": b"A", b"to": b"B"})])],
+    ]
+    speaker, fake = load_speaker(monkeypatch, events, lambda fake: configure_hold(fake, "new"))
+    assert fake.exists("tts:sfx_hold")
+    assert speaker.sfx_on.is_set()
+    assert not speaker.sfx_held.is_set()
+
+
+def test_matching_mode_terminal_consumes_hold(monkeypatch):
+    events = [
+        [(b"events:mode", [("1-0", {b"phase": b"begin", b"id": b"req", b"from": b"A", b"to": b"B"})])],
+        [(b"events:mode", [("2-0", {b"phase": b"done", b"id": b"req", b"from": b"A", b"to": b"B"})])],
+    ]
+    speaker, fake = load_speaker(monkeypatch, events, lambda fake: configure_hold(fake, "req"))
+    assert not fake.exists("tts:sfx_hold")
+    assert speaker.sfx_held.is_set()
+    assert speaker.sfx_on.is_set()
+
+
+def test_sfx_hold_ttl_stops_transition(monkeypatch):
+    speaker, _ = load_speaker(monkeypatch)
+    speaker.sfx_held.set()
+    speaker.sfx_on.set()
+    speaker.sfx_cur["audio"] = speaker.sfx
+    speaker.held_since = 100.0
+    speaker.expire_sfx_hold(100.0 + speaker.SFX_HOLD_MAX_S + 0.1)
+    assert not speaker.sfx_held.is_set()
+    assert not speaker.sfx_on.is_set()
+
+
+def test_sox_has_bounded_timeout(monkeypatch):
+    speaker, _ = load_speaker(monkeypatch)
+    speaker.subprocess.run = Mock(side_effect=subprocess.TimeoutExpired("sox", 60))
+    with pytest.raises(subprocess.TimeoutExpired):
+        speaker.fx(np.ones(10, dtype=np.int16))
+    assert speaker.subprocess.run.call_args.kwargs["timeout"] == speaker.SOX_TIMEOUT_S == 60
+
+
+def test_sox_failure_still_decrements_pending_and_processes_sentinel(monkeypatch):
+    speaker, _ = load_speaker(monkeypatch)
+    speaker.FX = ["mock"]
+    speaker.fx = Mock(side_effect=subprocess.TimeoutExpired("sox", 60))
+    speaker.texts = ScriptedTexts([("rid", 0, "text", 1.0), ("rid", 0, None, 1.0)])
+    speaker.pending = 2
+    errors = []
+    thread = run_catching(speaker.synth, errors)
+    thread.join(0.5)
+    assert not thread.is_alive()
+    assert all(isinstance(exc, StopModule) for exc in errors)
+    assert speaker.pending == 0
+    assert [(item[0], item[2]) for item in drain(speaker.pcm)] == [("rid", None)]
+
+
+def assert_player_failure_is_fatal_to_main(speaker, errors):
+    assert errors and isinstance(errors[0], RuntimeError)
+    assert speaker.player_failed.is_set()
+    with pytest.raises(SystemExit) as exc:
+        speaker.check_player()
+    assert exc.value.code == 1
+
+
+def test_default_speaker_failure_requests_nonzero_main_exit(monkeypatch):
+    speaker, _ = load_speaker(monkeypatch)
+    speaker.sc = SimpleNamespace(default_speaker=Mock(side_effect=RuntimeError("no speaker")))
+    errors = []
+    thread = run_catching(speaker.play, errors)
+    thread.join(0.5)
+    assert not thread.is_alive()
+    assert_player_failure_is_fatal_to_main(speaker, errors)
+
+
+def test_play_failure_mid_pcm_requests_nonzero_main_exit(monkeypatch):
+    speaker, _ = load_speaker(monkeypatch)
+    speaker.pcm = ScriptedPCM([("rid", 0, np.ones(speaker.BLOCK, dtype=np.float32), 1.0)])
+
+    class BrokenPlayer:
+        latency = 0.0
+
+        def play(self, chunk):
+            raise RuntimeError("write failed")
+
+    class PlayerContext:
+        def __enter__(self):
+            return BrokenPlayer()
+
+        def __exit__(self, *args):
+            return None
+
+    speaker.sc = SimpleNamespace(default_speaker=lambda: SimpleNamespace(
+        player=lambda **kwargs: PlayerContext(),
+    ))
+    errors = []
+    thread = run_catching(speaker.play, errors)
+    thread.join(0.5)
+    assert not thread.is_alive()
+    assert_player_failure_is_fatal_to_main(speaker, errors)
+
+
+def test_player_factory_failure_requests_nonzero_main_exit(monkeypatch):
+    speaker, _ = load_speaker(monkeypatch)
+    speaker.sc = SimpleNamespace(default_speaker=lambda: SimpleNamespace(
+        player=Mock(side_effect=RuntimeError("cannot open stream")),
+    ))
+    errors = []
+    thread = run_catching(speaker.play, errors)
+    thread.join(0.5)
+    assert not thread.is_alive()
+    assert_player_failure_is_fatal_to_main(speaker, errors)
