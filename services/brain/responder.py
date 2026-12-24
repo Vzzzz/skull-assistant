@@ -109,7 +109,9 @@ last_gaze = 0.0
 # after idle_exit_s without the owner's turns
 MODES = P.get("modes", {})
 LINES = MODES.get("lines", {})
-pending = None                  # {"id", "to", "question", "voice", "t", "seen"}: a switch brain asked for and waits on
+PENDING_KEY = "brain:mode_pending"
+LLM_UNAVAILABLE = "Не вышло. Сервис ответа недоступен. Попробуй ещё раз."
+pending = None                  # {"id", "to", "question", "voice", "t", "seen", "mode_id"}; mirrored in Redis
 PENDING_ACK_S = 20              # no event for it this long (the dispatcher is down / restarting): give up, say so
 calls = []                      # this turn's requests to llama-server (router / duck / chat): one per turn in B (T-046)
 last_owner_b = time.time()      # the owner's last turn in B (the idle exit counts from it or the last reply's end)
@@ -180,6 +182,24 @@ def chat_stream(messages, max_tokens, tail):
                 yield delta
 
 
+def reply_stream(messages, max_tokens, tail):
+    """Recheck the transition at the main LLM call and turn request failures into a bounded reply."""
+    if r.exists(TRANSITION):
+        tail["error"] = "mode transition"
+        yield HOLD
+        return
+    emitted = False
+    try:
+        for delta in chat_stream(messages, max_tokens, tail):
+            emitted = True
+            yield delta
+    except requests.RequestException as e:
+        tail["error"] = f"{type(e).__name__}: {e}"
+        print(f"brain: chat failed: {e}")
+        if not emitted:
+            yield LLM_UNAVAILABLE
+
+
 # sentence end: punctuation (+ closing quote/bracket) followed by whitespace, or a line break (calc steps come as lines)
 SENTENCE_END = re.compile(r'[.!?…]+["»)]?\s+|\n+')
 LIST_MARK = re.compile(r"(?:\d+|[a-zа-я])[.)]")
@@ -236,39 +256,84 @@ def fixed_line(key, ts=None, kind="mode"):
     return rid
 
 
+def mode_cursor():
+    if not r.exists("events:mode"):
+        return "0-0"
+    cursor = r.xinfo_stream("events:mode")["last-generated-id"]
+    return cursor.decode() if isinstance(cursor, bytes) else cursor
+
+
+def save_pending():
+    if pending is not None:
+        r.set(PENDING_KEY, json.dumps(pending, ensure_ascii=False))
+
+
+def restore_pending():
+    """Restore the command and the mode cursor so a terminal event written during downtime is read again."""
+    global pending, last_mode
+    raw = r.get(PENDING_KEY)
+    pending = json.loads(raw) if raw else None
+    if pending is None:
+        return False
+    last_mode = pending.get("mode_id", "0-0")
+    print(f"brain: restoring mode request {pending['id']} from {last_mode}")
+    return True
+
+
 def ask_mode(dst, reason, question="", voice=True):
     global pending
     req = "br" + uuid.uuid4().hex[:6]
-    pending = {"id": req, "to": dst, "question": question, "voice": voice, "t": time.time(), "seen": False}
+    pending = {"id": req, "to": dst, "question": question, "voice": voice, "t": time.time(), "seen": False,
+               "mode_id": mode_cursor()}
+    save_pending()               # before cmd:mode: either side may restart independently
     if voice:                  # a line follows the switch: skull-tts keeps the transition sound until it is ready
         r.set("tts:sfx_hold", req, ex=TRANSITION_TTL_S)
     r.xadd("cmd:mode", {"mode": dst, "reason": reason, "id": req})
     print(f"brain: cmd:mode {dst} ({reason}){' deferred: ' + repr(question) if question else ''}")
 
 
-def on_mode_event(f):
+def publish_deferred(p):
+    """The transcript and pending deletion commit together: a restart cannot duplicate or lose the question."""
+    pipe = r.pipeline(transaction=True)
+    pipe.xadd("events:transcript", {"text": p["question"], "trigger": "wakeword", "speaker": "owner",
+                                    "deferred": "1", "ts": f"{time.time():.3f}"})
+    pipe.delete(PENDING_KEY)
+    pipe.execute()
+
+
+def on_mode_event(f, event_id=None):
     """events:mode: finish what brain asked for (the deferred question, the fixed lines); note entries to B."""
-    global pending, last_owner_b
+    global pending, last_owner_b, last_mode
     f = {k.decode(): v.decode() for k, v in f.items()}
+    if event_id is not None:
+        last_mode = event_id.decode() if isinstance(event_id, bytes) else event_id
     if f.get("phase") == "done" and f.get("to") == "B":
         last_owner_b = time.time()                 # also when B was entered by hand (skull-mode.sh)
     if not pending or f.get("id") != pending["id"]:
         return
-    pending["seen"] = True
+    p = pending
+    p["seen"] = True
+    if f["phase"] not in ("done", "failed", "noop"):
+        if event_id is not None:
+            p["mode_id"] = last_mode
+        save_pending()
+        return
     if f["phase"] == "failed":
         fixed_line("failed")
+        r.delete(PENDING_KEY)
         pending = None
     elif f["phase"] in ("done", "noop"):
-        p_, pending = pending, None
-        if p_["to"] == "B":
-            if p_["question"]:
-                r.xadd("events:transcript", {"text": p_["question"], "trigger": "wakeword", "speaker": "owner",
-                                             "deferred": "1", "ts": f"{time.time():.3f}"})
-            else:
+        if p["to"] == "B" and p["question"]:
+            publish_deferred(p)
+            pending = None
+        else:
+            if p["to"] == "B":
                 fixed_line("ready")
-        elif p_["voice"]:
-            rid = fixed_line("back")
-            open_window(r, rid, amb.engaged_s, time.time())   # back in A: the usual window, counted from this line
+            elif p["voice"]:
+                rid = fixed_line("back")
+                open_window(r, rid, amb.engaged_s, time.time())   # back in A: the usual window, counted from this line
+            r.delete(PENDING_KEY)
+            pending = None
 
 
 def first_word(line):
@@ -413,6 +478,7 @@ calib = json.loads(r.get(SYS_CALIB) or "{}")
 # measured size if the prompt is unchanged, else the estimate until a call with an empty window calibrates it
 sys_tokens = calib["tokens"] if calib.get("chars") == len(SYSTEM) else est_tokens(SYSTEM)
 last_ev, last_vis, last_mode = '$', '$', '$'
+restore_pending()
 print(f"brain: system~{sys_tokens} tokens, {r.llen(HISTORY)} exchanges in {HISTORY}, waiting for transcripts...")
 while True:
     ev = r.xread({'events:transcript': last_ev, 'events:vision': last_vis, 'events:mode': last_mode}, count=1, block=5000)
@@ -424,7 +490,9 @@ while True:
         print(f"brain: no answer to cmd:mode {pending['to']} ({pending['id']}) — given up")
         if pending["voice"]:
             fixed_line("failed")
-        r.delete("tts:sfx_hold")
+        if r.get("tts:sfx_hold") == pending["id"].encode():
+            r.delete("tts:sfx_hold")
+        r.delete(PENDING_KEY)
         pending = None
     if (MODES and not pending and mode_now() == "B" and not r.exists(TRANSITION)
             and time.time() - idle_since(r, last_owner_b, last_reply) > MODES.get("idle_exit_s", 300)):
@@ -433,8 +501,7 @@ while True:
         continue
     stream, ((ev_id, fields),) = ev[0]
     if stream == b'events:mode':
-        last_mode = ev_id
-        on_mode_event(fields)
+        on_mode_event(fields, event_id=ev_id)
         continue
     if stream == b'events:vision':
         last_vis = ev_id
@@ -617,7 +684,7 @@ while True:
     # stream: sentences go to TTS as soon as they are complete (T-003); the whole reply is stored once at the end
     reply_id, seq, buf, parts, tail = uuid.uuid4().hex[:12], 0, "", [], {}
     calls.append("chat")
-    for delta in chat_stream(to_messages(window) + [{"role": "user", "content": sent}], max_tokens, tail):
+    for delta in reply_stream(to_messages(window) + [{"role": "user", "content": sent}], max_tokens, tail):
         buf += delta
         parts.append(delta)
         pos = 0
@@ -630,6 +697,10 @@ while True:
                 if seq == 0:
                     print(f"brain: first sentence +{time.perf_counter() - t0:.2f}s")
                 seq += 1
+    if tail.get("error") == "mode transition":
+        say(reply_id, 0, HOLD, "", ts, final=True, meta={"reply": HOLD, "mode": "transition"})
+        print("brain: mode transition started before chat -> hold line")
+        continue
     raw = "".join(parts).strip()
     reply, flags = clean_reply(raw, note)
     if flags:

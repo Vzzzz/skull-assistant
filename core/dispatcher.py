@@ -11,13 +11,13 @@ thaws; this process only applies them:
     /slots/0?action=save (file <mode>-<history hash>) + systemctl stop, `kill` = stop; (b) mode:current = Y;
     (c) thaw every service resident in Y that is not running: start, wait for the healthcheck (URL, else the unit
     active) up to thaw_budget_s (null -> 30 s); `start-slot-restore` restores the slot saved when Y was left, only
-    if dialog:history is unchanged since; (d) never_evict is never touched; (e) any error -> the same switch back to X,
-    events:mode {phase: failed}.
+    if dialog:history is unchanged since; (d) never_evict is never stopped and an enabled inactive wake word is started
+    by reconcile; (e) any error -> the same switch back to X, events:mode {phase: failed}.
   - units installed but not enabled (systemctl is-enabled != enabled) are not production (skull-vision after T-031):
     never started or stopped here.
-On start: reconcile — the residents of mode:current running (and skull-llm holding that mode's model), the rest
-stopped; then cmd:mode from the last command handled (mode:cmd_last), so one sent while the dispatcher restarted is not
-lost — unless it is older than CMD_MAX_AGE_S: that one is answered `failed` (brain says so) instead of switching late.
+On start: resume mode:cmd_pending with its original request ID; without it reconcile the residents of mode:current
+(and skull-llm holding that mode's model). Then read cmd:mode after the last completed command (mode:cmd_last); a stale
+command is answered `failed` instead of switching late.
 
   .venv/bin/python -m core.dispatcher                 # the service (unit skull-dispatcher)
   .venv/bin/python -m core.dispatcher --switch B      # ask the running dispatcher, print the phases
@@ -41,14 +41,19 @@ from core.manifests import ROOT, validate
 r = redis.Redis(socket_timeout=None)     # redis-py 8 defaults to 5 s: it races xread(block=5000) and kills the loop
 CURRENT, TRANSITION, CMD, EVENTS = "mode:current", "mode:transition", "cmd:mode", "events:mode"
 LAST_CMD = "mode:cmd_last"
+PENDING_CMD = "mode:cmd_pending"
 HISTORY = "dialog:history"
 TRANSITION_TTL_S = 300
 CMD_MAX_AGE_S = 20        # = brain's PENDING_ACK_S: older, brain has already said «Не вышло» (RestartSec is 10)
 DEFAULT_THAW_S = 30
+SYSTEMCTL_TIMEOUT_S = 30
 
 
 def systemctl(*a):
-    return subprocess.run(["systemctl", "--user", *a], capture_output=True, text=True)
+    try:
+        return subprocess.run(["systemctl", "--user", *a], capture_output=True, text=True, timeout=SYSTEMCTL_TIMEOUT_S)
+    except subprocess.TimeoutExpired as e:
+        raise RuntimeError(f"systemctl {' '.join(a)} timed out after {SYSTEMCTL_TIMEOUT_S} s") from e
 
 
 def is_active(unit):
@@ -119,20 +124,29 @@ class Dispatcher:
     def freeze(self, sw, name, m, cycle_only):
         """Stop the service as its manifest says; cycle_only: only the model holder (the responder keeps running)."""
         lc = m["lifecycle"]
+        units = [m["server_unit"]] if cycle_only and m.get("server_unit") else self.units(m)
+        if not any(is_active(u) for u in units):
+            sw.event("stop_skipped", name, reason="already inactive")
+            return
         if lc["freeze"] == "slot-save-kill" and m.get("healthcheck"):
-            t = time.time()
-            fname, h = f"{sw.src}-{history_hash()}.bin", history_hash()
-            try:
-                resp = requests.post(f"{self.base_url(m)}/slots/0?action=save", json={"filename": fname}, timeout=30)
-                resp.raise_for_status()
-                r.set(f"mode:slot:{sw.src}", json.dumps({"file": fname, "hash": h}))
-                sw.event("save", name, time.time() - t, file=fname)
-            except requests.RequestException as e:      # nothing to save is not a reason to stay
-                sw.event("save_skipped", name, time.time() - t, error=type(e).__name__)
+            if m.get("server_unit") and not is_active(m["server_unit"]):
+                sw.event("save_skipped", name, reason="server already inactive")
+            else:
+                t = time.time()
+                fname, h = f"{sw.src}-{history_hash()}.bin", history_hash()
+                try:
+                    resp = requests.post(f"{self.base_url(m)}/slots/0?action=save", json={"filename": fname}, timeout=30)
+                    resp.raise_for_status()
+                    r.set(f"mode:slot:{sw.src}", json.dumps({"file": fname, "hash": h}))
+                    sw.event("save", name, time.time() - t, file=fname)
+                except requests.RequestException as e:      # nothing to save is not a reason to stay
+                    sw.event("save_skipped", name, time.time() - t, error=type(e).__name__)
         elif lc["freeze"] not in ("kill", "slot-save-kill"):
             raise NotImplementedError(f"freeze {lc['freeze']} ({name})")
-        units = [m["server_unit"]] if cycle_only and m.get("server_unit") else self.units(m)
         for u in units:
+            if not is_active(u):
+                sw.event("stop_skipped", name, unit=u, reason="already inactive")
+                continue
             t = time.time()
             res = systemctl("stop", u)
             if res.returncode:
@@ -199,46 +213,127 @@ class Dispatcher:
         thaw.sort(key=lambda x: not x[1].get("cuda_context"))
         return freeze, thaw
 
-    def switch(self, dst, reason="", req_id=None, rollback=False):
-        src = (r.get(CURRENT) or b"A").decode()
+    def preflight(self, freeze, thaw):
+        """Reject lifecycle verbs that would fail after a save or stop."""
+        for name, m, _ in freeze:
+            verb = m["lifecycle"]["freeze"]
+            if verb not in ("kill", "slot-save-kill"):
+                raise RuntimeError(f"freeze {verb} ({name}) is not implemented")
+        for name, m in thaw:
+            verb = m["lifecycle"]["thaw"]
+            if verb not in ("start", "start-slot-restore"):
+                raise RuntimeError(f"thaw {verb} ({name}) is not implemented")
+
+    def mark_pending_rollback(self, req_id):
+        raw = r.get(PENDING_CMD)
+        if not raw:
+            return
+        pending = json.loads(raw)
+        if pending["id"] == req_id:
+            pending["phase"] = "rollback"
+            r.set(PENDING_CMD, json.dumps(pending))
+
+    def switch(self, dst, reason="", req_id=None, rollback=False, resume=False, src=None):
+        src = src or (r.get(CURRENT) or b"A").decode()
         sw = Switch(src, dst, reason, req_id or uuid.uuid4().hex[:8])
-        if dst == src:
+        if dst == src and not resume:
             sw.event("noop")
             return True
+        try:
+            freeze, thaw = self.plan(src, dst)
+            self.preflight(freeze, thaw)
+        except Exception as e:
+            sw.event("failed", error=f"preflight: {type(e).__name__}: {e}"[:300])
+            return False
         r.set(TRANSITION, json.dumps({"from": src, "to": dst, "id": sw.id, "t": sw.t0}), ex=TRANSITION_TTL_S)
         sw.event("begin", reason=reason or "-", rollback=int(rollback))
         try:
-            freeze, thaw = self.plan(src, dst)
-            for n, m, cycle_only in freeze:
-                self.freeze(sw, n, m, cycle_only)
-            r.set(CURRENT, dst)
-            sw.event("switch")
+            current = (r.get(CURRENT) or src).decode()
+            if not (resume and current == dst):
+                for n, m, cycle_only in freeze:
+                    self.freeze(sw, n, m, cycle_only)
+            if current != dst:
+                r.set(CURRENT, dst)
+                sw.event("switch")
             for n, m in thaw:
-                if m.get("server_unit") and not is_active(m["server_unit"]) or not all(is_active(u) for u in self.units(m)):
+                if (m.get("server_unit") and not is_active(m["server_unit"])) or not all(is_active(u) for u in self.units(m)):
                     self.thaw(sw, n, m, dst)
             sw.event("done")
             return True
         except Exception as e:                                 # noqa: BLE001 — any failure rolls back
-            sw.event("failed", error=f"{type(e).__name__}: {e}"[:300])
             if rollback:
+                sw.event("failed", error=f"{type(e).__name__}: {e}"[:300])
                 return False
+            self.mark_pending_rollback(sw.id)
+            sw.event("failed", error=f"{type(e).__name__}: {e}"[:300])
             r.set(CURRENT, dst)                                 # the rollback starts from where we got to
-            self.switch(src, reason=f"rollback of {sw.id}", req_id=sw.id + "-rb", rollback=True)
+            self.switch(src, reason=f"rollback of {sw.id}", req_id=sw.id + "-rb", rollback=True,
+                        resume=True, src=dst)
             return False
         finally:
             r.delete(TRANSITION)
 
+    def execute(self, entry, fields):
+        """Run one stream command; LAST_CMD advances only after its terminal event and any rollback."""
+        entry = entry.decode() if isinstance(entry, bytes) else entry
+        dst, reason, req = (fields.get(k, b"").decode() for k in (b"mode", b"reason", b"id"))
+        if dst not in ("A", "B"):
+            print(f"dispatcher: ignored command {fields}", flush=True)
+            r.set(LAST_CMD, entry)
+            return
+        req = req or uuid.uuid4().hex[:8]
+        src = (r.get(CURRENT) or b"A").decode()
+        if stale(entry, time.time()):
+            Switch(src, dst, reason, req).event("failed", error=f"stale command {entry}")
+            r.set(LAST_CMD, entry)
+            return
+        pending = {"entry": entry, "id": req, "src": src, "to": dst, "reason": reason, "phase": "switch"}
+        r.set(PENDING_CMD, json.dumps(pending))
+        self.switch(dst, reason, req)
+        r.set(LAST_CMD, entry)
+        r.delete(PENDING_CMD)
+
+    def recover_pending(self):
+        """Resume a persisted command without replacing its request ID by a reconcile-only ID."""
+        raw = r.get(PENDING_CMD)
+        if not raw:
+            return False
+        pending = json.loads(raw)
+        last = r.get(LAST_CMD)
+        if last and last.decode() == pending["entry"]:
+            r.delete(PENDING_CMD)
+            return True
+        req = pending["id"]
+        if stale(pending["entry"], time.time()):
+            Switch(pending["src"], pending["to"], pending["reason"], req).event(
+                "failed", error=f"stale command {pending['entry']}")
+        elif pending.get("phase") == "rollback":
+            Switch(pending["src"], pending["to"], pending["reason"], req).event(
+                "failed", error="dispatcher restarted; completing rollback")
+            self.switch(pending["src"], reason=f"rollback of {req}", req_id=req + "-rb", rollback=True,
+                        resume=True, src=pending["to"])
+        else:
+            self.switch(pending["to"], pending["reason"], req_id=req, resume=True, src=pending["src"])
+        r.set(LAST_CMD, pending["entry"])
+        r.delete(PENDING_CMD)
+        return True
+
     def reconcile(self):
-        """mode:current (A if none): its residents running, skull-llm holding its model, the rest stopped."""
+        """Converge an uninterrupted startup; an enabled inactive wake word is started, never stopped."""
         mode = (r.get(CURRENT) or b"A").decode()
         r.set(CURRENT, mode)
         r.delete(TRANSITION)
         sw = Switch(mode, mode, "reconcile", "rc-" + uuid.uuid4().hex[:6])
         sw.event("reconcile_begin")
         for n, m in self.manifests.items():
-            if not self.managed(m):
-                if not m.get("never_evict"):
+            if m.get("never_evict"):
+                if not all(is_enabled(u) for u in self.units(m)):
                     sw.event("not_managed", n, reason="unit not enabled")
+                elif not all(is_active(u) for u in self.units(m)):
+                    self.thaw(sw, n, m, mode)
+                continue
+            if not self.managed(m):
+                sw.event("not_managed", n, reason="unit not enabled")
                 continue
             if self.resident(m, mode):
                 stale = m.get("server_unit") and (r.get("mode:llm") or b"A").decode() != mode and is_active(m["server_unit"])
@@ -252,45 +347,37 @@ class Dispatcher:
 
     def run(self):
         print(f"dispatcher: {len(self.manifests)} manifests ok on {self.target}", flush=True)
-        self.reconcile()
+        if not self.recover_pending():
+            self.reconcile()
         last = (r.get(LAST_CMD) or b"$").decode()
         while True:
             ev = r.xread({CMD: last}, count=1, block=5000)
             if not ev:
                 continue
-            last, f = ev[0][1][0]
-            r.set(LAST_CMD, last)
-            dst, reason, req = (f.get(k, b"").decode() for k in (b"mode", b"reason", b"id"))
-            if dst not in ("A", "B"):
-                print(f"dispatcher: ignored command {f}", flush=True)
-            elif stale(last.decode(), time.time()):
-                src = (r.get(CURRENT) or b"A").decode()
-                Switch(src, dst, reason, req or uuid.uuid4().hex[:8]).event("failed", error=f"stale command {last.decode()}")
-            else:
-                self.switch(dst, reason, req or None)
+            last, fields = ev[0][1][0]
+            self.execute(last, fields)
 
 
 def ask(dst, reason, timeout_s=300):
-    """Send cmd:mode to the running dispatcher and print its events until done / failed (and the rollback)."""
+    """Send cmd:mode and return on the request's first terminal event, including an immediate stale failure."""
     req = uuid.uuid4().hex[:8]
     last = r.xinfo_stream(EVENTS)["last-generated-id"] if r.exists(EVENTS) else "0-0"
     r.xadd(CMD, {"mode": dst, "reason": reason, "id": req})
-    t_end, failed = time.time() + timeout_s, False
+    t_end = time.time() + timeout_s
     while time.time() < t_end:
         ev = r.xread({EVENTS: last}, count=50, block=1000)
         for _, items in ev or []:
             for last, f in items:
                 f = {k.decode(): v.decode() for k, v in f.items()}
-                if not f.get("id", "").startswith(req):
+                if f.get("id") not in (req, req + "-rb"):
                     continue
                 print(f"{f['t_ms']:>7} ms  {f['phase']:<16} {f.get('service', ''):<10} "
                       + (f"{f['dt_ms']} ms" if "dt_ms" in f else "")
                       + "".join(f" {k}={v}" for k, v in f.items() if k in ("file", "unit", "reason", "error", "over")))
-                if f["phase"] in ("done", "noop") or (f["phase"] == "failed" and f["id"].endswith("-rb")):
-                    return f["phase"] in ("done", "noop") and not failed     # a rollback that worked is still a failure
-                if f["phase"] == "failed" and not f["id"].endswith("-rb"):
-                    failed = True
-                    print("  rolling back...")
+                if f["phase"] in ("done", "noop"):
+                    return f["id"] == req
+                if f["phase"] == "failed":
+                    return False
     print("timeout: is skull-dispatcher running?")
     return False
 
