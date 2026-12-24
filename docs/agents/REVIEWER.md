@@ -5,7 +5,7 @@
 ## 1. Когда
 
 - После каждой вехи ROADMAP или каждых ~10 закрытых карточек — ядро пишет в `docs/TASKS.md` строку «Ревью R-NNN: диапазон коммитов <от>..<до>» и запускает сессию.
-- Первое ревью (R-001): диапазон T-044…T-050 (`a1b89d6..054bf78`): `core/dispatcher.py`, `core/manifests.py`, `core/modes.py`, `core/ambient.py` (изменения), `services/brain/responder.py`, `services/tts/speaker.py`, `services/stt/voiceid.py`, `deploy/stand/skull-restart.sh`.
+- Первое ревью (R-001): диапазон T-044…T-050 (`08c4f023b8f27986b0c33f6c19e2cb493a202c58..eb955b9efd5acbf021e1c6e45954ec4de56de542`): `core/dispatcher.py`, `core/manifests.py`, `core/modes.py`, `core/ambient.py` (изменения), `services/brain/responder.py`, `services/tts/speaker.py`, `services/stt/voiceid.py`, `deploy/stand/skull-restart.sh`. Начало — родитель первого рабочего коммита T-044 (`2701b47`), конец — merge живой проверки T-050. Прежняя запись `a1b89d6..054bf78` была ошибочной: пропускала рабочие коммиты T-044 и включала посторонние T-031/Q-055 после T-050.
 
 ## 2. Что читать перед началом
 
