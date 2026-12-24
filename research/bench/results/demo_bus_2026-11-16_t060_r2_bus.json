@@ -1,0 +1,22 @@
+[
+{"t": 1794831335.115, "s": "events:mode", "f": {"id": "4ebabec5", "from": "A", "to": "B", "phase": "begin", "service": "", "t_ms": "0", "ts": "1794831335.116", "reason": "manual", "rollback": "0"}},
+{"t": 1794831335.221, "s": "events:mode", "f": {"id": "4ebabec5", "from": "A", "to": "B", "phase": "save", "service": "brain", "t_ms": "105", "ts": "1794831335.221", "dt_ms": "77", "file": "A-d552592362fe.bin"}},
+{"t": 1794831335.632, "s": "events:mode", "f": {"id": "4ebabec5", "from": "A", "to": "B", "phase": "stop", "service": "brain", "t_ms": "517", "ts": "1794831335.632", "dt_ms": "410", "unit": "skull-llm"}},
+{"t": 1794831335.636, "s": "events:mode", "f": {"id": "4ebabec5", "from": "A", "to": "B", "phase": "stop", "service": "vision", "t_ms": "521", "ts": "1794831335.636", "dt_ms": "4", "unit": "skull-vision"}},
+{"t": 1794831335.637, "s": "events:mode", "f": {"id": "4ebabec5", "from": "A", "to": "B", "phase": "switch", "service": "", "t_ms": "522", "ts": "1794831335.637"}},
+{"t": 1794831335.673, "s": "events:mode", "f": {"id": "4ebabec5", "from": "A", "to": "B", "phase": "start", "service": "brain", "t_ms": "558", "ts": "1794831335.673", "dt_ms": "33"}},
+{"t": 1794831351.503, "s": "events:mode", "f": {"id": "4ebabec5", "from": "A", "to": "B", "phase": "health", "service": "brain", "t_ms": "16388", "ts": "1794831351.503", "dt_ms": "15863", "budget_s": "10", "over": "1"}},
+{"t": 1794831351.507, "s": "events:mode", "f": {"id": "4ebabec5", "from": "A", "to": "B", "phase": "restore", "service": "brain", "t_ms": "16392", "ts": "1794831351.507", "dt_ms": "2", "file": "B-d552592362fe.bin"}},
+{"t": 1794831351.521, "s": "events:mode", "f": {"id": "4ebabec5", "from": "A", "to": "B", "phase": "done", "service": "", "t_ms": "16406", "ts": "1794831351.522"}},
+{"t": 1794831351.523, "s": "cmd:mode", "f": {"mode": "A", "reason": "idle", "id": "brc9674f"}},
+{"t": 1794831351.524, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "begin", "service": "", "t_ms": "0", "ts": "1794831351.525", "reason": "idle", "rollback": "0"}},
+{"t": 1794831351.559, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "save", "service": "brain", "t_ms": "35", "ts": "1794831351.559", "dt_ms": "3", "file": "B-d552592362fe.bin"}},
+{"t": 1794831352.244, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "stop", "service": "brain", "t_ms": "720", "ts": "1794831352.244", "dt_ms": "685", "unit": "skull-llm"}},
+{"t": 1794831352.245, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "switch", "service": "", "t_ms": "721", "ts": "1794831352.245"}},
+{"t": 1794831352.269, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "start", "service": "brain", "t_ms": "745", "ts": "1794831352.270", "dt_ms": "20"}},
+{"t": 1794831357.553, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "health", "service": "brain", "t_ms": "6029", "ts": "1794831357.553", "dt_ms": "5304", "budget_s": "7", "over": "0"}},
+{"t": 1794831357.591, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "restore", "service": "brain", "t_ms": "6067", "ts": "1794831357.591", "dt_ms": "37", "file": "A-d552592362fe.bin"}},
+{"t": 1794831357.653, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "start", "service": "vision", "t_ms": "6129", "ts": "1794831357.654", "dt_ms": "47"}},
+{"t": 1794831357.66, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "health", "service": "vision", "t_ms": "6136", "ts": "1794831357.661", "dt_ms": "54", "budget_s": "1", "over": "0"}},
+{"t": 1794831357.661, "s": "events:mode", "f": {"id": "brc9674f", "from": "B", "to": "A", "phase": "done", "service": "", "t_ms": "6137", "ts": "1794831357.661"}}
+]
