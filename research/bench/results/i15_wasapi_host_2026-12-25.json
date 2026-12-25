@@ -486,7 +486,7 @@
         "missing_tail_count": 0,
         "duplicate_count": 0,
         "duplicate_interval_indices": [],
-        "drift_s": 0.0,
+        "drift_s": null,
         "drift_ppm": null,
         "fitted_period_s": null,
         "expected_period_s": 25.800090702947845
