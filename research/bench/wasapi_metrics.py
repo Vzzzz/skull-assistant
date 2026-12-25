@@ -455,6 +455,16 @@ def _telemetry_summary(run):
             result["render_stream_latency_hns"] = {"min": float(latencies.min()), "median": float(np.median(latencies)), "max": float(latencies.max())}
             result["queue_bound_violations"] = int(np.count_nonzero((padding > buffer_frames) | (free > buffer_frames) | (padding + free > buffer_frames)))
             result["telemetry_samples"] = len(rows)
+    jsonl_path = run.get("telemetry_jsonl")
+    if jsonl_path:
+        path = _path(jsonl_path, Path(run["source_wav"]).parent)
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+        if rows:
+            for key in ("capture_padding_frames", "capture_stream_latency_hns"):
+                values = np.asarray([float(row[key]) for row in rows if row.get(key) is not None])
+                if values.size:
+                    result[key] = {"min": float(values.min()), "median": float(np.median(values)), "max": float(values.max())}
+            result["telemetry_samples"] = len(rows)
     return result
 
 
@@ -487,9 +497,13 @@ def analyze_run(run_path, output_path):
     _annotate_observed_qpc(analysis, clock_model, run["configuration"]["qpc_frequency"])
     matching = match_markers(send_events, analysis, run["configuration"]["qpc_frequency"])
     documents = []
+    request_document = {}
     for key in ("playback_start_json", "playback_done_json", "request_json"):
         if run.get(key):
-            documents.append(json.loads(_path(run[key], run_path.parent).read_text(encoding="utf-8-sig")))
+            document = json.loads(_path(run[key], run_path.parent).read_text(encoding="utf-8-sig"))
+            documents.append(document)
+            if key == "request_json":
+                request_document = document
     samples, pairs = _collect_clock_samples(documents)
     sync = None
     if samples:
@@ -503,6 +517,7 @@ def analyze_run(run_path, output_path):
         passed = passed and not matching["missing_send_indices"] and len(matching["matched"]) == len(send_events)
     result = {
         **run,
+        "requested_duration_s": run.get("requested_duration_s", request_document.get("seconds")),
         "status": "done" if passed else "failed",
         "analysis_origin": "offline decode of native Windows WASAPI loopback WAV",
         "source": {**source_info, "sha256": actual_pcm_hash, "wav_sha256": actual_wav_hash, "markers": source_markers, "detection": source_detection},
@@ -532,6 +547,7 @@ def analyze_run(run_path, output_path):
 
 def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
     documents = [json.loads(Path(path).read_text(encoding="utf-8-sig")) for path in runs]
+    wsl_publication = any(document["variant"].startswith("wsl_") for document in documents)
     failure_documents = [json.loads(Path(path).read_text(encoding="utf-8-sig")) for path in failures]
     if verification:
         verification = json.loads(Path(verification).read_text(encoding="utf-8-sig"))
@@ -539,7 +555,7 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
     output_prefix.parent.mkdir(parents=True, exist_ok=True)
     summary = {
         "task": "T-066",
-        "stage": "native Windows WASAPI host",
+        "stage": "native Windows host loopback of WSL playback" if wsl_publication else "native Windows WASAPI host",
         "date": "2026-12-25",
         "source_sha256": documents[0]["source_sha256"] if documents else None,
         "runs": {document["variant"]: document for document in documents},
@@ -559,8 +575,10 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
         "variant", "status", "requested_duration_s", "render_audio_duration_s", "capture_duration_s",
         "endpoint", "sample_rate", "channels", "requested_render_buffer_hns", "actual_render_buffer_frames",
         "actual_capture_buffer_frames", "render_stream_latency_hns", "render_stream_latency_median_hns",
-        "render_stream_latency_max_hns", "render_padding_median_frames",
-        "render_padding_max_frames", "queue_bound_violations", "markers_expected", "markers_detected",
+        "render_stream_latency_max_hns", "render_padding_median_frames", "render_padding_max_frames",
+        "capture_padding_median_frames", "capture_padding_max_frames",
+        "capture_stream_latency_median_hns", "capture_stream_latency_max_hns",
+        "queue_bound_violations", "markers_expected", "markers_detected",
         "markers_matched", "missing", "duplicates", "drift_s", "drift_ppm", "latency_median_s",
         "latency_p95_s", "latency_min_s", "latency_max_s", "capture_discontinuities", "capture_timestamp_errors",
         "capture_clock_residual_rms_s", "capture_clock_residual_max_abs_s", "sync_error_s", "hresult",
@@ -587,6 +605,10 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
             "render_stream_latency_median_hns": telemetry.get("render_stream_latency_hns", {}).get("median"),
             "render_stream_latency_max_hns": telemetry.get("render_stream_latency_hns", {}).get("max"),
             "render_padding_median_frames": padding.get("median"), "render_padding_max_frames": padding.get("max"),
+            "capture_padding_median_frames": telemetry.get("capture_padding_frames", {}).get("median"),
+            "capture_padding_max_frames": telemetry.get("capture_padding_frames", {}).get("max"),
+            "capture_stream_latency_median_hns": telemetry.get("capture_stream_latency_hns", {}).get("median"),
+            "capture_stream_latency_max_hns": telemetry.get("capture_stream_latency_hns", {}).get("max"),
             "queue_bound_violations": telemetry.get("queue_bound_violations"),
             "markers_expected": analysis.get("expected_count"), "markers_detected": analysis["count"],
             "markers_matched": len(document["matching"]["matched"]), "missing": analysis["missing_count"],
@@ -636,9 +658,12 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
         return "—" if value is None else f"{value * 1000:.3f}"
 
     source = documents[0]["source"]
+    title = "# I-15 / T-066: Windows host loopback для WSL playback, 2026-12-25" if wsl_publication else "# I-15 / T-066: нативный Windows WASAPI host, 2026-12-25"
+    artifact_dir = "%TEMP%\\skull-wasapi-long-20261225" if wsl_publication else "%TEMP%\\skull-wasapi"
+    intro = "Сохранённый direct baseline объединён с независимым shared-mode loopback capture WSL playback на фактическом default render endpoint." if wsl_publication else "Замер выполнен через shared-mode render и shared-mode loopback на фактическом default render endpoint."
     lines = [
-        "# I-15 / T-066: нативный Windows WASAPI host, 2026-12-25", "",
-        "Замер выполнен через shared-mode render и shared-mode loopback на фактическом default render endpoint. Отчёт построен offline-разбором сохранённых WAV/CSV; PCM/WAV и покадровая телеметрия остались в `%TEMP%\\skull-wasapi`.", "",
+        title, "",
+        f"{intro} Отчёт построен offline-разбором сохранённых WAV/CSV; PCM/WAV и покадровая телеметрия остались в `{artifact_dir}`.", "",
         f"Исходный PCM: {source['sample_rate']} Гц, {source['channels']} кан., PCM{source['bits_per_sample']}, SHA256 `{documents[0]['source_sha256']}`. Перед подачей: усреднение каналов, линейная интерполяция в частоту endpoint и копирование mono во все каналы float32.", "",
         "| Вариант | Статус | Запрошено, с | PCM render, с | Capture, с | Обнаружено/ожидалось | Совпало | Пропуски | Дубли | Дрейф, мс | Queue violations |",
         "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -667,10 +692,12 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
             f"фактически **{capture['actual_buffer_frames']} frames ({capture['actual_buffer_s'] * 1000:.1f} мс)**. "
             f"`GetStreamLatency`: render={render['stream_latency_hns']} HNS, capture={capture['stream_latency_hns']} HNS."
         )
+    if wsl_publication:
+        lines.extend(["", "Для WSL-вариантов render buffer относится только к инициализированному host client и не является внутренним буфером WSL/SoundCard/msrdc."])
     lines.extend([
         "", "## Задержка отправка → host loopback и телеметрия", "",
-        "| Вариант | n | Медиана, с | p95, с | Минимум, с | Максимум, с | Padding median/max, frames | Остаток QPC-модели RMS/max, мс | Capture discontinuities | Timestamp errors |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Вариант | n | Медиана, с | p95, с | Минимум, с | Максимум, с | Render padding median/max, frames | Capture padding median/max, frames | Capture stream latency median/max, HNS | Остаток QPC-модели RMS/max, мс | Capture discontinuities | Timestamp errors |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ])
     for document, row in zip(documents, rows):
         latency = document["matching"]["latency_s"]
@@ -679,6 +706,8 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
             f"| {row['variant']} | {latency.get('count', 0)} | {seconds(row['latency_median_s'])} | "
             f"{seconds(row['latency_p95_s'])} | {seconds(row['latency_min_s'])} | {seconds(row['latency_max_s'])} | "
             f"{shown(padding.get('median'))}/{shown(padding.get('max'))} | "
+            f"{shown(row['capture_padding_median_frames'])}/{shown(row['capture_padding_max_frames'])} | "
+            f"{shown(row['capture_stream_latency_median_hns'])}/{shown(row['capture_stream_latency_max_hns'])} | "
             f"{milliseconds(row['capture_clock_residual_rms_s'])}/{milliseconds(row['capture_clock_residual_max_abs_s'])} | "
             f"{shown(row['capture_discontinuities'])} | {shown(row['capture_timestamp_errors'])} |"
         )
@@ -694,7 +723,15 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
             "",
         ])
     if any(document["marker_analysis"]["count"] < 2 for document in documents):
-        lines.extend(["Для smoke с одним маркером дрейф не определён; его p95 описывает одну наблюдаемую задержку, а не распределение длительной серии.", ""])
+        lines.extend(["Для серий с одним маркером дрейф не определён.", ""])
+    if any(document["matching"]["latency_s"].get("count") == 1 for document in documents):
+        lines.extend(["Для smoke с одной измеренной задержкой отправка → loopback p95 описывает одно наблюдение, а не распределение длительной серии.", ""])
+    for document in documents:
+        if document["variant"].startswith("wsl_") and not document["matching"]["latency_s"].get("count"):
+            lines.extend([
+                f"Для `{document['variant']}` handshake WSL не содержит помаркерных send-событий с QPC: expected_count, отправка → loopback и clock sync не вычисляются. Пропуски и дубли описывают только обнаруженную сетку capture.",
+                "",
+            ])
     lines.extend(["## Фактические команды", "", "```powershell"])
     for document in documents:
         if document.get("invocation"):
@@ -707,11 +744,14 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
         for failure in failure_documents:
             analysis = failure.get("marker_analysis") or {}
             if analysis:
+                message = f"; {failure['message']}" if failure.get("message") else ""
                 lines.append(
                     f"- `{failure.get('variant')}`: попытка отклонена offline-анализом — обнаружено "
                     f"{analysis.get('count')} маркеров при ожидаемых {analysis.get('expected_count')}, "
-                    f"пропуски={analysis.get('missing_count')}, дубли={analysis.get('duplicate_count')}."
+                    f"пропуски={analysis.get('missing_count')}, дубли={analysis.get('duplicate_count')}{message}."
                 )
+                if failure.get("failure_context"):
+                    lines.append(f"  {failure['failure_context']}")
                 if failure.get("variant") == "direct_smoke" and analysis.get("duplicate_count"):
                     markers = analysis.get("markers") or []
                     last = markers[-1] if markers else {}

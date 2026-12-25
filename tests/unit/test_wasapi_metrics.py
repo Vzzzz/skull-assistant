@@ -217,6 +217,22 @@ def test_read_pcm16_and_float32_wav(tmp_path, float32):
     assert np.max(np.abs(decoded)) > 0.2
 
 
+def test_capture_jsonl_telemetry_summary(tmp_path):
+    telemetry_path = tmp_path / "wsl_smoke_telemetry.jsonl"
+    telemetry_path.write_text(
+        json.dumps({"capture_padding_frames": 0, "capture_stream_latency_hns": 0}) + "\n"
+        + json.dumps({"capture_padding_frames": 480, "capture_stream_latency_hns": 100000}) + "\n",
+        encoding="utf-8",
+    )
+    run = {"source_wav": str(tmp_path / "source.wav"), "telemetry_jsonl": str(telemetry_path)}
+
+    result = metrics._telemetry_summary(run)
+
+    assert result["capture_padding_frames"] == {"min": 0.0, "median": 240.0, "max": 480.0}
+    assert result["capture_stream_latency_hns"] == {"min": 0.0, "median": 50000.0, "max": 100000.0}
+    assert result["telemetry_samples"] == 2
+
+
 def test_analyze_direct_run_end_to_end(tmp_path):
     rate = 22_050
     frequency = 10_000_000

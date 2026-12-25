@@ -1,0 +1,2736 @@
+{
+  "task": "T-066",
+  "stage": "native Windows host loopback of WSL playback",
+  "date": "2026-12-25",
+  "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+  "runs": {
+    "direct": {
+      "variant": "direct",
+      "capture_start": {
+        "qpc": 3359569986668,
+        "utc": "2026-12-25T13:21:22.0082000Z",
+        "utc_ticks": 639338016820082000,
+        "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\direct_capture.wav",
+        "capture_timestamps_csv": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\direct_capture_timestamps.csv",
+        "loopback_started": true
+      },
+      "render_start": {
+        "qpc": 3359573560549,
+        "utc_ticks": 639338016823659908,
+        "utc": "2026-12-25T13:21:22.3659908Z"
+      },
+      "render_stop": {
+        "qpc": 3365574537812,
+        "utc": "2026-12-25T13:31:22.4630210Z",
+        "utc_ticks": 639338022824630210
+      },
+      "capture_stop": {
+        "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\direct_capture.wav",
+        "capture_frames": 28816800,
+        "capture_packets": 60035,
+        "capture_duration_s": 600.35,
+        "capture_discontinuities": 1,
+        "capture_silent_packets": 22,
+        "capture_timestamp_errors": 0,
+        "capture_channels": 2,
+        "capture_sample_rate": 48000,
+        "capture_format": "float32",
+        "stop": {
+          "qpc": 3365577090909,
+          "utc": "2026-12-25T13:31:22.7183543Z",
+          "utc_ticks": 639338022827183543
+        }
+      },
+      "requested_duration_s": 600,
+      "render_frames_submitted": 28803840,
+      "render_audio_duration_s": 600.08,
+      "render_feed_calls": 47666,
+      "send_markers_csv": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\direct_send_markers.csv",
+      "feed_csv": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\direct_feed.csv",
+      "telemetry_csv": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\direct_telemetry.csv",
+      "drain_timed_out": false,
+      "source_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\source.wav",
+      "source_duration_s": 601.0000416666667,
+      "source_input_rate": 22050,
+      "source_input_channels": 1,
+      "source_input_format": "PCM16",
+      "conversion": "RIFF decode; channel average to mono; int16/32768 or float32; linear interpolation to endpoint rate; mono replicated to all endpoint channels",
+      "status": "done",
+      "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+      "source_wav_sha256": "3193ae490a05a79646be634db6304f182712a0488898c2b52b52cc04fba58345",
+      "source_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\source_ready.json",
+      "services_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\services_ready.json",
+      "configuration": {
+        "endpoint": {
+          "id": "{0.0.0.00000000}.{1c1fe437-9d0a-4d1c-ad1d-3484af01eef4}",
+          "name": "Наушники (WH-CH520)",
+          "state": 1,
+          "state_name": "ACTIVE",
+          "data_flow": "eRender",
+          "role": "eConsole",
+          "mix_format": {
+            "format_tag": 65534,
+            "format_tag_name": "EXTENSIBLE",
+            "channels": 2,
+            "sample_rate": 48000,
+            "average_bytes_per_second": 384000,
+            "block_align": 8,
+            "bits_per_sample": 32,
+            "extra_size": 22,
+            "valid_bits_per_sample": 32,
+            "channel_mask": 3,
+            "sub_format": "00000003-0000-0010-8000-00aa00389b71"
+          }
+        },
+        "stream_format": {
+          "format_tag": 3,
+          "format_tag_name": "IEEE_FLOAT",
+          "channels": 2,
+          "sample_rate": 48000,
+          "average_bytes_per_second": 384000,
+          "block_align": 8,
+          "bits_per_sample": 32,
+          "extra_size": 0
+        },
+        "qpc_frequency": 10000000,
+        "render": {
+          "actual_buffer_frames": 4800,
+          "actual_buffer_s": 0.1,
+          "stream_latency_hns": 0,
+          "stream_latency_s": 0,
+          "default_period_hns": 100000,
+          "minimum_period_hns": 30000,
+          "requested_buffer_hns": 1000000,
+          "requested_buffer_frames": 4800
+        },
+        "capture": {
+          "actual_buffer_frames": 9600,
+          "actual_buffer_s": 0.2,
+          "stream_latency_hns": 0,
+          "stream_latency_s": 0,
+          "default_period_hns": 100000,
+          "minimum_period_hns": 30000,
+          "requested_buffer_hns": 2000000,
+          "requested_buffer_frames": 9600,
+          "loopback": true,
+          "share_mode": "SHARED"
+        }
+      },
+      "requested_buffer_hns": 1000000,
+      "powershell_version": "5.1.26100.10248",
+      "invocation": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\research\\bench\\wasapi_loopback.ps1 -Mode Direct -Variant direct -DurationSec 600 -ReadyTimeoutSec 60",
+      "analysis_origin": "offline decode of native Windows WASAPI loopback WAV",
+      "source": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "format_tag": 1,
+        "bits_per_sample": 16,
+        "frames": 13653408,
+        "duration_s": 619.2021768707483,
+        "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "wav_sha256": "3193ae490a05a79646be634db6304f182712a0488898c2b52b52cc04fba58345",
+        "markers": [
+          {
+            "start_s": 0.0,
+            "end_s": 0.21959183673469387,
+            "duration_s": 0.21959183673469387,
+            "max_ratio": 0.3329571154140511
+          },
+          {
+            "start_s": 25.78140589569161,
+            "end_s": 26.02095238095238,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329537568747666
+          },
+          {
+            "start_s": 51.5827664399093,
+            "end_s": 51.82231292517007,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332956608548913
+          },
+          {
+            "start_s": 77.38412698412698,
+            "end_s": 77.62367346938775,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332956429175657
+          },
+          {
+            "start_s": 103.17551020408163,
+            "end_s": 103.42503401360544,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.3329535426970088
+          },
+          {
+            "start_s": 128.97687074829932,
+            "end_s": 129.2164172335601,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329568781839544
+          },
+          {
+            "start_s": 154.778231292517,
+            "end_s": 155.01777777777778,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295544955658885
+          },
+          {
+            "start_s": 180.5795918367347,
+            "end_s": 180.81913832199547,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329548893965079
+          },
+          {
+            "start_s": 206.38095238095238,
+            "end_s": 206.62049886621315,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295711541405115
+          },
+          {
+            "start_s": 232.18231292517007,
+            "end_s": 232.42185941043084,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295464926883467
+          },
+          {
+            "start_s": 257.9836734693878,
+            "end_s": 258.2232199546485,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329557071631834
+          },
+          {
+            "start_s": 283.78503401360547,
+            "end_s": 284.0245804988662,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295687818395453
+          },
+          {
+            "start_s": 309.5764172335601,
+            "end_s": 309.8259410430839,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.33295337377180323
+          },
+          {
+            "start_s": 335.3777777777778,
+            "end_s": 335.61732426303854,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329565595119735
+          },
+          {
+            "start_s": 361.1791383219955,
+            "end_s": 361.4186848072562,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295643549745885
+          },
+          {
+            "start_s": 386.98049886621317,
+            "end_s": 387.2200453514739,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295393206747625
+          },
+          {
+            "start_s": 412.78185941043085,
+            "end_s": 413.0214058956916,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295711541405115
+          },
+          {
+            "start_s": 438.58321995464854,
+            "end_s": 438.8227664399093,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295571315261807
+          },
+          {
+            "start_s": 464.3845804988662,
+            "end_s": 464.624126984127,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332954622313349
+          },
+          {
+            "start_s": 490.1859410430839,
+            "end_s": 490.42548752834466,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295687818395453
+          },
+          {
+            "start_s": 515.9773242630386,
+            "end_s": 516.2268480725623,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.3329542384502593
+          },
+          {
+            "start_s": 541.7786848072562,
+            "end_s": 542.018231292517,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329557549839186
+          },
+          {
+            "start_s": 567.5800453514739,
+            "end_s": 567.8195918367347,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332957015939704
+          },
+          {
+            "start_s": 593.3814058956916,
+            "end_s": 593.6209523809524,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295362190964656
+          }
+        ],
+        "detection": {
+          "analysis_frames": 62057,
+          "window_s": 0.04,
+          "hop_s": 0.009977324263038548,
+          "onset_resolution_s": 0.009977324263038548,
+          "onset_window_uncertainty_s": 0.04,
+          "amplitude_median": 0.7580550639441509,
+          "amplitude_mad": 0.5569367067683806,
+          "threshold": 7.441295545164718,
+          "candidate_frames": 682
+        }
+      },
+      "source_ready": {
+        "status": "ready",
+        "created_utc": "2026-12-25T12:28:51.890565+00:00",
+        "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/source.wav",
+        "samples": 13653408,
+        "duration_s": 619.2021768707483,
+        "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "repeat_count": 24,
+        "unit_duration_s": 25.800090702947845,
+        "speech_duration_s": 25.600090702947846,
+        "marker_hz": [
+          2500,
+          3000
+        ],
+        "marker_s": 0.2,
+        "markers": [
+          {
+            "index": 0,
+            "start_s": 0.0,
+            "end_s": 0.2
+          },
+          {
+            "index": 1,
+            "start_s": 25.800090702947845,
+            "end_s": 26.000090702947844
+          },
+          {
+            "index": 2,
+            "start_s": 51.60018140589569,
+            "end_s": 51.80018140589569
+          },
+          {
+            "index": 3,
+            "start_s": 77.40027210884354,
+            "end_s": 77.60027210884354
+          },
+          {
+            "index": 4,
+            "start_s": 103.20036281179138,
+            "end_s": 103.40036281179138
+          },
+          {
+            "index": 5,
+            "start_s": 129.00045351473923,
+            "end_s": 129.20045351473922
+          },
+          {
+            "index": 6,
+            "start_s": 154.80054421768708,
+            "end_s": 155.00054421768706
+          },
+          {
+            "index": 7,
+            "start_s": 180.60063492063492,
+            "end_s": 180.8006349206349
+          },
+          {
+            "index": 8,
+            "start_s": 206.40072562358276,
+            "end_s": 206.60072562358275
+          },
+          {
+            "index": 9,
+            "start_s": 232.2008163265306,
+            "end_s": 232.4008163265306
+          },
+          {
+            "index": 10,
+            "start_s": 258.00090702947847,
+            "end_s": 258.20090702947846
+          },
+          {
+            "index": 11,
+            "start_s": 283.8009977324263,
+            "end_s": 284.0009977324263
+          },
+          {
+            "index": 12,
+            "start_s": 309.60108843537415,
+            "end_s": 309.80108843537414
+          },
+          {
+            "index": 13,
+            "start_s": 335.401179138322,
+            "end_s": 335.601179138322
+          },
+          {
+            "index": 14,
+            "start_s": 361.20126984126983,
+            "end_s": 361.4012698412698
+          },
+          {
+            "index": 15,
+            "start_s": 387.0013605442177,
+            "end_s": 387.20136054421766
+          },
+          {
+            "index": 16,
+            "start_s": 412.8014512471655,
+            "end_s": 413.0014512471655
+          },
+          {
+            "index": 17,
+            "start_s": 438.60154195011336,
+            "end_s": 438.80154195011335
+          },
+          {
+            "index": 18,
+            "start_s": 464.4016326530612,
+            "end_s": 464.6016326530612
+          },
+          {
+            "index": 19,
+            "start_s": 490.20172335600904,
+            "end_s": 490.40172335600903
+          },
+          {
+            "index": 20,
+            "start_s": 516.0018140589569,
+            "end_s": 516.201814058957
+          },
+          {
+            "index": 21,
+            "start_s": 541.8019047619048,
+            "end_s": 542.0019047619048
+          },
+          {
+            "index": 22,
+            "start_s": 567.6019954648526,
+            "end_s": 567.8019954648527
+          },
+          {
+            "index": 23,
+            "start_s": 593.4020861678005,
+            "end_s": 593.6020861678005
+          }
+        ],
+        "feed_chunk_samples": 4410,
+        "feed_chunk_s": 0.2,
+        "source_text": "/home/valeriy/skull-assistant/research/bench/results/i15_dialog_2026-11-29.json",
+        "sentence_count": 10,
+        "brain_called": false,
+        "synth_s": 1.9363127420037927,
+        "sox_s": 0.20766118600295158,
+        "previous_pcm_sha256": "082d9e38ab1883e99a82834c5be0d42d9b07f23146f5662bed8e724c4fd147d4",
+        "restored_previous_layout_sha256": "7b7b9a92bee6dc69ee919fded4ce64d2765a183089ba10c3e27c698c883abdac",
+        "matches_previous_pcm": false,
+        "source_differs_by_design": true
+      },
+      "capture": {
+        "channels": 2,
+        "sample_rate": 48000,
+        "format_tag": 3,
+        "bits_per_sample": 32,
+        "frames": 28816800,
+        "duration_s": 600.35,
+        "pcm_sha256": "96e1b623bb04a3e371db204b0f2c9180bdbe5e54c6df03c467ff13618fcaf7eb",
+        "detection": {
+          "analysis_frames": 60032,
+          "window_s": 0.04,
+          "hop_s": 0.01,
+          "onset_resolution_s": 0.01,
+          "onset_window_uncertainty_s": 0.04,
+          "amplitude_median": 1.5762087472579716,
+          "amplitude_mad": 1.1595536050097284,
+          "threshold": 15.490852007374713,
+          "candidate_frames": 650
+        }
+      },
+      "marker_analysis": {
+        "markers": [
+          {
+            "start_s": 0.01,
+            "end_s": 0.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147504691389157,
+            "grid_index": 0,
+            "grid_offset_s": 0.0,
+            "observed_qpc": 3359575486322.685
+          },
+          {
+            "start_s": 25.81,
+            "end_s": 26.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147289456582113,
+            "grid_index": 1,
+            "grid_offset_s": -9.070294784763178e-05,
+            "observed_qpc": 3359833493685.656
+          },
+          {
+            "start_s": 51.61,
+            "end_s": 51.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314743750516108,
+            "grid_index": 2,
+            "grid_offset_s": -0.00018140589568815813,
+            "observed_qpc": 3360091501048.6274
+          },
+          {
+            "start_s": 77.41,
+            "end_s": 77.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314734179098774,
+            "grid_index": 3,
+            "grid_offset_s": -0.00027210884354644804,
+            "observed_qpc": 3360349508411.599
+          },
+          {
+            "start_s": 103.21,
+            "end_s": 103.45,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147364196763807,
+            "grid_index": 4,
+            "grid_offset_s": -0.0003628117913905271,
+            "observed_qpc": 3360607515774.571
+          },
+          {
+            "start_s": 129.01,
+            "end_s": 129.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314743774688224,
+            "grid_index": 5,
+            "grid_offset_s": -0.00045351473923460617,
+            "observed_qpc": 3360865523137.5415
+          },
+          {
+            "start_s": 154.81,
+            "end_s": 155.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147301465982937,
+            "grid_index": 6,
+            "grid_offset_s": -0.0005442176870644744,
+            "observed_qpc": 3361123530500.513
+          },
+          {
+            "start_s": 180.61,
+            "end_s": 180.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314754130219943,
+            "grid_index": 7,
+            "grid_offset_s": -0.0006349206348943426,
+            "observed_qpc": 3361381537863.485
+          },
+          {
+            "start_s": 206.41,
+            "end_s": 206.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314728582260804,
+            "grid_index": 8,
+            "grid_offset_s": -0.0007256235827526325,
+            "observed_qpc": 3361639545226.4556
+          },
+          {
+            "start_s": 232.21,
+            "end_s": 232.45,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147614215725413,
+            "grid_index": 9,
+            "grid_offset_s": -0.0008163265305825007,
+            "observed_qpc": 3361897552589.4272
+          },
+          {
+            "start_s": 258.01,
+            "end_s": 258.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314731664656271,
+            "grid_index": 10,
+            "grid_offset_s": -0.0009070294784692123,
+            "observed_qpc": 3362155559952.399
+          },
+          {
+            "start_s": 283.81,
+            "end_s": 284.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147650706267073,
+            "grid_index": 11,
+            "grid_offset_s": -0.0009977324262990805,
+            "observed_qpc": 3362413567315.3696
+          },
+          {
+            "start_s": 309.61,
+            "end_s": 309.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314737758905324,
+            "grid_index": 12,
+            "grid_offset_s": -0.0010884353741289488,
+            "observed_qpc": 3362671574678.3413
+          },
+          {
+            "start_s": 335.41,
+            "end_s": 335.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147638346511105,
+            "grid_index": 13,
+            "grid_offset_s": -0.001179138321958817,
+            "observed_qpc": 3362929582041.313
+          },
+          {
+            "start_s": 361.21,
+            "end_s": 361.45,
+            "duration_s": 0.24,
+            "max_ratio": 0.331474603969231,
+            "grid_index": 14,
+            "grid_offset_s": -0.0012698412698455286,
+            "observed_qpc": 3363187589404.2837
+          },
+          {
+            "start_s": 387.01,
+            "end_s": 387.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147574778355354,
+            "grid_index": 15,
+            "grid_offset_s": -0.0013605442176753968,
+            "observed_qpc": 3363445596767.2554
+          },
+          {
+            "start_s": 412.81,
+            "end_s": 413.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314754825403046,
+            "grid_index": 16,
+            "grid_offset_s": -0.001451247165505265,
+            "observed_qpc": 3363703604130.227
+          },
+          {
+            "start_s": 438.61,
+            "end_s": 438.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314748378385383,
+            "grid_index": 17,
+            "grid_offset_s": -0.0015419501133351332,
+            "observed_qpc": 3363961611493.198
+          },
+          {
+            "start_s": 464.41,
+            "end_s": 464.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147606196738727,
+            "grid_index": 18,
+            "grid_offset_s": -0.0016326530611650014,
+            "observed_qpc": 3364219618856.1694
+          },
+          {
+            "start_s": 490.21,
+            "end_s": 490.45,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147404227387706,
+            "grid_index": 19,
+            "grid_offset_s": -0.001723356009051713,
+            "observed_qpc": 3364477626219.141
+          },
+          {
+            "start_s": 516.01,
+            "end_s": 516.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314762087618527,
+            "grid_index": 20,
+            "grid_offset_s": -0.0018140589569384247,
+            "observed_qpc": 3364735633582.1123
+          },
+          {
+            "start_s": 541.81,
+            "end_s": 542.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.331473547624581,
+            "grid_index": 21,
+            "grid_offset_s": -0.0019047619048251363,
+            "observed_qpc": 3364993640945.0835
+          },
+          {
+            "start_s": 567.61,
+            "end_s": 567.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314759872008695,
+            "grid_index": 22,
+            "grid_offset_s": -0.001995464852598161,
+            "observed_qpc": 3365251648308.055
+          },
+          {
+            "start_s": 593.41,
+            "end_s": 593.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314734843887871,
+            "grid_index": 23,
+            "grid_offset_s": -0.0020861678004848727,
+            "observed_qpc": 3365509655671.0264
+          }
+        ],
+        "count": 24,
+        "expected_count": 24,
+        "intervals_s": [
+          25.799999999999997,
+          25.8,
+          25.799999999999997,
+          25.799999999999997,
+          25.799999999999997,
+          25.80000000000001,
+          25.80000000000001,
+          25.799999999999983,
+          25.80000000000001,
+          25.799999999999983,
+          25.80000000000001,
+          25.80000000000001,
+          25.80000000000001,
+          25.799999999999955,
+          25.80000000000001,
+          25.80000000000001,
+          25.80000000000001,
+          25.80000000000001,
+          25.799999999999955,
+          25.80000000000001,
+          25.799999999999955,
+          25.800000000000068,
+          25.799999999999955
+        ],
+        "grid_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ],
+        "grid_offsets_s": [
+          0.0,
+          -9.070294784763178e-05,
+          -0.00018140589568815813,
+          -0.00027210884354644804,
+          -0.0003628117913905271,
+          -0.00045351473923460617,
+          -0.0005442176870644744,
+          -0.0006349206348943426,
+          -0.0007256235827526325,
+          -0.0008163265305825007,
+          -0.0009070294784692123,
+          -0.0009977324262990805,
+          -0.0010884353741289488,
+          -0.001179138321958817,
+          -0.0012698412698455286,
+          -0.0013605442176753968,
+          -0.001451247165505265,
+          -0.0015419501133351332,
+          -0.0016326530611650014,
+          -0.001723356009051713,
+          -0.0018140589569384247,
+          -0.0019047619048251363,
+          -0.001995464852598161,
+          -0.0020861678004848727
+        ],
+        "missing_count": 0,
+        "missing_between_count": 0,
+        "missing_tail_count": 0,
+        "duplicate_count": 0,
+        "duplicate_interval_indices": [],
+        "drift_s": -0.0020861678004848727,
+        "drift_ppm": -3.5156057739405,
+        "fitted_period_s": 25.8,
+        "expected_period_s": 25.800090702947845
+      },
+      "matching": {
+        "matched": [
+          {
+            "start_s": 0.01,
+            "end_s": 0.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147504691389157,
+            "grid_index": 0,
+            "grid_offset_s": 0.0,
+            "observed_qpc": 3359575486322.685,
+            "marker_index": 0,
+            "send": {
+              "marker_index": 0,
+              "qpc": 3359573566476.0,
+              "utc_ticks": 6.393380168236599e+17,
+              "render_frame_start": 0
+            },
+            "send_to_loopback_s": 0.19198466850585938
+          },
+          {
+            "start_s": 25.81,
+            "end_s": 26.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147289456582113,
+            "grid_index": 1,
+            "grid_offset_s": -9.070294784763178e-05,
+            "observed_qpc": 3359833493685.656,
+            "marker_index": 1,
+            "send": {
+              "marker_index": 1,
+              "qpc": 3359830835066.0,
+              "utc_ticks": 6.393380170809377e+17,
+              "render_frame_start": 1238404
+            },
+            "send_to_loopback_s": 0.26586196557617187
+          },
+          {
+            "start_s": 51.61,
+            "end_s": 51.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314743750516108,
+            "grid_index": 2,
+            "grid_offset_s": -0.00018140589568815813,
+            "observed_qpc": 3360091501048.6274,
+            "marker_index": 2,
+            "send": {
+              "marker_index": 2,
+              "qpc": 3360088873239.0,
+              "utc_ticks": 6.393380173389757e+17,
+              "render_frame_start": 2476809
+            },
+            "send_to_loopback_s": 0.26278096274414064
+          },
+          {
+            "start_s": 77.41,
+            "end_s": 77.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314734179098774,
+            "grid_index": 3,
+            "grid_offset_s": -0.00027210884354644804,
+            "observed_qpc": 3360349508411.599,
+            "marker_index": 3,
+            "send": {
+              "marker_index": 3,
+              "qpc": 3360346929763.0,
+              "utc_ticks": 6.393380175970309e+17,
+              "render_frame_start": 3715213
+            },
+            "send_to_loopback_s": 0.2578648599121094
+          },
+          {
+            "start_s": 103.21,
+            "end_s": 103.45,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147364196763807,
+            "grid_index": 4,
+            "grid_offset_s": -0.0003628117913905271,
+            "observed_qpc": 3360607515774.571,
+            "marker_index": 4,
+            "send": {
+              "marker_index": 4,
+              "qpc": 3360604834603.0,
+              "utc_ticks": 6.393380178549352e+17,
+              "render_frame_start": 4953617
+            },
+            "send_to_loopback_s": 0.2681171570800781
+          },
+          {
+            "start_s": 129.01,
+            "end_s": 129.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314743774688224,
+            "grid_index": 5,
+            "grid_offset_s": -0.00045351473923460617,
+            "observed_qpc": 3360865523137.5415,
+            "marker_index": 5,
+            "send": {
+              "marker_index": 5,
+              "qpc": 3360862819373.0,
+              "utc_ticks": 6.393380181129211e+17,
+              "render_frame_start": 6192022
+            },
+            "send_to_loopback_s": 0.27037645415039063
+          },
+          {
+            "start_s": 154.81,
+            "end_s": 155.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147301465982937,
+            "grid_index": 6,
+            "grid_offset_s": -0.0005442176870644744,
+            "observed_qpc": 3361123530500.513,
+            "marker_index": 6,
+            "send": {
+              "marker_index": 6,
+              "qpc": 3361120844819.0,
+              "utc_ticks": 6.393380183709455e+17,
+              "render_frame_start": 7430426
+            },
+            "send_to_loopback_s": 0.26856815131835937
+          },
+          {
+            "start_s": 180.61,
+            "end_s": 180.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314754130219943,
+            "grid_index": 7,
+            "grid_offset_s": -0.0006349206348943426,
+            "observed_qpc": 3361381537863.485,
+            "marker_index": 7,
+            "send": {
+              "marker_index": 7,
+              "qpc": 3361378900137.0,
+              "utc_ticks": 6.393380186290022e+17,
+              "render_frame_start": 8668830
+            },
+            "send_to_loopback_s": 0.26377264848632814
+          },
+          {
+            "start_s": 206.41,
+            "end_s": 206.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314728582260804,
+            "grid_index": 8,
+            "grid_offset_s": -0.0007256235827526325,
+            "observed_qpc": 3361639545226.4556,
+            "marker_index": 8,
+            "send": {
+              "marker_index": 8,
+              "qpc": 3361636870166.0,
+              "utc_ticks": 6.393380188869723e+17,
+              "render_frame_start": 9907235
+            },
+            "send_to_loopback_s": 0.26750604555664065
+          },
+          {
+            "start_s": 232.21,
+            "end_s": 232.45,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147614215725413,
+            "grid_index": 9,
+            "grid_offset_s": -0.0008163265305825007,
+            "observed_qpc": 3361897552589.4272,
+            "marker_index": 9,
+            "send": {
+              "marker_index": 9,
+              "qpc": 3361894886608.0,
+              "utc_ticks": 6.393380191449884e+17,
+              "render_frame_start": 11145639
+            },
+            "send_to_loopback_s": 0.26659814272460935
+          },
+          {
+            "start_s": 258.01,
+            "end_s": 258.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314731664656271,
+            "grid_index": 10,
+            "grid_offset_s": -0.0009070294784692123,
+            "observed_qpc": 3362155559952.399,
+            "marker_index": 10,
+            "send": {
+              "marker_index": 10,
+              "qpc": 3362152792698.0,
+              "utc_ticks": 6.393380194028956e+17,
+              "render_frame_start": 12384044
+            },
+            "send_to_loopback_s": 0.27672543989257814
+          },
+          {
+            "start_s": 283.81,
+            "end_s": 284.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147650706267073,
+            "grid_index": 11,
+            "grid_offset_s": -0.0009977324262990805,
+            "observed_qpc": 3362413567315.3696,
+            "marker_index": 11,
+            "send": {
+              "marker_index": 11,
+              "qpc": 3362410846186.0,
+              "utc_ticks": 6.39338019660948e+17,
+              "render_frame_start": 13622448
+            },
+            "send_to_loopback_s": 0.27211293696289063
+          },
+          {
+            "start_s": 309.61,
+            "end_s": 309.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314737758905324,
+            "grid_index": 12,
+            "grid_offset_s": -0.0010884353741289488,
+            "observed_qpc": 3362671574678.3413,
+            "marker_index": 12,
+            "send": {
+              "marker_index": 12,
+              "qpc": 3362668832559.0,
+              "utc_ticks": 6.393380199189338e+17,
+              "render_frame_start": 14860852
+            },
+            "send_to_loopback_s": 0.27421193413085937
+          },
+          {
+            "start_s": 335.41,
+            "end_s": 335.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147638346511105,
+            "grid_index": 13,
+            "grid_offset_s": -0.001179138321958817,
+            "observed_qpc": 3362929582041.313,
+            "marker_index": 13,
+            "send": {
+              "marker_index": 13,
+              "qpc": 3362926821811.0,
+              "utc_ticks": 6.39338020176922e+17,
+              "render_frame_start": 16099257
+            },
+            "send_to_loopback_s": 0.2760230312988281
+          },
+          {
+            "start_s": 361.21,
+            "end_s": 361.45,
+            "duration_s": 0.24,
+            "max_ratio": 0.331474603969231,
+            "grid_index": 14,
+            "grid_offset_s": -0.0012698412698455286,
+            "observed_qpc": 3363187589404.2837,
+            "marker_index": 14,
+            "send": {
+              "marker_index": 14,
+              "qpc": 3363184828717.0,
+              "utc_ticks": 6.393380204349288e+17,
+              "render_frame_start": 17337661
+            },
+            "send_to_loopback_s": 0.27606872836914065
+          },
+          {
+            "start_s": 387.01,
+            "end_s": 387.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147574778355354,
+            "grid_index": 15,
+            "grid_offset_s": -0.0013605442176753968,
+            "observed_qpc": 3363445596767.2554,
+            "marker_index": 15,
+            "send": {
+              "marker_index": 15,
+              "qpc": 3363442846948.0,
+              "utc_ticks": 6.393380206929494e+17,
+              "render_frame_start": 18576065
+            },
+            "send_to_loopback_s": 0.2749819255371094
+          },
+          {
+            "start_s": 412.81,
+            "end_s": 413.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314754825403046,
+            "grid_index": 16,
+            "grid_offset_s": -0.001451247165505265,
+            "observed_qpc": 3363703604130.227,
+            "marker_index": 16,
+            "send": {
+              "marker_index": 16,
+              "qpc": 3363700839754.0,
+              "utc_ticks": 6.393380209509416e+17,
+              "render_frame_start": 19814470
+            },
+            "send_to_loopback_s": 0.2764376227050781
+          },
+          {
+            "start_s": 438.61,
+            "end_s": 438.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314748378385383,
+            "grid_index": 17,
+            "grid_offset_s": -0.0015419501133351332,
+            "observed_qpc": 3363961611493.198,
+            "marker_index": 17,
+            "send": {
+              "marker_index": 17,
+              "qpc": 3363958895279.0,
+              "utc_ticks": 6.393380212089972e+17,
+              "render_frame_start": 21052874
+            },
+            "send_to_loopback_s": 0.2716214198242187
+          },
+          {
+            "start_s": 464.41,
+            "end_s": 464.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147606196738727,
+            "grid_index": 18,
+            "grid_offset_s": -0.0016326530611650014,
+            "observed_qpc": 3364219618856.1694,
+            "marker_index": 18,
+            "send": {
+              "marker_index": 18,
+              "qpc": 3364216920102.0,
+              "utc_ticks": 6.393380214670221e+17,
+              "render_frame_start": 22291278
+            },
+            "send_to_loopback_s": 0.26987541694335937
+          },
+          {
+            "start_s": 490.21,
+            "end_s": 490.45,
+            "duration_s": 0.24,
+            "max_ratio": 0.33147404227387706,
+            "grid_index": 19,
+            "grid_offset_s": -0.001723356009051713,
+            "observed_qpc": 3364477626219.141,
+            "marker_index": 19,
+            "send": {
+              "marker_index": 19,
+              "qpc": 3364474867711.0,
+              "utc_ticks": 6.393380217249696e+17,
+              "render_frame_start": 23529683
+            },
+            "send_to_loopback_s": 0.2758508141113281
+          },
+          {
+            "start_s": 516.01,
+            "end_s": 516.25,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314762087618527,
+            "grid_index": 20,
+            "grid_offset_s": -0.0018140589569384247,
+            "observed_qpc": 3364735633582.1123,
+            "marker_index": 20,
+            "send": {
+              "marker_index": 20,
+              "qpc": 3364732786869.0,
+              "utc_ticks": 6.393380219828891e+17,
+              "render_frame_start": 24768087
+            },
+            "send_to_loopback_s": 0.28467131123046874
+          },
+          {
+            "start_s": 541.81,
+            "end_s": 542.05,
+            "duration_s": 0.24,
+            "max_ratio": 0.331473547624581,
+            "grid_index": 21,
+            "grid_offset_s": -0.0019047619048251363,
+            "observed_qpc": 3364993640945.0835,
+            "marker_index": 21,
+            "send": {
+              "marker_index": 21,
+              "qpc": 3364990843378.0,
+              "utc_ticks": 6.393380222409449e+17,
+              "render_frame_start": 26006491
+            },
+            "send_to_loopback_s": 0.27975670834960936
+          },
+          {
+            "start_s": 567.61,
+            "end_s": 567.85,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314759872008695,
+            "grid_index": 22,
+            "grid_offset_s": -0.001995464852598161,
+            "observed_qpc": 3365251648308.055,
+            "marker_index": 22,
+            "send": {
+              "marker_index": 22,
+              "qpc": 3365248851973.0,
+              "utc_ticks": 6.393380224989548e+17,
+              "render_frame_start": 27244896
+            },
+            "send_to_loopback_s": 0.27963350551757815
+          },
+          {
+            "start_s": 593.41,
+            "end_s": 593.65,
+            "duration_s": 0.24,
+            "max_ratio": 0.3314734843887871,
+            "grid_index": 23,
+            "grid_offset_s": -0.0020861678004848727,
+            "observed_qpc": 3365509655671.0264,
+            "marker_index": 23,
+            "send": {
+              "marker_index": 23,
+              "qpc": 3365506902062.0,
+              "utc_ticks": 6.393380227570042e+17,
+              "render_frame_start": 28483300
+            },
+            "send_to_loopback_s": 0.27536090263671875
+          }
+        ],
+        "missing_send_indices": [],
+        "latency_s": {
+          "count": 24,
+          "min_s": 0.19198466850585938,
+          "median_s": 0.2718671783935547,
+          "max_s": 0.28467131123046874,
+          "mean_s": 0.26861511473185223,
+          "p95_s": 0.2797382279248047
+        }
+      },
+      "capture_clock_model": {
+        "reference_x": 0.0,
+        "reference_y": 335957.5357774,
+        "slope": 1.0000285386487173,
+        "intercept_s": 0.0028545830725252106,
+        "drift_ppm": 28.538648717324477,
+        "residual_rms_s": 0.004944948764903358,
+        "residual_max_abs_s": 0.008573804662660223,
+        "model": "QPC_position versus capture packet first frame; residual is timestamp-model error",
+        "packet_count": 60035
+      },
+      "clock_sync": null,
+      "telemetry_summary": {
+        "render_padding_frames": {
+          "min": 0,
+          "median": 4320.0,
+          "max": 4800
+        },
+        "render_stream_latency_hns": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "queue_bound_violations": 0,
+        "telemetry_samples": 597
+      },
+      "windows_mix_only": true,
+      "audibility_or_bluetooth_link_claimed": false
+    },
+    "wsl_smoke": {
+      "status": "done",
+      "variant": "wsl_smoke",
+      "source_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\source.wav",
+      "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+      "source_wav_sha256": "3193ae490a05a79646be634db6304f182712a0488898c2b52b52cc04fba58345",
+      "source_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\source_ready.json",
+      "services_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\services_ready.json",
+      "request_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\request_wsl_smoke.json",
+      "playback_start_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\playback_start_wsl_smoke.json",
+      "playback_done_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\playback_done_wsl_smoke.json",
+      "host_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\host_ready_wsl_smoke.json",
+      "capture_start": {
+        "qpc": 3392795983368,
+        "utc": "2026-12-25T14:16:44.6080380Z",
+        "utc_ticks": 639338050046080380,
+        "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+        "capture_timestamps_csv": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture_timestamps.csv",
+        "loopback_started": true
+      },
+      "capture_stop": {
+        "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+        "capture_frames": 598560,
+        "capture_packets": 1247,
+        "capture_duration_s": 12.47,
+        "capture_discontinuities": 1,
+        "capture_silent_packets": 33,
+        "capture_timestamp_errors": 0,
+        "capture_channels": 2,
+        "capture_sample_rate": 48000,
+        "capture_format": "float32",
+        "stop": {
+          "qpc": 3392928898933,
+          "utc": "2026-12-25T14:16:57.8996264Z",
+          "utc_ticks": 639338050178996264
+        }
+      },
+      "observed": {
+        "playback_start_observed": {
+          "qpc": 3392797263672,
+          "utc": "2026-12-25T14:16:44.7361051Z",
+          "utc_ticks": 639338050047361051
+        },
+        "playback_done_observed": {
+          "qpc": 3392908861640,
+          "utc": "2026-12-25T14:16:55.8958551Z",
+          "utc_ticks": 639338050158958551
+        }
+      },
+      "configuration": {
+        "endpoint": {
+          "id": "{0.0.0.00000000}.{1c1fe437-9d0a-4d1c-ad1d-3484af01eef4}",
+          "name": "Наушники (WH-CH520)",
+          "state": 1,
+          "state_name": "ACTIVE",
+          "data_flow": "eRender",
+          "role": "eConsole",
+          "mix_format": {
+            "format_tag": 65534,
+            "format_tag_name": "EXTENSIBLE",
+            "channels": 2,
+            "sample_rate": 48000,
+            "average_bytes_per_second": 384000,
+            "block_align": 8,
+            "bits_per_sample": 32,
+            "extra_size": 22,
+            "valid_bits_per_sample": 32,
+            "channel_mask": 3,
+            "sub_format": "00000003-0000-0010-8000-00aa00389b71"
+          }
+        },
+        "stream_format": {
+          "format_tag": 3,
+          "format_tag_name": "IEEE_FLOAT",
+          "channels": 2,
+          "sample_rate": 48000,
+          "average_bytes_per_second": 384000,
+          "block_align": 8,
+          "bits_per_sample": 32,
+          "extra_size": 0
+        },
+        "qpc_frequency": 10000000,
+        "render": {
+          "actual_buffer_frames": 4800,
+          "actual_buffer_s": 0.1,
+          "stream_latency_hns": 0,
+          "stream_latency_s": 0,
+          "default_period_hns": 100000,
+          "minimum_period_hns": 30000,
+          "requested_buffer_hns": 1000000,
+          "requested_buffer_frames": 4800
+        },
+        "capture": {
+          "actual_buffer_frames": 9600,
+          "actual_buffer_s": 0.2,
+          "stream_latency_hns": 0,
+          "stream_latency_s": 0,
+          "default_period_hns": 100000,
+          "minimum_period_hns": 30000,
+          "requested_buffer_hns": 2000000,
+          "requested_buffer_frames": 9600,
+          "loopback": true,
+          "share_mode": "SHARED"
+        }
+      },
+      "telemetry_jsonl": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_telemetry.jsonl",
+      "bounded_post_playback_drain_s": 2,
+      "observer": "Windows mix only; WSL and msrdc buffering are not controlled by this capture",
+      "invocation": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\valer\\git\\skull-assistant\\research\\bench\\wasapi_loopback.ps1 -Mode Capture -Variant wsl_smoke -WorkDir C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225 -ReadyTimeoutSec 600 -RequestTimeoutSec 600 -PlaybackTimeoutSec 120 -DrainSec 2",
+      "analysis_origin": "offline decode of native Windows WASAPI loopback WAV",
+      "source": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "format_tag": 1,
+        "bits_per_sample": 16,
+        "frames": 13653408,
+        "duration_s": 619.2021768707483,
+        "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "wav_sha256": "3193ae490a05a79646be634db6304f182712a0488898c2b52b52cc04fba58345",
+        "markers": [
+          {
+            "start_s": 0.0,
+            "end_s": 0.21959183673469387,
+            "duration_s": 0.21959183673469387,
+            "max_ratio": 0.3329571154140511
+          },
+          {
+            "start_s": 25.78140589569161,
+            "end_s": 26.02095238095238,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329537568747666
+          },
+          {
+            "start_s": 51.5827664399093,
+            "end_s": 51.82231292517007,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332956608548913
+          },
+          {
+            "start_s": 77.38412698412698,
+            "end_s": 77.62367346938775,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332956429175657
+          },
+          {
+            "start_s": 103.17551020408163,
+            "end_s": 103.42503401360544,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.3329535426970088
+          },
+          {
+            "start_s": 128.97687074829932,
+            "end_s": 129.2164172335601,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329568781839544
+          },
+          {
+            "start_s": 154.778231292517,
+            "end_s": 155.01777777777778,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295544955658885
+          },
+          {
+            "start_s": 180.5795918367347,
+            "end_s": 180.81913832199547,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329548893965079
+          },
+          {
+            "start_s": 206.38095238095238,
+            "end_s": 206.62049886621315,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295711541405115
+          },
+          {
+            "start_s": 232.18231292517007,
+            "end_s": 232.42185941043084,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295464926883467
+          },
+          {
+            "start_s": 257.9836734693878,
+            "end_s": 258.2232199546485,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329557071631834
+          },
+          {
+            "start_s": 283.78503401360547,
+            "end_s": 284.0245804988662,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295687818395453
+          },
+          {
+            "start_s": 309.5764172335601,
+            "end_s": 309.8259410430839,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.33295337377180323
+          },
+          {
+            "start_s": 335.3777777777778,
+            "end_s": 335.61732426303854,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329565595119735
+          },
+          {
+            "start_s": 361.1791383219955,
+            "end_s": 361.4186848072562,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295643549745885
+          },
+          {
+            "start_s": 386.98049886621317,
+            "end_s": 387.2200453514739,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295393206747625
+          },
+          {
+            "start_s": 412.78185941043085,
+            "end_s": 413.0214058956916,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295711541405115
+          },
+          {
+            "start_s": 438.58321995464854,
+            "end_s": 438.8227664399093,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295571315261807
+          },
+          {
+            "start_s": 464.3845804988662,
+            "end_s": 464.624126984127,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332954622313349
+          },
+          {
+            "start_s": 490.1859410430839,
+            "end_s": 490.42548752834466,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295687818395453
+          },
+          {
+            "start_s": 515.9773242630386,
+            "end_s": 516.2268480725623,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.3329542384502593
+          },
+          {
+            "start_s": 541.7786848072562,
+            "end_s": 542.018231292517,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329557549839186
+          },
+          {
+            "start_s": 567.5800453514739,
+            "end_s": 567.8195918367347,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332957015939704
+          },
+          {
+            "start_s": 593.3814058956916,
+            "end_s": 593.6209523809524,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295362190964656
+          }
+        ],
+        "detection": {
+          "analysis_frames": 62057,
+          "window_s": 0.04,
+          "hop_s": 0.009977324263038548,
+          "onset_resolution_s": 0.009977324263038548,
+          "onset_window_uncertainty_s": 0.04,
+          "amplitude_median": 0.7580550639441509,
+          "amplitude_mad": 0.5569367067683806,
+          "threshold": 7.441295545164718,
+          "candidate_frames": 682
+        }
+      },
+      "source_ready": {
+        "status": "ready",
+        "created_utc": "2026-12-25T12:28:51.890565+00:00",
+        "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/source.wav",
+        "samples": 13653408,
+        "duration_s": 619.2021768707483,
+        "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "repeat_count": 24,
+        "unit_duration_s": 25.800090702947845,
+        "speech_duration_s": 25.600090702947846,
+        "marker_hz": [
+          2500,
+          3000
+        ],
+        "marker_s": 0.2,
+        "markers": [
+          {
+            "index": 0,
+            "start_s": 0.0,
+            "end_s": 0.2
+          },
+          {
+            "index": 1,
+            "start_s": 25.800090702947845,
+            "end_s": 26.000090702947844
+          },
+          {
+            "index": 2,
+            "start_s": 51.60018140589569,
+            "end_s": 51.80018140589569
+          },
+          {
+            "index": 3,
+            "start_s": 77.40027210884354,
+            "end_s": 77.60027210884354
+          },
+          {
+            "index": 4,
+            "start_s": 103.20036281179138,
+            "end_s": 103.40036281179138
+          },
+          {
+            "index": 5,
+            "start_s": 129.00045351473923,
+            "end_s": 129.20045351473922
+          },
+          {
+            "index": 6,
+            "start_s": 154.80054421768708,
+            "end_s": 155.00054421768706
+          },
+          {
+            "index": 7,
+            "start_s": 180.60063492063492,
+            "end_s": 180.8006349206349
+          },
+          {
+            "index": 8,
+            "start_s": 206.40072562358276,
+            "end_s": 206.60072562358275
+          },
+          {
+            "index": 9,
+            "start_s": 232.2008163265306,
+            "end_s": 232.4008163265306
+          },
+          {
+            "index": 10,
+            "start_s": 258.00090702947847,
+            "end_s": 258.20090702947846
+          },
+          {
+            "index": 11,
+            "start_s": 283.8009977324263,
+            "end_s": 284.0009977324263
+          },
+          {
+            "index": 12,
+            "start_s": 309.60108843537415,
+            "end_s": 309.80108843537414
+          },
+          {
+            "index": 13,
+            "start_s": 335.401179138322,
+            "end_s": 335.601179138322
+          },
+          {
+            "index": 14,
+            "start_s": 361.20126984126983,
+            "end_s": 361.4012698412698
+          },
+          {
+            "index": 15,
+            "start_s": 387.0013605442177,
+            "end_s": 387.20136054421766
+          },
+          {
+            "index": 16,
+            "start_s": 412.8014512471655,
+            "end_s": 413.0014512471655
+          },
+          {
+            "index": 17,
+            "start_s": 438.60154195011336,
+            "end_s": 438.80154195011335
+          },
+          {
+            "index": 18,
+            "start_s": 464.4016326530612,
+            "end_s": 464.6016326530612
+          },
+          {
+            "index": 19,
+            "start_s": 490.20172335600904,
+            "end_s": 490.40172335600903
+          },
+          {
+            "index": 20,
+            "start_s": 516.0018140589569,
+            "end_s": 516.201814058957
+          },
+          {
+            "index": 21,
+            "start_s": 541.8019047619048,
+            "end_s": 542.0019047619048
+          },
+          {
+            "index": 22,
+            "start_s": 567.6019954648526,
+            "end_s": 567.8019954648527
+          },
+          {
+            "index": 23,
+            "start_s": 593.4020861678005,
+            "end_s": 593.6020861678005
+          }
+        ],
+        "feed_chunk_samples": 4410,
+        "feed_chunk_s": 0.2,
+        "source_text": "/home/valeriy/skull-assistant/research/bench/results/i15_dialog_2026-11-29.json",
+        "sentence_count": 10,
+        "brain_called": false,
+        "synth_s": 1.9363127420037927,
+        "sox_s": 0.20766118600295158,
+        "previous_pcm_sha256": "082d9e38ab1883e99a82834c5be0d42d9b07f23146f5662bed8e724c4fd147d4",
+        "restored_previous_layout_sha256": "7b7b9a92bee6dc69ee919fded4ce64d2765a183089ba10c3e27c698c883abdac",
+        "matches_previous_pcm": false,
+        "source_differs_by_design": true,
+        "copied_from": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/source.wav"
+      },
+      "capture": {
+        "channels": 2,
+        "sample_rate": 48000,
+        "format_tag": 3,
+        "bits_per_sample": 32,
+        "frames": 598560,
+        "duration_s": 12.47,
+        "pcm_sha256": "d3fbcf744936bae04c3f66fc6edf7775c1cc3eba843d2a5560a205b8520ed2b2",
+        "detection": {
+          "analysis_frames": 1244,
+          "window_s": 0.04,
+          "hop_s": 0.01,
+          "onset_resolution_s": 0.01,
+          "onset_window_uncertainty_s": 0.04,
+          "amplitude_median": 1.1102705280093688,
+          "amplitude_mad": 1.072620428914373,
+          "threshold": 13.981715674981846,
+          "candidate_frames": 22
+        }
+      },
+      "marker_analysis": {
+        "markers": [
+          {
+            "start_s": 1.02,
+            "end_s": 1.27,
+            "duration_s": 0.25,
+            "max_ratio": 0.3283157957646052,
+            "grid_index": 0,
+            "grid_offset_s": 0.0,
+            "observed_qpc": 3392812062307.329
+          }
+        ],
+        "count": 1,
+        "expected_count": null,
+        "intervals_s": [],
+        "grid_indices": [
+          0
+        ],
+        "grid_offsets_s": [
+          0.0
+        ],
+        "missing_count": 0,
+        "missing_between_count": 0,
+        "missing_tail_count": 0,
+        "duplicate_count": 0,
+        "duplicate_interval_indices": [],
+        "drift_s": null,
+        "drift_ppm": null,
+        "fitted_period_s": null,
+        "expected_period_s": 25.800090702947845
+      },
+      "matching": {
+        "matched": [],
+        "missing_send_indices": [],
+        "latency_s": {
+          "count": 0
+        }
+      },
+      "capture_clock_model": {
+        "reference_x": 0.0,
+        "reference_y": 339280.1817439,
+        "slope": 1.001477684334336,
+        "intercept_s": 0.002979594839372143,
+        "drift_ppm": 1477.6843343360379,
+        "residual_rms_s": 0.005260591334555146,
+        "residual_max_abs_s": 0.009156836702159554,
+        "model": "QPC_position versus capture packet first frame; residual is timestamp-model error",
+        "packet_count": 1247
+      },
+      "clock_sync": null,
+      "telemetry_summary": {
+        "capture_padding_frames": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "capture_stream_latency_hns": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "telemetry_samples": 3
+      },
+      "windows_mix_only": true,
+      "audibility_or_bluetooth_link_claimed": false,
+      "requested_duration_s": 10
+    }
+  },
+  "failure_history": [
+    {
+      "status": "failed",
+      "variant": "wsl_smoke",
+      "source_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\source.wav",
+      "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+      "source_wav_sha256": "3193ae490a05a79646be634db6304f182712a0488898c2b52b52cc04fba58345",
+      "source_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\source_ready.json",
+      "services_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\services_ready.json",
+      "request_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\request_wsl_smoke.json",
+      "playback_start_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\playback_start_wsl_smoke.json",
+      "playback_done_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\playback_done_wsl_smoke.json",
+      "host_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\host_ready_wsl_smoke.json",
+      "capture_start": {
+        "qpc": 3392972438684,
+        "utc": "2026-12-25T14:17:02.2532511Z",
+        "utc_ticks": 639338050222532511,
+        "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+        "capture_timestamps_csv": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture_timestamps.csv",
+        "loopback_started": true
+      },
+      "capture_stop": {
+        "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+        "capture_frames": 0,
+        "capture_packets": 0,
+        "capture_duration_s": 0,
+        "capture_discontinuities": 0,
+        "capture_silent_packets": 0,
+        "capture_timestamp_errors": 0,
+        "capture_channels": 2,
+        "capture_sample_rate": 48000,
+        "capture_format": "float32",
+        "stop": {
+          "qpc": 3392992756875,
+          "utc": "2026-12-25T14:17:04.2853706Z",
+          "utc_ticks": 639338050242853706
+        }
+      },
+      "observed": {
+        "playback_start_observed": {
+          "qpc": 3392972649930,
+          "utc": "2026-12-25T14:17:02.2746448Z",
+          "utc_ticks": 639338050222746448
+        },
+        "playback_done_observed": {
+          "qpc": 3392972664909,
+          "utc": "2026-12-25T14:17:02.2766835Z",
+          "utc_ticks": 639338050222766835
+        }
+      },
+      "configuration": {
+        "endpoint": {
+          "id": "{0.0.0.00000000}.{1c1fe437-9d0a-4d1c-ad1d-3484af01eef4}",
+          "name": "Наушники (WH-CH520)",
+          "state": 1,
+          "state_name": "ACTIVE",
+          "data_flow": "eRender",
+          "role": "eConsole",
+          "mix_format": {
+            "format_tag": 65534,
+            "format_tag_name": "EXTENSIBLE",
+            "channels": 2,
+            "sample_rate": 48000,
+            "average_bytes_per_second": 384000,
+            "block_align": 8,
+            "bits_per_sample": 32,
+            "extra_size": 22,
+            "valid_bits_per_sample": 32,
+            "channel_mask": 3,
+            "sub_format": "00000003-0000-0010-8000-00aa00389b71"
+          }
+        },
+        "stream_format": {
+          "format_tag": 3,
+          "format_tag_name": "IEEE_FLOAT",
+          "channels": 2,
+          "sample_rate": 48000,
+          "average_bytes_per_second": 384000,
+          "block_align": 8,
+          "bits_per_sample": 32,
+          "extra_size": 0
+        },
+        "qpc_frequency": 10000000,
+        "render": {
+          "actual_buffer_frames": 4800,
+          "actual_buffer_s": 0.1,
+          "stream_latency_hns": 0,
+          "stream_latency_s": 0,
+          "default_period_hns": 100000,
+          "minimum_period_hns": 30000,
+          "requested_buffer_hns": 1000000,
+          "requested_buffer_frames": 4800
+        },
+        "capture": {
+          "actual_buffer_frames": 9600,
+          "actual_buffer_s": 0.2,
+          "stream_latency_hns": 0,
+          "stream_latency_s": 0,
+          "default_period_hns": 100000,
+          "minimum_period_hns": 30000,
+          "requested_buffer_hns": 2000000,
+          "requested_buffer_frames": 9600,
+          "loopback": true,
+          "share_mode": "SHARED"
+        }
+      },
+      "telemetry_jsonl": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_telemetry.jsonl",
+      "bounded_post_playback_drain_s": 2,
+      "observer": "Windows mix only; WSL and msrdc buffering are not controlled by this capture",
+      "invocation": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:/Users/valer/git/skull-assistant/research/bench/wasapi_loopback.ps1 -Mode Capture -Variant wsl_smoke -WorkDir C:/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225 -ReadyTimeoutSec 30 -RequestTimeoutSec 30 -PlaybackTimeoutSec 180",
+      "analysis_origin": "offline decode of native Windows WASAPI loopback WAV",
+      "source": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "format_tag": 1,
+        "bits_per_sample": 16,
+        "frames": 13653408,
+        "duration_s": 619.2021768707483,
+        "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "wav_sha256": "3193ae490a05a79646be634db6304f182712a0488898c2b52b52cc04fba58345",
+        "markers": [
+          {
+            "start_s": 0.0,
+            "end_s": 0.21959183673469387,
+            "duration_s": 0.21959183673469387,
+            "max_ratio": 0.3329571154140511
+          },
+          {
+            "start_s": 25.78140589569161,
+            "end_s": 26.02095238095238,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329537568747666
+          },
+          {
+            "start_s": 51.5827664399093,
+            "end_s": 51.82231292517007,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332956608548913
+          },
+          {
+            "start_s": 77.38412698412698,
+            "end_s": 77.62367346938775,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332956429175657
+          },
+          {
+            "start_s": 103.17551020408163,
+            "end_s": 103.42503401360544,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.3329535426970088
+          },
+          {
+            "start_s": 128.97687074829932,
+            "end_s": 129.2164172335601,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329568781839544
+          },
+          {
+            "start_s": 154.778231292517,
+            "end_s": 155.01777777777778,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295544955658885
+          },
+          {
+            "start_s": 180.5795918367347,
+            "end_s": 180.81913832199547,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329548893965079
+          },
+          {
+            "start_s": 206.38095238095238,
+            "end_s": 206.62049886621315,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295711541405115
+          },
+          {
+            "start_s": 232.18231292517007,
+            "end_s": 232.42185941043084,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295464926883467
+          },
+          {
+            "start_s": 257.9836734693878,
+            "end_s": 258.2232199546485,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329557071631834
+          },
+          {
+            "start_s": 283.78503401360547,
+            "end_s": 284.0245804988662,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295687818395453
+          },
+          {
+            "start_s": 309.5764172335601,
+            "end_s": 309.8259410430839,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.33295337377180323
+          },
+          {
+            "start_s": 335.3777777777778,
+            "end_s": 335.61732426303854,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329565595119735
+          },
+          {
+            "start_s": 361.1791383219955,
+            "end_s": 361.4186848072562,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295643549745885
+          },
+          {
+            "start_s": 386.98049886621317,
+            "end_s": 387.2200453514739,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295393206747625
+          },
+          {
+            "start_s": 412.78185941043085,
+            "end_s": 413.0214058956916,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295711541405115
+          },
+          {
+            "start_s": 438.58321995464854,
+            "end_s": 438.8227664399093,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295571315261807
+          },
+          {
+            "start_s": 464.3845804988662,
+            "end_s": 464.624126984127,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332954622313349
+          },
+          {
+            "start_s": 490.1859410430839,
+            "end_s": 490.42548752834466,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295687818395453
+          },
+          {
+            "start_s": 515.9773242630386,
+            "end_s": 516.2268480725623,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.3329542384502593
+          },
+          {
+            "start_s": 541.7786848072562,
+            "end_s": 542.018231292517,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329557549839186
+          },
+          {
+            "start_s": 567.5800453514739,
+            "end_s": 567.8195918367347,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332957015939704
+          },
+          {
+            "start_s": 593.3814058956916,
+            "end_s": 593.6209523809524,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295362190964656
+          }
+        ],
+        "detection": {
+          "analysis_frames": 62057,
+          "window_s": 0.04,
+          "hop_s": 0.009977324263038548,
+          "onset_resolution_s": 0.009977324263038548,
+          "onset_window_uncertainty_s": 0.04,
+          "amplitude_median": 0.7580550639441509,
+          "amplitude_mad": 0.5569367067683806,
+          "threshold": 7.441295545164718,
+          "candidate_frames": 682
+        }
+      },
+      "source_ready": {
+        "status": "ready",
+        "created_utc": "2026-12-25T12:28:51.890565+00:00",
+        "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/source.wav",
+        "samples": 13653408,
+        "duration_s": 619.2021768707483,
+        "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "repeat_count": 24,
+        "unit_duration_s": 25.800090702947845,
+        "speech_duration_s": 25.600090702947846,
+        "marker_hz": [
+          2500,
+          3000
+        ],
+        "marker_s": 0.2,
+        "markers": [
+          {
+            "index": 0,
+            "start_s": 0.0,
+            "end_s": 0.2
+          },
+          {
+            "index": 1,
+            "start_s": 25.800090702947845,
+            "end_s": 26.000090702947844
+          },
+          {
+            "index": 2,
+            "start_s": 51.60018140589569,
+            "end_s": 51.80018140589569
+          },
+          {
+            "index": 3,
+            "start_s": 77.40027210884354,
+            "end_s": 77.60027210884354
+          },
+          {
+            "index": 4,
+            "start_s": 103.20036281179138,
+            "end_s": 103.40036281179138
+          },
+          {
+            "index": 5,
+            "start_s": 129.00045351473923,
+            "end_s": 129.20045351473922
+          },
+          {
+            "index": 6,
+            "start_s": 154.80054421768708,
+            "end_s": 155.00054421768706
+          },
+          {
+            "index": 7,
+            "start_s": 180.60063492063492,
+            "end_s": 180.8006349206349
+          },
+          {
+            "index": 8,
+            "start_s": 206.40072562358276,
+            "end_s": 206.60072562358275
+          },
+          {
+            "index": 9,
+            "start_s": 232.2008163265306,
+            "end_s": 232.4008163265306
+          },
+          {
+            "index": 10,
+            "start_s": 258.00090702947847,
+            "end_s": 258.20090702947846
+          },
+          {
+            "index": 11,
+            "start_s": 283.8009977324263,
+            "end_s": 284.0009977324263
+          },
+          {
+            "index": 12,
+            "start_s": 309.60108843537415,
+            "end_s": 309.80108843537414
+          },
+          {
+            "index": 13,
+            "start_s": 335.401179138322,
+            "end_s": 335.601179138322
+          },
+          {
+            "index": 14,
+            "start_s": 361.20126984126983,
+            "end_s": 361.4012698412698
+          },
+          {
+            "index": 15,
+            "start_s": 387.0013605442177,
+            "end_s": 387.20136054421766
+          },
+          {
+            "index": 16,
+            "start_s": 412.8014512471655,
+            "end_s": 413.0014512471655
+          },
+          {
+            "index": 17,
+            "start_s": 438.60154195011336,
+            "end_s": 438.80154195011335
+          },
+          {
+            "index": 18,
+            "start_s": 464.4016326530612,
+            "end_s": 464.6016326530612
+          },
+          {
+            "index": 19,
+            "start_s": 490.20172335600904,
+            "end_s": 490.40172335600903
+          },
+          {
+            "index": 20,
+            "start_s": 516.0018140589569,
+            "end_s": 516.201814058957
+          },
+          {
+            "index": 21,
+            "start_s": 541.8019047619048,
+            "end_s": 542.0019047619048
+          },
+          {
+            "index": 22,
+            "start_s": 567.6019954648526,
+            "end_s": 567.8019954648527
+          },
+          {
+            "index": 23,
+            "start_s": 593.4020861678005,
+            "end_s": 593.6020861678005
+          }
+        ],
+        "feed_chunk_samples": 4410,
+        "feed_chunk_s": 0.2,
+        "source_text": "/home/valeriy/skull-assistant/research/bench/results/i15_dialog_2026-11-29.json",
+        "sentence_count": 10,
+        "brain_called": false,
+        "synth_s": 1.9363127420037927,
+        "sox_s": 0.20766118600295158,
+        "previous_pcm_sha256": "082d9e38ab1883e99a82834c5be0d42d9b07f23146f5662bed8e724c4fd147d4",
+        "restored_previous_layout_sha256": "7b7b9a92bee6dc69ee919fded4ce64d2765a183089ba10c3e27c698c883abdac",
+        "matches_previous_pcm": false,
+        "source_differs_by_design": true,
+        "copied_from": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/source.wav"
+      },
+      "capture": {
+        "channels": 2,
+        "sample_rate": 48000,
+        "format_tag": 3,
+        "bits_per_sample": 32,
+        "frames": 0,
+        "duration_s": 0.0,
+        "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "detection": {
+          "analysis_frames": 0,
+          "window_s": 0.04,
+          "hop_s": 0.01
+        }
+      },
+      "marker_analysis": {
+        "markers": [],
+        "count": 0,
+        "expected_count": null,
+        "intervals_s": [],
+        "grid_indices": [],
+        "grid_offsets_s": [],
+        "missing_count": 0,
+        "missing_between_count": 0,
+        "missing_tail_count": 0,
+        "duplicate_count": 0,
+        "duplicate_interval_indices": [],
+        "drift_s": null,
+        "drift_ppm": null,
+        "fitted_period_s": null,
+        "expected_period_s": 25.800090702947845
+      },
+      "matching": {
+        "matched": [],
+        "missing_send_indices": [],
+        "latency_s": {
+          "count": 0
+        }
+      },
+      "capture_clock_model": null,
+      "clock_sync": null,
+      "telemetry_summary": {},
+      "windows_mix_only": true,
+      "audibility_or_bluetooth_link_claimed": false,
+      "timestamp": {
+        "qpc": 3393005299873,
+        "utc": "2026-12-25T14:17:05.5400307Z",
+        "utc_ticks": 639338050255400307
+      },
+      "message": "Offline marker analysis failed with exit code 3; see C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\capture_ok_wsl_smoke.json and failed_wsl_smoke.json",
+      "error_type": "System.Management.Automation.RuntimeException",
+      "exception_details": "System.Management.Automation.RuntimeException: Offline marker analysis failed with exit code 3; see C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\capture_ok_wsl_smoke.json and failed_wsl_smoke.json",
+      "script_stack_trace": "в Invoke-Analysis, C:\\Users\\valer\\git\\skull-assistant\\research\\bench\\wasapi_loopback.ps1: строка 1044\r\nв <ScriptBlock>, C:\\Users\\valer\\git\\skull-assistant\\research\\bench\\wasapi_loopback.ps1: строка 1181",
+      "failure_context": "Повторный host capture использовал stale playback_start/playback_done и перезаписал WAV принятого smoke нулевыми frames. Исходный успешный JSON сохранён в wsl_playback_full.json и журнале задания; длинные варианты остановлены.",
+      "accepted_capture_json": "accepted_capture_ok_wsl_smoke.json"
+    }
+  ],
+  "unprocessed_failures": [
+    {
+      "status": "failed",
+      "variant": "wsl_smoke",
+      "source_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\source.wav",
+      "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+      "source_wav_sha256": "3193ae490a05a79646be634db6304f182712a0488898c2b52b52cc04fba58345",
+      "source_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\source_ready.json",
+      "services_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\services_ready.json",
+      "request_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\request_wsl_smoke.json",
+      "playback_start_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\playback_start_wsl_smoke.json",
+      "playback_done_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\playback_done_wsl_smoke.json",
+      "host_ready_json": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\host_ready_wsl_smoke.json",
+      "capture_start": {
+        "qpc": 3392972438684,
+        "utc": "2026-12-25T14:17:02.2532511Z",
+        "utc_ticks": 639338050222532511,
+        "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+        "capture_timestamps_csv": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture_timestamps.csv",
+        "loopback_started": true
+      },
+      "capture_stop": {
+        "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+        "capture_frames": 0,
+        "capture_packets": 0,
+        "capture_duration_s": 0,
+        "capture_discontinuities": 0,
+        "capture_silent_packets": 0,
+        "capture_timestamp_errors": 0,
+        "capture_channels": 2,
+        "capture_sample_rate": 48000,
+        "capture_format": "float32",
+        "stop": {
+          "qpc": 3392992756875,
+          "utc": "2026-12-25T14:17:04.2853706Z",
+          "utc_ticks": 639338050242853706
+        }
+      },
+      "observed": {
+        "playback_start_observed": {
+          "qpc": 3392972649930,
+          "utc": "2026-12-25T14:17:02.2746448Z",
+          "utc_ticks": 639338050222746448
+        },
+        "playback_done_observed": {
+          "qpc": 3392972664909,
+          "utc": "2026-12-25T14:17:02.2766835Z",
+          "utc_ticks": 639338050222766835
+        }
+      },
+      "configuration": {
+        "endpoint": {
+          "id": "{0.0.0.00000000}.{1c1fe437-9d0a-4d1c-ad1d-3484af01eef4}",
+          "name": "Наушники (WH-CH520)",
+          "state": 1,
+          "state_name": "ACTIVE",
+          "data_flow": "eRender",
+          "role": "eConsole",
+          "mix_format": {
+            "format_tag": 65534,
+            "format_tag_name": "EXTENSIBLE",
+            "channels": 2,
+            "sample_rate": 48000,
+            "average_bytes_per_second": 384000,
+            "block_align": 8,
+            "bits_per_sample": 32,
+            "extra_size": 22,
+            "valid_bits_per_sample": 32,
+            "channel_mask": 3,
+            "sub_format": "00000003-0000-0010-8000-00aa00389b71"
+          }
+        },
+        "stream_format": {
+          "format_tag": 3,
+          "format_tag_name": "IEEE_FLOAT",
+          "channels": 2,
+          "sample_rate": 48000,
+          "average_bytes_per_second": 384000,
+          "block_align": 8,
+          "bits_per_sample": 32,
+          "extra_size": 0
+        },
+        "qpc_frequency": 10000000,
+        "render": {
+          "actual_buffer_frames": 4800,
+          "actual_buffer_s": 0.1,
+          "stream_latency_hns": 0,
+          "stream_latency_s": 0,
+          "default_period_hns": 100000,
+          "minimum_period_hns": 30000,
+          "requested_buffer_hns": 1000000,
+          "requested_buffer_frames": 4800
+        },
+        "capture": {
+          "actual_buffer_frames": 9600,
+          "actual_buffer_s": 0.2,
+          "stream_latency_hns": 0,
+          "stream_latency_s": 0,
+          "default_period_hns": 100000,
+          "minimum_period_hns": 30000,
+          "requested_buffer_hns": 2000000,
+          "requested_buffer_frames": 9600,
+          "loopback": true,
+          "share_mode": "SHARED"
+        }
+      },
+      "telemetry_jsonl": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_telemetry.jsonl",
+      "bounded_post_playback_drain_s": 2,
+      "observer": "Windows mix only; WSL and msrdc buffering are not controlled by this capture",
+      "invocation": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:/Users/valer/git/skull-assistant/research/bench/wasapi_loopback.ps1 -Mode Capture -Variant wsl_smoke -WorkDir C:/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225 -ReadyTimeoutSec 30 -RequestTimeoutSec 30 -PlaybackTimeoutSec 180",
+      "analysis_origin": "offline decode of native Windows WASAPI loopback WAV",
+      "source": {
+        "channels": 1,
+        "sample_rate": 22050,
+        "format_tag": 1,
+        "bits_per_sample": 16,
+        "frames": 13653408,
+        "duration_s": 619.2021768707483,
+        "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "wav_sha256": "3193ae490a05a79646be634db6304f182712a0488898c2b52b52cc04fba58345",
+        "markers": [
+          {
+            "start_s": 0.0,
+            "end_s": 0.21959183673469387,
+            "duration_s": 0.21959183673469387,
+            "max_ratio": 0.3329571154140511
+          },
+          {
+            "start_s": 25.78140589569161,
+            "end_s": 26.02095238095238,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329537568747666
+          },
+          {
+            "start_s": 51.5827664399093,
+            "end_s": 51.82231292517007,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332956608548913
+          },
+          {
+            "start_s": 77.38412698412698,
+            "end_s": 77.62367346938775,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332956429175657
+          },
+          {
+            "start_s": 103.17551020408163,
+            "end_s": 103.42503401360544,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.3329535426970088
+          },
+          {
+            "start_s": 128.97687074829932,
+            "end_s": 129.2164172335601,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329568781839544
+          },
+          {
+            "start_s": 154.778231292517,
+            "end_s": 155.01777777777778,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295544955658885
+          },
+          {
+            "start_s": 180.5795918367347,
+            "end_s": 180.81913832199547,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329548893965079
+          },
+          {
+            "start_s": 206.38095238095238,
+            "end_s": 206.62049886621315,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295711541405115
+          },
+          {
+            "start_s": 232.18231292517007,
+            "end_s": 232.42185941043084,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295464926883467
+          },
+          {
+            "start_s": 257.9836734693878,
+            "end_s": 258.2232199546485,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329557071631834
+          },
+          {
+            "start_s": 283.78503401360547,
+            "end_s": 284.0245804988662,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295687818395453
+          },
+          {
+            "start_s": 309.5764172335601,
+            "end_s": 309.8259410430839,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.33295337377180323
+          },
+          {
+            "start_s": 335.3777777777778,
+            "end_s": 335.61732426303854,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329565595119735
+          },
+          {
+            "start_s": 361.1791383219955,
+            "end_s": 361.4186848072562,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295643549745885
+          },
+          {
+            "start_s": 386.98049886621317,
+            "end_s": 387.2200453514739,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295393206747625
+          },
+          {
+            "start_s": 412.78185941043085,
+            "end_s": 413.0214058956916,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295711541405115
+          },
+          {
+            "start_s": 438.58321995464854,
+            "end_s": 438.8227664399093,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295571315261807
+          },
+          {
+            "start_s": 464.3845804988662,
+            "end_s": 464.624126984127,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332954622313349
+          },
+          {
+            "start_s": 490.1859410430839,
+            "end_s": 490.42548752834466,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295687818395453
+          },
+          {
+            "start_s": 515.9773242630386,
+            "end_s": 516.2268480725623,
+            "duration_s": 0.24952380952380954,
+            "max_ratio": 0.3329542384502593
+          },
+          {
+            "start_s": 541.7786848072562,
+            "end_s": 542.018231292517,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.3329557549839186
+          },
+          {
+            "start_s": 567.5800453514739,
+            "end_s": 567.8195918367347,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.332957015939704
+          },
+          {
+            "start_s": 593.3814058956916,
+            "end_s": 593.6209523809524,
+            "duration_s": 0.23954648526077096,
+            "max_ratio": 0.33295362190964656
+          }
+        ],
+        "detection": {
+          "analysis_frames": 62057,
+          "window_s": 0.04,
+          "hop_s": 0.009977324263038548,
+          "onset_resolution_s": 0.009977324263038548,
+          "onset_window_uncertainty_s": 0.04,
+          "amplitude_median": 0.7580550639441509,
+          "amplitude_mad": 0.5569367067683806,
+          "threshold": 7.441295545164718,
+          "candidate_frames": 682
+        }
+      },
+      "source_ready": {
+        "status": "ready",
+        "created_utc": "2026-12-25T12:28:51.890565+00:00",
+        "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/source.wav",
+        "samples": 13653408,
+        "duration_s": 619.2021768707483,
+        "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "rate": 22050,
+        "channels": 1,
+        "sample_width": 2,
+        "repeat_count": 24,
+        "unit_duration_s": 25.800090702947845,
+        "speech_duration_s": 25.600090702947846,
+        "marker_hz": [
+          2500,
+          3000
+        ],
+        "marker_s": 0.2,
+        "markers": [
+          {
+            "index": 0,
+            "start_s": 0.0,
+            "end_s": 0.2
+          },
+          {
+            "index": 1,
+            "start_s": 25.800090702947845,
+            "end_s": 26.000090702947844
+          },
+          {
+            "index": 2,
+            "start_s": 51.60018140589569,
+            "end_s": 51.80018140589569
+          },
+          {
+            "index": 3,
+            "start_s": 77.40027210884354,
+            "end_s": 77.60027210884354
+          },
+          {
+            "index": 4,
+            "start_s": 103.20036281179138,
+            "end_s": 103.40036281179138
+          },
+          {
+            "index": 5,
+            "start_s": 129.00045351473923,
+            "end_s": 129.20045351473922
+          },
+          {
+            "index": 6,
+            "start_s": 154.80054421768708,
+            "end_s": 155.00054421768706
+          },
+          {
+            "index": 7,
+            "start_s": 180.60063492063492,
+            "end_s": 180.8006349206349
+          },
+          {
+            "index": 8,
+            "start_s": 206.40072562358276,
+            "end_s": 206.60072562358275
+          },
+          {
+            "index": 9,
+            "start_s": 232.2008163265306,
+            "end_s": 232.4008163265306
+          },
+          {
+            "index": 10,
+            "start_s": 258.00090702947847,
+            "end_s": 258.20090702947846
+          },
+          {
+            "index": 11,
+            "start_s": 283.8009977324263,
+            "end_s": 284.0009977324263
+          },
+          {
+            "index": 12,
+            "start_s": 309.60108843537415,
+            "end_s": 309.80108843537414
+          },
+          {
+            "index": 13,
+            "start_s": 335.401179138322,
+            "end_s": 335.601179138322
+          },
+          {
+            "index": 14,
+            "start_s": 361.20126984126983,
+            "end_s": 361.4012698412698
+          },
+          {
+            "index": 15,
+            "start_s": 387.0013605442177,
+            "end_s": 387.20136054421766
+          },
+          {
+            "index": 16,
+            "start_s": 412.8014512471655,
+            "end_s": 413.0014512471655
+          },
+          {
+            "index": 17,
+            "start_s": 438.60154195011336,
+            "end_s": 438.80154195011335
+          },
+          {
+            "index": 18,
+            "start_s": 464.4016326530612,
+            "end_s": 464.6016326530612
+          },
+          {
+            "index": 19,
+            "start_s": 490.20172335600904,
+            "end_s": 490.40172335600903
+          },
+          {
+            "index": 20,
+            "start_s": 516.0018140589569,
+            "end_s": 516.201814058957
+          },
+          {
+            "index": 21,
+            "start_s": 541.8019047619048,
+            "end_s": 542.0019047619048
+          },
+          {
+            "index": 22,
+            "start_s": 567.6019954648526,
+            "end_s": 567.8019954648527
+          },
+          {
+            "index": 23,
+            "start_s": 593.4020861678005,
+            "end_s": 593.6020861678005
+          }
+        ],
+        "feed_chunk_samples": 4410,
+        "feed_chunk_s": 0.2,
+        "source_text": "/home/valeriy/skull-assistant/research/bench/results/i15_dialog_2026-11-29.json",
+        "sentence_count": 10,
+        "brain_called": false,
+        "synth_s": 1.9363127420037927,
+        "sox_s": 0.20766118600295158,
+        "previous_pcm_sha256": "082d9e38ab1883e99a82834c5be0d42d9b07f23146f5662bed8e724c4fd147d4",
+        "restored_previous_layout_sha256": "7b7b9a92bee6dc69ee919fded4ce64d2765a183089ba10c3e27c698c883abdac",
+        "matches_previous_pcm": false,
+        "source_differs_by_design": true,
+        "copied_from": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/source.wav"
+      },
+      "capture": {
+        "channels": 2,
+        "sample_rate": 48000,
+        "format_tag": 3,
+        "bits_per_sample": 32,
+        "frames": 0,
+        "duration_s": 0.0,
+        "pcm_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "detection": {
+          "analysis_frames": 0,
+          "window_s": 0.04,
+          "hop_s": 0.01
+        }
+      },
+      "marker_analysis": {
+        "markers": [],
+        "count": 0,
+        "expected_count": null,
+        "intervals_s": [],
+        "grid_indices": [],
+        "grid_offsets_s": [],
+        "missing_count": 0,
+        "missing_between_count": 0,
+        "missing_tail_count": 0,
+        "duplicate_count": 0,
+        "duplicate_interval_indices": [],
+        "drift_s": null,
+        "drift_ppm": null,
+        "fitted_period_s": null,
+        "expected_period_s": 25.800090702947845
+      },
+      "matching": {
+        "matched": [],
+        "missing_send_indices": [],
+        "latency_s": {
+          "count": 0
+        }
+      },
+      "capture_clock_model": null,
+      "clock_sync": null,
+      "telemetry_summary": {},
+      "windows_mix_only": true,
+      "audibility_or_bluetooth_link_claimed": false,
+      "timestamp": {
+        "qpc": 3393005299873,
+        "utc": "2026-12-25T14:17:05.5400307Z",
+        "utc_ticks": 639338050255400307
+      },
+      "message": "Offline marker analysis failed with exit code 3; see C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\capture_ok_wsl_smoke.json and failed_wsl_smoke.json",
+      "error_type": "System.Management.Automation.RuntimeException",
+      "exception_details": "System.Management.Automation.RuntimeException: Offline marker analysis failed with exit code 3; see C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\capture_ok_wsl_smoke.json and failed_wsl_smoke.json",
+      "script_stack_trace": "в Invoke-Analysis, C:\\Users\\valer\\git\\skull-assistant\\research\\bench\\wasapi_loopback.ps1: строка 1044\r\nв <ScriptBlock>, C:\\Users\\valer\\git\\skull-assistant\\research\\bench\\wasapi_loopback.ps1: строка 1181",
+      "failure_context": "Повторный host capture использовал stale playback_start/playback_done и перезаписал WAV принятого smoke нулевыми frames. Исходный успешный JSON сохранён в wsl_playback_full.json и журнале задания; длинные варианты остановлены.",
+      "accepted_capture_json": "accepted_capture_ok_wsl_smoke.json"
+    }
+  ],
+  "corrected_failures": [],
+  "not_run": [
+    {
+      "variant": "wsl_none",
+      "status": "not_run",
+      "reason": "previous variant failed; sequential runs stopped"
+    },
+    {
+      "variant": "wsl_50ms",
+      "status": "not_run",
+      "reason": "previous variant failed; sequential runs stopped"
+    }
+  ],
+  "verification": null,
+  "limitations": [
+    "Host loopback observes the Windows mix only",
+    "No audibility, acoustic output or physical Bluetooth link conclusion",
+    "Send-to-loopback latency uses the capture QPC-position model and 10 ms marker onset grid; per-run residuals are recorded",
+    "A single-marker smoke run does not define drift or a latency distribution"
+  ]
+}
