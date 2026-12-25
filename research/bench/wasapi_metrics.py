@@ -547,15 +547,16 @@ def analyze_run(run_path, output_path):
 
 def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
     documents = [json.loads(Path(path).read_text(encoding="utf-8-sig")) for path in runs]
-    wsl_publication = any(document["variant"].startswith("wsl_") for document in documents)
     failure_documents = [json.loads(Path(path).read_text(encoding="utf-8-sig")) for path in failures]
+    wsl_publication = any(document["variant"].startswith("wsl_") for document in documents + failure_documents) or any(variant.startswith("wsl_") for variant in skipped)
+    active_publication = any(document.get("capture_service_state") == "active" for document in documents + failure_documents)
     if verification:
         verification = json.loads(Path(verification).read_text(encoding="utf-8-sig"))
     output_prefix = Path(output_prefix)
     output_prefix.parent.mkdir(parents=True, exist_ok=True)
     summary = {
         "task": "T-066",
-        "stage": "native Windows host loopback of WSL playback" if wsl_publication else "native Windows WASAPI host",
+        "stage": "native Windows host loopback of WSL playback with active skull-capture" if active_publication else "native Windows host loopback of WSL playback" if wsl_publication else "native Windows WASAPI host",
         "date": "2026-12-25",
         "source_sha256": documents[0]["source_sha256"] if documents else None,
         "runs": {document["variant"]: document for document in documents},
@@ -572,7 +573,7 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
         ],
     }
     fields = [
-        "variant", "status", "requested_duration_s", "render_audio_duration_s", "capture_duration_s",
+        "variant", "status", "capture_service_state", "requested_duration_s", "render_audio_duration_s", "capture_duration_s",
         "endpoint", "sample_rate", "channels", "requested_render_buffer_hns", "actual_render_buffer_frames",
         "actual_capture_buffer_frames", "render_stream_latency_hns", "render_stream_latency_median_hns",
         "render_stream_latency_max_hns", "render_padding_median_frames", "render_padding_max_frames",
@@ -593,6 +594,7 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
         clock = document.get("capture_clock_model") or {}
         rows.append({
             "variant": document["variant"], "status": document["status"],
+            "capture_service_state": document.get("capture_service_state"),
             "requested_duration_s": document.get("requested_duration_s"),
             "render_audio_duration_s": document.get("render_audio_duration_s"),
             "capture_duration_s": document.get("capture_stop", {}).get("capture_duration_s"),
@@ -629,6 +631,7 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
         capture_stop = failure.get("capture_stop") or {}
         rows.append({
             "variant": failure.get("variant"), "status": "failed", "hresult": failure.get("hresult"),
+            "capture_service_state": failure.get("capture_service_state"),
             "requested_duration_s": failure.get("requested_duration_s"),
             "render_audio_duration_s": failure.get("render_audio_duration_s"),
             "capture_duration_s": capture_stop.get("capture_duration_s"),
@@ -658,24 +661,35 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
         return "—" if value is None else f"{value * 1000:.3f}"
 
     source = documents[0]["source"]
-    title = "# I-15 / T-066: Windows host loopback для WSL playback, 2026-12-25" if wsl_publication else "# I-15 / T-066: нативный Windows WASAPI host, 2026-12-25"
+    if active_publication:
+        title = "# I-15 / T-066: active skull-capture / Windows host loopback, 2026-12-25"
+    else:
+        title = "# I-15 / T-066: Windows host loopback для WSL playback, 2026-12-25" if wsl_publication else "# I-15 / T-066: нативный Windows WASAPI host, 2026-12-25"
     if wsl_publication:
-        first_wsl = next(document for document in documents if document["variant"].startswith("wsl_"))
-        artifact_dir = str(PureWindowsPath(first_wsl["capture_stop"]["capture_wav"]).parent)
+        first_wsl = next((document for document in documents if document["variant"].startswith("wsl_")), None)
+        if first_wsl:
+            artifact_dir = str(PureWindowsPath(first_wsl["capture_stop"]["capture_wav"]).parent)
+        else:
+            artifact_dir = next((failure["work_dir"] for failure in failure_documents if failure.get("work_dir")), "%TEMP%\\skull-wasapi")
     else:
         artifact_dir = "%TEMP%\\skull-wasapi"
-    intro = "Сохранённый direct baseline объединён с независимым shared-mode loopback capture WSL playback на фактическом default render endpoint." if wsl_publication else "Замер выполнен через shared-mode render и shared-mode loopback на фактическом default render endpoint."
+    has_wsl_runs = any(document["variant"].startswith("wsl_") for document in documents)
+    if active_publication and not has_wsl_runs:
+        intro = "Серия active skull-capture остановлена до начала host capture; сохранённый direct baseline приведён только как исторический reference."
+    else:
+        intro = "Сохранённый direct baseline объединён с независимым shared-mode loopback capture WSL playback на фактическом default render endpoint." if wsl_publication else "Замер выполнен через shared-mode render и shared-mode loopback на фактическом default render endpoint."
+    report_note = "Отчёт построен offline-разбором сохранённых WAV/CSV; PCM/WAV и покадровая телеметрия остались" if has_wsl_runs else "Новые WAV/CSV не создавались; сохранённые записи отказов и метаданные остались"
     lines = [
         title, "",
-        f"{intro} Отчёт построен offline-разбором сохранённых WAV/CSV; PCM/WAV и покадровая телеметрия остались в `{artifact_dir}`.", "",
+        f"{intro} {report_note} в `{artifact_dir}`.", "",
         f"Исходный PCM: {source['sample_rate']} Гц, {source['channels']} кан., PCM{source['bits_per_sample']}, SHA256 `{documents[0]['source_sha256']}`. Перед подачей: усреднение каналов, линейная интерполяция в частоту endpoint и копирование mono во все каналы float32.", "",
-        "| Вариант | Статус | Запрошено, с | PCM render, с | Capture, с | Обнаружено/ожидалось | Совпало | Пропуски | Дубли | Дрейф, мс | Queue violations |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Вариант | Статус | skull-capture | Запрошено, с | PCM render, с | Capture, с | Обнаружено/ожидалось | Совпало | Пропуски | Дубли | Дрейф, мс | Queue violations |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for row in rows[:len(documents)]:
         markers = f"{shown(row['markers_detected'])}/{shown(row['markers_expected'])}"
         lines.append(
-            f"| {row['variant']} | {row['status']} | {shown(row['requested_duration_s'])} | "
+            f"| {row['variant']} | {row['status']} | {shown(row['capture_service_state'])} | {shown(row['requested_duration_s'])} | "
             f"{shown(row['render_audio_duration_s'])} | {shown(row['capture_duration_s'])} | {markers} | "
             f"{shown(row['markers_matched'])} | {shown(row['missing'])} | {shown(row['duplicates'])} | "
             f"{milliseconds(row['drift_s'])} | {shown(row['queue_bound_violations'])} |"
@@ -696,7 +710,7 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
             f"фактически **{capture['actual_buffer_frames']} frames ({capture['actual_buffer_s'] * 1000:.1f} мс)**. "
             f"`GetStreamLatency`: render={render['stream_latency_hns']} HNS, capture={capture['stream_latency_hns']} HNS."
         )
-    if wsl_publication:
+    if has_wsl_runs:
         lines.extend(["", "Для WSL-вариантов render buffer относится только к инициализированному host client и не является внутренним буфером WSL/SoundCard/msrdc."])
     lines.extend([
         "", "## Задержка отправка → host loopback и телеметрия", "",
@@ -778,6 +792,14 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
         for check in verification.get("checks", []):
             lines.append(f"{check.get('command')}  [exit={check.get('exit_code')}] {check.get('result', '')}")
         lines.append("```")
+        mic = verification.get("internal_audio_mic")
+        if mic:
+            lines.extend(["", "## WSL internal audio:mic", "", f"Статус: `{mic.get('status')}`. {mic.get('evidence', '')}"])
+            if mic.get("reason"):
+                lines.append(f"Причина: {mic['reason']}")
+        readiness = verification.get("active_capture_readiness")
+        if readiness:
+            lines.extend(["", f"Запрошенное состояние skull-capture: `{readiness.get('requested')}`; подтверждение: `{readiness.get('confirmed')}`. {readiness.get('reason', '')}"])
     lines.extend(["", "## Ограничения", "", "Loopback фиксирует только Windows mix. Слышимость, акустический выход и физический Bluetooth link по этим данным не оценивались. Результат не является измерением акустической или Bluetooth-задержки.", ""])
     output_prefix.with_suffix(".md").write_text("\n".join(lines), encoding="utf-8")
     return 0

@@ -12,6 +12,8 @@ param(
     [double]$ReadyTimeoutSec = 7200,
     [double]$RequestTimeoutSec = 7200,
     [double]$PlaybackTimeoutSec = 1200,
+    [ValidateSet("inactive", "active")]
+    [string]$CaptureServiceState = "inactive",
     [string]$PythonPath = "python"
 )
 
@@ -1111,7 +1113,7 @@ function Get-WavHashes {
 }
 
 function Wait-Readiness {
-    param([string]$Directory, [double]$TimeoutSec)
+    param([string]$Directory, [double]$TimeoutSec, [string]$RequiredCaptureState = "inactive")
     $sourceReadyPath = Join-Path $Directory "source_ready.json"
     $servicesReadyPath = Join-Path $Directory "services_ready.json"
     Wait-File -Path $sourceReadyPath -TimeoutSec $TimeoutSec -Description "source_ready.json" | Out-Null
@@ -1119,7 +1121,7 @@ function Wait-Readiness {
     while ($true) {
         $remaining = ($deadline - [DateTime]::UtcNow).TotalSeconds
         if ($remaining -le 0) {
-            throw "Timed out waiting for current inactive skull-capture/skull-tts in services_ready.json"
+            throw "Timed out waiting for skull-capture=$RequiredCaptureState and skull-tts=inactive in services_ready.json"
         }
         Wait-File -Path $servicesReadyPath -TimeoutSec $remaining -Description "services_ready.json" | Out-Null
         $servicesReady = Read-JsonFile $servicesReadyPath
@@ -1127,7 +1129,7 @@ function Wait-Readiness {
         $restoredIsNewer = (Test-Path -LiteralPath $restoredPath) -and ((Get-Item -LiteralPath $restoredPath).LastWriteTimeUtc -gt (Get-Item -LiteralPath $servicesReadyPath).LastWriteTimeUtc)
         $captureState = Get-Field $servicesReady @("current.skull-capture.ActiveState")
         $ttsState = Get-Field $servicesReady @("current.skull-tts.ActiveState")
-        if (-not $restoredIsNewer -and $captureState -eq "inactive" -and $ttsState -eq "inactive") {
+        if (-not $restoredIsNewer -and $captureState -eq $RequiredCaptureState -and $ttsState -eq "inactive") {
             break
         }
         Start-Sleep -Milliseconds 500
@@ -1302,7 +1304,7 @@ try {
         exit 0
     }
 
-    $ready = Wait-Readiness -Directory $WorkDir -TimeoutSec $ReadyTimeoutSec
+    $ready = Wait-Readiness -Directory $WorkDir -TimeoutSec $ReadyTimeoutSec -RequiredCaptureState $CaptureServiceState
     $session = [SkullWasapi.Host]::new($requestedRenderBufferHns, $requestedCaptureBufferHns)
     $configuration = $session.Configuration($requestedRenderBufferHns, $requestedCaptureBufferHns)
 
@@ -1356,6 +1358,7 @@ try {
             source_sha256 = $ready.SourceHash
             source_wav_sha256 = $ready.SourceFileHash
             configuration = $configuration
+            capture_service_state = $CaptureServiceState
             observer = "independent Windows shared-mode loopback of the host mix; no control of WSL, PulseAudio or msrdc buffers"
         }
         Write-JsonAtomic -Path $hostReadyPath -Data $hostReady
@@ -1407,6 +1410,7 @@ try {
             configuration = $configuration
             telemetry_jsonl = $telemetryPath
             bounded_post_playback_drain_s = $DrainSec
+            capture_service_state = $CaptureServiceState
             observer = "Windows mix only; WSL and msrdc buffering are not controlled by this capture"
             invocation = [Environment]::CommandLine
         }
