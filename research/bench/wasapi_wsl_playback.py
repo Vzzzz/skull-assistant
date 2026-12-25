@@ -96,7 +96,8 @@ def chunk_bounds(samples, rate=RATE):
     return [(start, min(start + chunk, samples)) for start in range(0, samples, chunk)]
 
 
-def wait_json(path, timeout_s, predicate=lambda data: True, clock=time.monotonic, sleep=time.sleep, failure_path=None):
+def wait_json(path, timeout_s, predicate=lambda data: True, clock=time.monotonic, sleep=time.sleep, failure_path=None,
+              not_before=None):
     path = Path(path)
     deadline = clock() + timeout_s
     while clock() < deadline:
@@ -104,9 +105,10 @@ def wait_json(path, timeout_s, predicate=lambda data: True, clock=time.monotonic
             failure = json.loads(Path(failure_path).read_text(encoding="utf-8"))
             raise RuntimeError(f"shared failure: {failure}")
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            if predicate(data):
-                return data
+            if not_before is None or path.stat().st_mtime >= not_before:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                if predicate(data):
+                    return data
         except (FileNotFoundError, json.JSONDecodeError):
             pass
         sleep(min(0.1, max(0.0, deadline - clock())))
@@ -115,6 +117,16 @@ def wait_json(path, timeout_s, predicate=lambda data: True, clock=time.monotonic
 
 def host_capture_ok(data):
     return data.get("ok") is True or data.get("success") is True or data.get("status") == "ok"
+
+
+def response_matches(data, variant, run_id, source_sha256, required_status=None):
+    if data.get("variant") not in (None, variant):
+        return False
+    if data.get("run_id") is not None and data.get("run_id") != run_id:
+        return False
+    if data.get("source_sha256") is not None and data.get("source_sha256") != source_sha256:
+        return False
+    return required_status is None or data.get("status") == required_status
 
 
 def pulse_metrics(player=None, log_offset=None):
@@ -414,9 +426,12 @@ def run_series(args):
             run_id = f"{variant}-{uuid.uuid4().hex[:12]}"
             request = {"variant": variant, "run_id": run_id, "seconds": seconds,
                        "source_sha256": checked["pcm_sha256"], "created": timestamp_pair()}
+            request_wall = time.time()
             atomic_json(args.workdir / f"request_{variant}.json", request, replace=False)
             wait_json(args.workdir / f"host_ready_{variant}.json", args.handshake_timeout,
-                      lambda item, rid=run_id: item.get("run_id") == rid, failure_path=failure_path)
+                      lambda item, rid=run_id, name=variant: response_matches(
+                          item, name, rid, checked["pcm_sha256"], required_status="ready"), failure_path=failure_path,
+                      not_before=request_wall)
             start = timestamp_pair()
             atomic_json(args.workdir / f"playback_start_{variant}.json",
                         {"variant": variant, "run_id": run_id, "started": start})
@@ -430,8 +445,9 @@ def run_series(args):
             if run["error"] or not run["completed"]:
                 raise RuntimeError(f"playback {variant} failed: completed={run['completed']} error={run['error']}")
             capture = wait_json(args.workdir / f"capture_ok_{variant}.json", args.handshake_timeout,
-                                lambda item, rid=run_id: item.get("run_id") == rid and host_capture_ok(item),
-                                failure_path=failure_path)
+                                lambda item, rid=run_id, name=variant: response_matches(
+                                    item, name, rid, checked["pcm_sha256"]) and host_capture_ok(item),
+                                failure_path=failure_path, not_before=request_wall)
             run["capture_ok"] = True
             run["capture_result"] = capture
             save_results(args, data)

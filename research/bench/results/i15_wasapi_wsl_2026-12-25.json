@@ -1,7 +1,7 @@
 {
   "task": "T-066-wasapi-wsl",
-  "created_utc": "2026-12-25T12:32:30.099210+00:00",
-  "base": "e1ad7d0c393d722834cbd1a838f77768233be171",
+  "created_utc": "2026-12-25T13:20:49.995560+00:00",
+  "base": "875ad35e024c8af5f2cbd2e13339f3a64470521a",
   "commands": [
     {
       "argv": [
@@ -20,7 +20,7 @@
   ],
   "runs": {},
   "errors": [
-    "RuntimeError: shared failure: {'status': 'failed', 'variant': 'direct_smoke', 'timestamp': {'qpc': 3329129232833, 'utc': '2026-12-25T12:30:37.9329382Z', 'utc_ticks': 639337986379329382}, 'message': 'Исключение при вызове \".ctor\" с \"2\" аргументами: \"Не поддерживается\\r\\n\\r\\nНе поддерживается\\r\\n\"', 'error_type': 'System.Management.Automation.MethodInvocationException'}"
+    "RuntimeError: shared failure: {'source': 'wsl', 'variant': 'wsl_smoke', 'timestamp': {'utc': '2026-12-25T13:34:12.852605+00:00', 'monotonic': 21073.706848692}, 'error': 'SoundCard smoke exceeded 10 s without playback_done; host capture contains only WAV header; cancelling hung harness'}"
   ],
   "handshake_timeout_s": 300.0,
   "source": {
@@ -194,7 +194,7 @@
     "completed": {}
   },
   "restoration": {
-    "restored_utc": "2026-12-25T12:32:30.299545+00:00",
+    "restored_utc": "2026-12-25T13:34:12.961597+00:00",
     "operations": [
       {
         "operation": "start",
@@ -222,16 +222,16 @@
     "environment": {
       "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
       "mute": {
-        "seconds": 0.126023,
+        "seconds": 0.126351,
         "returncode": 0,
         "timed_out": false,
         "text": "Mute: no"
       },
       "pulse": {
-        "seconds": 0.004414,
+        "seconds": 0.004522,
         "returncode": 0,
         "timed_out": false,
-        "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 19\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
+        "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 55\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
       }
     }
   }

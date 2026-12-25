@@ -147,3 +147,24 @@ def test_restore_starts_only_initially_active_units(monkeypatch, tmp_path):
     assert [item["unit"] for item in result["operations"]] == ["skull-capture"]
     assert result["final"]["skull-capture"]["ActiveState"] == "active"
     assert result["final"]["skull-tts"]["ActiveState"] == "inactive"
+
+
+def test_host_response_allows_missing_run_id_but_checks_variant_and_hash():
+    data = {"variant": "wsl_smoke", "status": "ready", "source_sha256": "abc"}
+    assert harness.response_matches(data, "wsl_smoke", "request-id", "abc", required_status="ready")
+    assert not harness.response_matches(data, "wsl_none", "request-id", "abc", required_status="ready")
+    assert not harness.response_matches(data, "wsl_smoke", "request-id", "other", required_status="ready")
+    assert not harness.response_matches({**data, "run_id": "wrong"}, "wsl_smoke", "request-id", "abc")
+
+
+def test_wait_json_rejects_file_older_than_request(tmp_path):
+    path = tmp_path / "host_ready.json"
+    harness.atomic_json(path, {"status": "ready"})
+    stale_before = path.stat().st_mtime + 100
+    clock = [0.0]
+
+    def sleep(seconds):
+        clock[0] += max(seconds, 0.01)
+
+    with pytest.raises(TimeoutError):
+        harness.wait_json(path, 0.2, clock=lambda: clock[0], sleep=sleep, not_before=stale_before)
