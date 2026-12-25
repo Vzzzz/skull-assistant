@@ -175,3 +175,16 @@ Windows: закрепление msrdc.exe (DefaultEndpoint) — 94a322bb_0: кл
 ```
 
 Ни один из вызовов не изменял юниты, флаги, режим или оборудование. Полный restart, merge и push не выполнялись.
+
+
+## Независимая приёмка ядра, 2026-12-25
+
+На точном `7cfad122e2b3445a14ccb017e9d81657f37447d2` независимо повторены:
+
+- полный suite: **611 passed in 1.65s**;
+- `bash -n deploy/stand/skull-stand.sh`: успешно;
+- `git diff --check`: чисто, после проверок дерево чистое;
+- реальный `deploy/stand/skull-stand.sh status` изнутри WSL: код 0, первая строка `флаг сервисного режима: нет`;
+- тот же текст скрипта из Git Bash через `git show ... | bash -s -- status`: код 0, первая строка `флаг сервисного режима: нет`.
+
+В обеих проверках WSL-local `/home/valeriy/.skull-maintenance` существует, canonical Windows-флаг отсутствует. Это подтверждает корректность резолвера и existence check через `wslq` в обеих средах. Исправление влито в `main` merge `4e25e42`.
