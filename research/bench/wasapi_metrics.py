@@ -8,7 +8,7 @@ import math
 import statistics
 import struct
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 import numpy as np
 
@@ -659,7 +659,11 @@ def publish(runs, output_prefix, failures=(), skipped=(), verification=None):
 
     source = documents[0]["source"]
     title = "# I-15 / T-066: Windows host loopback для WSL playback, 2026-12-25" if wsl_publication else "# I-15 / T-066: нативный Windows WASAPI host, 2026-12-25"
-    artifact_dir = "%TEMP%\\skull-wasapi-long-20261225" if wsl_publication else "%TEMP%\\skull-wasapi"
+    if wsl_publication:
+        first_wsl = next(document for document in documents if document["variant"].startswith("wsl_"))
+        artifact_dir = str(PureWindowsPath(first_wsl["capture_stop"]["capture_wav"]).parent)
+    else:
+        artifact_dir = "%TEMP%\\skull-wasapi"
     intro = "Сохранённый direct baseline объединён с независимым shared-mode loopback capture WSL playback на фактическом default render endpoint." if wsl_publication else "Замер выполнен через shared-mode render и shared-mode loopback на фактическом default render endpoint."
     lines = [
         title, "",

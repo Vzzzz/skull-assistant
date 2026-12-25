@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$Help,
-    [ValidateSet("Help", "Probe", "Direct", "Capture")]
+    [ValidateSet("Help", "Probe", "Direct", "Capture", "GuardSelfTest")]
     [string]$Mode = "Help",
     [ValidateSet("direct_smoke", "direct", "wsl_smoke", "wsl_none", "wsl_50ms")]
     [string]$Variant = "direct_smoke",
@@ -401,14 +401,19 @@ namespace SkullWasapi
             };
         }
 
+        private static StreamWriter CreateTextWriter(string path)
+        {
+            return new StreamWriter(new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.Read), new UTF8Encoding(false));
+        }
+
         public Dictionary<string, object> StartCapture(string wavPath, string timestampsPath)
         {
             if (captureStarted)
                 throw new InvalidOperationException("Capture is already active");
             capturePath = wavPath;
-            captureWriter = new BinaryWriter(new FileStream(wavPath, FileMode.Create, FileAccess.Write, FileShare.Read), Encoding.ASCII, false);
+            captureWriter = new BinaryWriter(new FileStream(wavPath, FileMode.CreateNew, FileAccess.Write, FileShare.Read), Encoding.ASCII, false);
             WriteWavHeader(captureWriter, 0);
-            timestampWriter = new StreamWriter(timestampsPath, false, new UTF8Encoding(false));
+            timestampWriter = CreateTextWriter(timestampsPath);
             timestampWriter.WriteLine("packet_index,capture_frame_start,frames,flags,device_position,qpc_position,host_qpc,utc_ticks");
             Check(captureClient.Start(), "capture IAudioClient.Start(loopback)");
             captureStarted = true;
@@ -661,9 +666,9 @@ namespace SkullWasapi
             string feedPath = Path.Combine(workDir, variant + "_feed.csv");
             string markersPath = Path.Combine(workDir, variant + "_send_markers.csv");
             Dictionary<string, object> captureStart = StartCapture(wavPath, timestampsPath);
-            using (StreamWriter telemetry = new StreamWriter(telemetryPath, false, new UTF8Encoding(false)))
-            using (StreamWriter feed = new StreamWriter(feedPath, false, new UTF8Encoding(false)))
-            using (StreamWriter markers = new StreamWriter(markersPath, false, new UTF8Encoding(false)))
+            using (StreamWriter telemetry = CreateTextWriter(telemetryPath))
+            using (StreamWriter feed = CreateTextWriter(feedPath))
+            using (StreamWriter markers = CreateTextWriter(markersPath))
             {
                 telemetry.WriteLine("elapsed_s,host_qpc,utc_ticks,render_padding_frames,render_free_frames,render_buffer_frames,render_stream_latency_hns,render_clock_position,render_clock_qpc,capture_frames,capture_packets,capture_discontinuities");
                 feed.WriteLine("sequence,host_qpc,utc_ticks,source_frame_start,frames,render_frame_start");
@@ -850,9 +855,16 @@ The script does not change endpoints, pairing, mute, services or audio modes.
 function Write-JsonAtomic {
     param([string]$Path, [object]$Data, [int]$Depth = 12)
     $json = $Data | ConvertTo-Json -Depth $Depth
-    $temporary = "$Path.tmp.$PID"
-    [System.IO.File]::WriteAllText($temporary, $json + [Environment]::NewLine, (New-Object System.Text.UTF8Encoding($false)))
-    Move-Item -LiteralPath $temporary -Destination $Path -Force
+    $temporary = "$Path.tmp.$PID.$([Guid]::NewGuid().ToString('N'))"
+    try {
+        [System.IO.File]::WriteAllText($temporary, $json + [Environment]::NewLine, (New-Object System.Text.UTF8Encoding($false)))
+        [System.IO.File]::Move($temporary, $Path)
+    }
+    finally {
+        if (Test-Path -LiteralPath $temporary) {
+            Remove-Item -LiteralPath $temporary -Force
+        }
+    }
 }
 
 function Read-JsonFile {
@@ -908,6 +920,157 @@ function Get-Field {
         }
     }
     return $null
+}
+
+function Get-CompletedResultPath {
+    param([string]$Mode, [string]$Variant, [string]$Directory)
+    if ($Mode -eq "Direct") {
+        return Join-Path $Directory $(if ($Variant -eq "direct") { "host_direct_done.json" } else { "direct_smoke_done.json" })
+    }
+    if ($Mode -eq "Capture" -or $Mode -eq "GuardSelfTest") {
+        return Join-Path $Directory "capture_ok_$Variant.json"
+    }
+    return $null
+}
+
+function Test-CompletedResult {
+    param([string]$Path, [string]$Variant)
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        return $false
+    }
+    try {
+        $result = Read-JsonFile $Path
+        $status = Get-Field $result @("status")
+        $resultVariant = Get-Field $result @("variant")
+        $frames = Get-Field $result @("capture_stop.capture_frames")
+        $markers = Get-Field $result @("marker_analysis.count")
+        $missing = Get-Field $result @("marker_analysis.missing_count")
+        $duplicates = Get-Field $result @("marker_analysis.duplicate_count")
+        $wav = Get-Field $result @("capture_stop.capture_wav", "capture_start.capture_wav")
+        if ($wav) {
+            $wav = Convert-ToWindowsPath ([string]$wav)
+            if (-not [System.IO.Path]::IsPathRooted($wav)) {
+                $wav = Join-Path (Split-Path -Parent $Path) $wav
+            }
+        }
+        return $status -eq "done" -and $resultVariant -eq $Variant -and $frames -gt 0 -and $markers -gt 0 -and $missing -eq 0 -and $duplicates -eq 0 -and $wav -and (Test-Path -LiteralPath $wav -PathType Leaf) -and (Get-Item -LiteralPath $wav).Length -gt 44
+    }
+    catch {
+        return $false
+    }
+}
+
+function Enter-CaptureLock {
+    param([string]$Directory, [string]$Variant)
+    $lockPath = Join-Path $Directory "capture_$Variant.lock"
+    try {
+        $stream = [System.IO.File]::Open($lockPath, [System.IO.FileMode]::OpenOrCreate, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+    }
+    catch [System.IO.IOException] {
+        $conflict = [ordered]@{
+            status = "conflict"
+            error = "duplicate_capture"
+            variant = $Variant
+            work_dir = $Directory
+            lock_path = $lockPath
+            pid = $PID
+        }
+        [Console]::Out.WriteLine(($conflict | ConvertTo-Json -Depth 4 -Compress))
+        exit 4
+    }
+    try {
+        $stream.SetLength(0)
+        $owner = [ordered]@{
+            status = "owned"
+            variant = $Variant
+            work_dir = $Directory
+            pid = $PID
+            process_start = [System.Diagnostics.Process]::GetCurrentProcess().StartTime.ToUniversalTime().ToString("o")
+            acquired = [SkullWasapi.Host]::Stamp()
+        }
+        $bytes = (New-Object System.Text.UTF8Encoding($false)).GetBytes(($owner | ConvertTo-Json -Depth 6))
+        $stream.Write($bytes, 0, $bytes.Length)
+        $stream.Flush()
+        return $stream
+    }
+    catch {
+        $stream.Dispose()
+        throw
+    }
+}
+
+function Assert-NewArtifacts {
+    param([string[]]$Paths)
+    foreach ($path in $Paths) {
+        if (Test-Path -LiteralPath $path) {
+            throw "artifact_exists: $path; retries require a new variant or run directory"
+        }
+    }
+}
+
+function Test-PlaybackFileFresh {
+    param(
+        [string]$Path,
+        [string]$Variant,
+        [string]$RunId,
+        [datetime]$RequestWriteTimeUtc,
+        [datetime]$ReadyWriteTimeUtc,
+        [string]$Stage
+    )
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        return $false
+    }
+    $item = Get-Item -LiteralPath $Path
+    if ($item.LastWriteTimeUtc -lt $RequestWriteTimeUtc -or $item.LastWriteTimeUtc -lt $ReadyWriteTimeUtc) {
+        return $false
+    }
+    $document = Read-JsonFile $Path
+    $actualVariant = Get-Field $document @("variant", "name")
+    if ([string]$actualVariant -ne $Variant) {
+        throw "playback_variant_mismatch for ${Stage}: expected $Variant, actual $actualVariant"
+    }
+    if ($RunId) {
+        $actualRunId = Get-Field $document @("run_id")
+        if (-not $actualRunId -or [string]$actualRunId -ne $RunId) {
+            throw "playback_run_id_mismatch for ${Stage}: expected $RunId, actual $actualRunId"
+        }
+    }
+    if ($Stage -eq "done") {
+        $playbackError = Get-Field $document @("error")
+        if ($playbackError) {
+            throw "WSL playback failed: $playbackError"
+        }
+        $completed = Get-Field $document @("completed")
+        if ($null -ne $completed -and -not [bool]$completed) {
+            throw "WSL playback reported completed=false"
+        }
+    }
+    return $true
+}
+
+function Write-GuardSelfTestWav {
+    param([string]$Path)
+    $stream = [System.IO.File]::Open($Path, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+    $writer = New-Object System.IO.BinaryWriter($stream)
+    try {
+        $writer.Write([System.Text.Encoding]::ASCII.GetBytes("RIFF"))
+        $writer.Write([uint32]38)
+        $writer.Write([System.Text.Encoding]::ASCII.GetBytes("WAVE"))
+        $writer.Write([System.Text.Encoding]::ASCII.GetBytes("fmt "))
+        $writer.Write([uint32]16)
+        $writer.Write([uint16]1)
+        $writer.Write([uint16]1)
+        $writer.Write([uint32]8000)
+        $writer.Write([uint32]16000)
+        $writer.Write([uint16]2)
+        $writer.Write([uint16]16)
+        $writer.Write([System.Text.Encoding]::ASCII.GetBytes("data"))
+        $writer.Write([uint32]2)
+        $writer.Write([uint16]0)
+    }
+    finally {
+        $writer.Dispose()
+    }
 }
 
 function Get-WavHashes {
@@ -1032,8 +1195,11 @@ function Write-Failure {
         $failure.hresult = "0x{0:X8}" -f $unsignedHResult
         $failure.hresult_signed = $wasapi.WasapiHResult
     }
-    Write-JsonAtomic -Path (Join-Path $Directory "failed_$Name.json") -Data $failure
-    Write-JsonAtomic -Path (Join-Path $Directory "failed.json") -Data $failure
+    foreach ($path in @((Join-Path $Directory "failed_$Name.json"), (Join-Path $Directory "failed.json"))) {
+        if (-not (Test-Path -LiteralPath $path)) {
+            Write-JsonAtomic -Path $path -Data $failure
+        }
+    }
 }
 
 function Invoke-Analysis {
@@ -1052,10 +1218,75 @@ if ($Help -or $Mode -eq "Help") {
 
 New-Item -ItemType Directory -Path $WorkDir -Force | Out-Null
 $WorkDir = (Resolve-Path -LiteralPath $WorkDir).Path
+$completedResultPath = Get-CompletedResultPath -Mode $Mode -Variant $Variant -Directory $WorkDir
+if ($completedResultPath -and (Test-CompletedResult -Path $completedResultPath -Variant $Variant)) {
+    Get-Content -LiteralPath $completedResultPath -Raw
+    exit 0
+}
 $session = $null
+$captureLock = $null
 $requestedRenderBufferHns = [uint32]1000000
 $requestedCaptureBufferHns = [uint32]2000000
 try {
+    if ($Mode -in @("Direct", "Capture", "GuardSelfTest")) {
+        if ($Mode -eq "Direct" -and $Variant -notin @("direct_smoke", "direct")) {
+            throw "Direct mode requires direct_smoke or direct variant"
+        }
+        if ($Mode -eq "Capture" -and $Variant -notin @("wsl_smoke", "wsl_none", "wsl_50ms")) {
+            throw "Capture mode requires wsl_smoke, wsl_none or wsl_50ms"
+        }
+        $captureLock = Enter-CaptureLock -Directory $WorkDir -Variant $Variant
+    }
+
+    if ($Mode -eq "GuardSelfTest") {
+        $capturePath = Join-Path $WorkDir "${Variant}_capture.wav"
+        $runPath = Join-Path $WorkDir "${Variant}_run.json"
+        $readySignal = Join-Path $WorkDir "guard_selftest_ready.json"
+        Assert-NewArtifacts -Paths @($capturePath, $runPath, $readySignal, $completedResultPath)
+        Write-GuardSelfTestWav -Path $capturePath
+        $run = [ordered]@{ status = "capturing"; variant = $Variant; capture_wav = $capturePath; owner_pid = $PID }
+        Write-JsonAtomic -Path $runPath -Data $run
+        Write-JsonAtomic -Path $readySignal -Data ([ordered]@{ status = "ready"; variant = $Variant; owner_pid = $PID; run_json = $runPath; capture_wav = $capturePath })
+        Start-Sleep -Milliseconds ([Math]::Max(1, [int]($DurationSec * 1000)))
+        $result = [ordered]@{
+            status = "done"
+            variant = $Variant
+            source_sha256 = "guard-selftest"
+            capture_start = @{ capture_wav = $capturePath }
+            capture_stop = @{ capture_wav = $capturePath; capture_frames = 1; capture_packets = 1; capture_duration_s = 0.000125; capture_discontinuities = 0; capture_timestamp_errors = 0 }
+            marker_analysis = @{ count = 1; expected_count = 1; missing_count = 0; duplicate_count = 0 }
+            analysis_origin = "GuardSelfTest without audio hardware"
+            windows_mix_only = $true
+            audibility_or_bluetooth_link_claimed = $false
+        }
+        Write-JsonAtomic -Path $completedResultPath -Data $result
+        $result | ConvertTo-Json -Depth 8
+        exit 0
+    }
+
+    if ($Mode -eq "Direct") {
+        $doneName = if ($Variant -eq "direct") { "host_direct_done.json" } else { "direct_smoke_done.json" }
+        Assert-NewArtifacts -Paths @(
+            (Join-Path $WorkDir "${Variant}_capture.wav"),
+            (Join-Path $WorkDir "${Variant}_capture_timestamps.csv"),
+            (Join-Path $WorkDir "${Variant}_telemetry.csv"),
+            (Join-Path $WorkDir "${Variant}_feed.csv"),
+            (Join-Path $WorkDir "${Variant}_send_markers.csv"),
+            (Join-Path $WorkDir "${Variant}_run.json"),
+            $completedResultPath,
+            (Join-Path $WorkDir "failed_$Variant.json")
+        )
+    }
+
+    if ($Mode -eq "Capture") {
+        $capturePath = Join-Path $WorkDir "${Variant}_capture.wav"
+        $timestampsPath = Join-Path $WorkDir "${Variant}_capture_timestamps.csv"
+        $telemetryPath = Join-Path $WorkDir "${Variant}_telemetry.jsonl"
+        $hostReadyPath = Join-Path $WorkDir "host_ready_$Variant.json"
+        $runPath = Join-Path $WorkDir "${Variant}_run.json"
+        Assert-NewArtifacts -Paths @($capturePath, $timestampsPath, $telemetryPath, $hostReadyPath, $runPath, $completedResultPath, (Join-Path $WorkDir "failed_$Variant.json"))
+    }
+
     if ($Mode -eq "Probe") {
         $session = [SkullWasapi.Host]::new($requestedRenderBufferHns, $requestedCaptureBufferHns)
         $probe = [ordered]@{
@@ -1102,8 +1333,10 @@ try {
             throw "Capture mode requires wsl_smoke, wsl_none or wsl_50ms"
         }
         $requestPath = Join-Path $WorkDir "request_$Variant.json"
-        Wait-File -Path $requestPath -TimeoutSec $RequestTimeoutSec -Description "request_$Variant.json" | Out-Null
+        $requestItem = Wait-File -Path $requestPath -TimeoutSec $RequestTimeoutSec -Description "request_$Variant.json"
+        $requestWriteTimeUtc = $requestItem.LastWriteTimeUtc
         $request = Read-JsonFile $requestPath
+        $requestRunId = Get-Field $request @("run_id")
         $requestVariant = Get-Field $request @("variant", "name")
         if ([string]$requestVariant -ne $Variant) {
             throw "Request variant mismatch: expected $Variant, actual $requestVariant"
@@ -1125,7 +1358,8 @@ try {
             configuration = $configuration
             observer = "independent Windows shared-mode loopback of the host mix; no control of WSL, PulseAudio or msrdc buffers"
         }
-        Write-JsonAtomic -Path (Join-Path $WorkDir "host_ready_$Variant.json") -Data $hostReady
+        Write-JsonAtomic -Path $hostReadyPath -Data $hostReady
+        $readyWriteTimeUtc = (Get-Item -LiteralPath $hostReadyPath).LastWriteTimeUtc
 
         $telemetryPath = Join-Path $WorkDir "${Variant}_telemetry.jsonl"
         $playStartPath = Join-Path $WorkDir "playback_start_$Variant.json"
@@ -1135,10 +1369,10 @@ try {
         $observed = [ordered]@{}
         foreach ($stage in @("start", "done")) {
             $target = if ($stage -eq "start") { $playStartPath } else { $playDonePath }
-            while (-not (Test-Path -LiteralPath $target)) {
+            while (-not (Test-PlaybackFileFresh -Path $target -Variant $Variant -RunId $requestRunId -RequestWriteTimeUtc $requestWriteTimeUtc -ReadyWriteTimeUtc $readyWriteTimeUtc -Stage $stage)) {
                 $session.PumpCapture()
                 if ([DateTime]::UtcNow -ge $waitDeadline) {
-                    throw "Timed out waiting for $target"
+                    throw "Timed out waiting for fresh $target; stale playback files were ignored"
                 }
                 if ([DateTime]::UtcNow -ge $nextTelemetry) {
                     $snapshot = $session.Snapshot() | ConvertTo-Json -Depth 8 -Compress
@@ -1191,5 +1425,8 @@ catch {
 finally {
     if ($null -ne $session) {
         $session.Dispose()
+    }
+    if ($null -ne $captureLock) {
+        $captureLock.Dispose()
     }
 }
