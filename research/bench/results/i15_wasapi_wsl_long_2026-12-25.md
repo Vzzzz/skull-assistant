@@ -1,59 +1,47 @@
-# T-066: WSL host-captured smoke и остановка перед длинными сериями
+# T-066: guarded WSL smoke и две длинные серии с host loopback
 
-BASE: `68c502c6ffd5e40c38dd550581924a3766bead0b`. Общий каталог: `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225`.
+BASE: `688afa4bc54fe349ac8bc538d04ae2ea280c831d`. Общий каталог r2: `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225-r2`. Прежняя остановленная попытка сохранена в коммите `688afa4` и старом каталоге; здесь использован новый каталог без старых handshake-файлов.
 
-**Итог: последовательность остановлена, длинные `wsl_none` и `wsl_50ms` не выполнялись.** Первый host-captured smoke прошёл, но второй capture-агент, запущенный на тот же уже обработанный request, увидел готовые start/done, записал ноль кадров и перезаписал success-артефакты своим failed-результатом. Это вызвало остановку `run_series` на ожидании `host_ready_wsl_none.json`.
+**Итог: `wsl_smoke`, `wsl_none` и `wsl_50ms` завершены успешно.** `validation.complete=true`, ошибок и duplicate/stale-конфликтов нет. Физическая слышимость не проверялась.
 
-## Источник и принятый direct
+## Источник и direct evidence
 
-- PCM: `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/source.wav`, SHA256 `a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b`, 22050 Гц mono s16, 619.202177 с. Файл скопирован из прежнего источника; синтез и brain не вызывались.
-- Direct evidence скопировано из `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/host_direct_done.json` и **не повторялось**: 600.35 с, маркеры 24, missing=0, duplicates=0, median send→loopback=0.271867 с.
+- PCM: `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225-r2/source.wav`, SHA256 `a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b`, 22050 Гц mono s16, 619.202177 с. Использована копия существующего WAV; синтез и brain не вызывались.
+- Во всех вариантах одинаковый PCM и chunks по 4410 samples = 200 мс.
+- Direct не повторялся. Скопированное accepted evidence: 600.35 с, маркеры 24, missing=0, duplicates=0, median send→loopback=0.271867 с.
 
-## Хронология и два разных capture-результата
+## Результаты по вариантам
 
-| UTC | Событие |
-|---|---|
-| 2026-12-25T14:16:44.584743+00:00 | WSL request smoke, run_id `wsl_smoke-6c04741a47e5` |
-| 2026-12-25T14:16:44.6080380Z | Первый host agent начал loopback до playback |
-| 2026-12-25T14:16:44.705259+00:00 | WSL playback_start |
-| 2026-12-25T14:16:55.860429+00:00 | WSL playback_done: completed=True, error=None, chunks=51 |
-| 2026-12-25T14:16:57.8996264Z | Первый capture остановлен: 598560 frames, 12.47 с |
-| 2026-12-25T14:16:59.281762+00:00 | После `status=done` WSL создал request `wsl_none` |
-| 2026-12-25T14:17:02.2532511Z | Второй capture-агент начал новый WAV на старом smoke request |
-| 2026-12-25T14:17:02.2746448Z / 2026-12-25T14:17:02.2766835Z | Второй агент сразу увидел уже существующие start/done |
-| 2026-12-25T14:17:04.2853706Z | Второй capture: 0 frames, 0 packets |
-| 2026-12-25T14:17:05.5400307Z | `Offline marker analysis failed with exit code 3`; shared failed.json остановил серию |
+| Вариант | blocksize | Запрошено, с | Playback wall, с | Chunks | Capture, с | Frames | Маркеры | missing / duplicates | pactl timeout / q overrun / q underrun |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---|
+| wsl_smoke | None | 10 | 11.044966 | 51 | 13.31 | 638880 | 1 | 0 / 0 | 0 / 0 / 0 |
+| wsl_none | None | 600 | 601.027123 | 3001 | 602.47 | 28918560 | 24 | 0 / 0 | 0 / 0 / 0 |
+| wsl_50ms | 1102 | 600 | 600.186510 | 3001 | 600.62 | 28829760 | 24 | 0 / 0 | 0 / 0 / 0 |
 
-### Первый smoke: принятый host mix
+| Вариант | play() median, с | play() max, с | player.latency median, с | player.latency max, с | RDP latency median, мкс | Metrics samples |
+|---|---:|---:|---:|---:|---:|---:|
+| wsl_smoke | 0.000150 | 1.000984 | 1.115746 | 1.522814 | 481785.0 | 3 |
+| wsl_none | 0.000103 | 1.008986 | 1.142032 | 2.010489 | 350148.5 | 120 |
+| wsl_50ms | 0.197470 | 0.223392 | 0.320057 | 0.350047 | 287589.0 | 120 |
 
-- Playback: 10.0 с запрошено, wall=11.051018 с, blocksize=None, 51 chunk по 200 мс, `completed=True`, `error=None`.
-- Capture: 598560 frames, 12.47 с, 1247 packets, discontinuities=1, timestamp errors=0.
-- Маркеры: count=1, missing=0, duplicates=0; onset=1.02 с.
-- PulseAudio/RDP: три metrics samples, `pactl_timed_out=False`, q overrun=0, q underrun=0.
-- Полный analysis восстановлен из `runs.wsl_smoke.capture_result` в `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/capture_ok_wsl_smoke_initial_recovered.json`. Первичный WAV был перезаписан вторым агентом и не сохранился.
+Для обеих длинных серий capture timestamp errors=0 и записана одна discontinuity. `None`: drift=-0.002086168 с (-3.515606 ppm), capture-clock residual RMS=0.009243478 с. `50 ms`: drift=-0.002086168 с (-3.515606 ppm), residual RMS=0.006608445 с.
 
-### Второй smoke capture: причина остановки
+По host mix оба варианта дали 24/24 маркера без пропусков и дублей. Преимущества 50 мс над `None` по целостности маркеров нет; основания менять продовый blocksize отсутствуют. WSL send-marker events отсутствуют, поэтому send→loopback latency distribution для WSL не вычислялась. `player.latency` и `play()` — программные метрики, не акустическое доказательство.
 
-- Invocation: `powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:/Users/valer/git/skull-assistant/research/bench/wasapi_loopback.ps1 -Mode Capture -Variant wsl_smoke -WorkDir C:/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225 -ReadyTimeoutSec 30 -RequestTimeoutSec 30 -PlaybackTimeoutSec 180`.
-- Он начал захват после завершения playback, поэтому start/done наблюдались практически одновременно; capture frames=0, markers=0.
-- Точная ошибка: `Offline marker analysis failed with exit code 3; see C:\Users\valer\AppData\Local\Temp\skull-wasapi-long-20261225\capture_ok_wsl_smoke.json and failed_wsl_smoke.json`.
-- Текущие `host_ready_wsl_smoke.json`, `capture_ok_wsl_smoke.json`, `wsl_smoke_run.json` и 58-байтовый `wsl_smoke_capture.wav` относятся именно к этому второму захвату. Они сохранены как failure evidence.
+## Guard outcomes
 
-## Длинные варианты
+- `atomic_json(replace=False)` использует complete temp JSON + `os.link`: duplicate start/done не перезаписываются; двухwriter race даёт один успешный writer и один `FileExistsError`.
+- Перед playback проверяются start/done против текущих request/ready mtime и run_id; done повторно проверяется против текущего start. Foreign, stale и duplicate артефакты останавливают серию до `play()`.
+- Host ready без `run_id` принимается через `response_matches`; variant, source SHA256, status и `not_before` сохранены.
+- `host_capture_ok(status=done)` требует markers>0 и missing=duplicates=0; все три capture прошли проверку.
+- Focused: **22 passed in 0.27s**, включая duplicate start/done (2), racing writer (1), stale ready (1), stale start/done (2). Full: **633 passed in 1.88s**. Отдельный `/mnt/c` self-test подтвердил atomic no-replace и сохранение исходного JSON.
+- В реальном r2 `failed.json` отсутствует, duplicate/stale conflicts=0. Request/ready/start/done/capture_ok присутствуют для всех вариантов.
+- Host ownership был последовательным: один snapshot-агент за раз, каждый завершился rc=0 до запуска следующего. `capture_<variant>.lock` и owner JSON сохранены.
 
-| Вариант | Статус | Доказательства |
-|---|---|---|
-| `wsl_none` | **not_run** | request с run_id `wsl_none-60b70b53b5d5` создан автоматически после первого smoke; ready/start/done/capture отсутствуют, playback не начинался |
-| `wsl_50ms` | **not_run** | request не создан, playback и capture не начинались |
+## Сервисы и ограничения
 
-Новых 600-с прогонов не было. Физическая слышимость и состояние физического Bluetooth link не проверялись; первый smoke наблюдает только Windows mix.
+Исходно `skull-capture` и `skull-tts` были `active/running`; остановлены только они. Оба `start` в `finally` вернули 0, финальное состояние снова `active/running`. Полный restart, продовые файлы, режим, maintenance-флаг, endpoint, pairing и mute не менялись.
 
-## Проверки и сервисы
+Это одна output-only серия на вариант при остановленных capture/tts. Повторные серии, reverse order, активный `skull-capture`, акустический выход и физический Bluetooth link остаются отдельными вопросами. Host loopback наблюдает только Windows mix.
 
-- Focused: **16 passed in 0.18s**.
-- Full offline: **627 passed in 1.72s**.
-- `py_compile` и `git diff --check`: rc=0.
-- `skull-capture` и `skull-tts` исходно были `active/running`, остановлены только они; оба start вернули 0 в `finally`. Финальное состояние: оба `active/running`.
-- Перед серией `host_capture_ok` приведён к реальному контракту анализатора: `status=done` принимается только при count>0 и missing=duplicates=0; добавлен regression-тест.
-
-Полные per-chunk timestamps, `player.latency` и PulseAudio/RDP metrics: `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/wsl_playback_full.json` и `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/wsl_playback_full.csv`. Компактная сводка: `research/bench/results/i15_wasapi_wsl_long_2026-12-25.json` и `research/bench/results/i15_wasapi_wsl_long_2026-12-25.csv`.
+Полные per-chunk timestamps, play() durations, `player.latency` и PulseAudio/RDP samples: `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225-r2/wsl_playback_full.json` и `/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225-r2/wsl_playback_full.csv`. Полные host analyses: `capture_ok_<variant>.json` в том же каталоге. Компактные git-результаты: `research/bench/results/i15_wasapi_wsl_long_2026-12-25.json` и `research/bench/results/i15_wasapi_wsl_long_2026-12-25.csv`.

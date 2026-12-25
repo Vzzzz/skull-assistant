@@ -46,7 +46,7 @@ def timestamp_pair(clock=time.monotonic):
 def atomic_json(path, data, replace=True):
     path = Path(path)
     if path.exists() and not replace:
-        raise FileExistsError(path)
+        raise FileExistsError(f"refusing to overwrite existing JSON artifact: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f".{path.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
     try:
@@ -55,7 +55,13 @@ def atomic_json(path, data, replace=True):
             f.write("\n")
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tmp, path)
+        if replace:
+            os.replace(tmp, path)
+        else:
+            try:
+                os.link(tmp, path)
+            except FileExistsError:
+                raise FileExistsError(f"refusing to overwrite existing JSON artifact: {path}") from None
     finally:
         if tmp.exists():
             tmp.unlink()
@@ -131,6 +137,25 @@ def response_matches(data, variant, run_id, source_sha256, required_status=None)
     if data.get("source_sha256") is not None and data.get("source_sha256") != source_sha256:
         return False
     return required_status is None or data.get("status") == required_status
+
+
+def guard_playback_artifacts(workdir, variant, run_id, not_before, stages=("start", "done")):
+    for stage in stages:
+        path = Path(workdir) / f"playback_{stage}_{variant}.json"
+        try:
+            modified = path.stat().st_mtime
+        except FileNotFoundError:
+            continue
+        if modified < not_before:
+            raise RuntimeError(
+                f"stale playback artifact rejected: {path}; mtime {modified} precedes {not_before}")
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            data = {}
+        if data.get("run_id") != run_id:
+            raise RuntimeError(f"foreign playback artifact rejected: {path}; current run_id is {run_id}")
+        raise FileExistsError(f"duplicate playback artifact rejected: {path}")
 
 
 def pulse_metrics(player=None, log_offset=None):
@@ -345,7 +370,7 @@ def prepare_services(args):
         if any(state["ActiveState"] != "inactive" for state in data["current"].values()):
             raise RuntimeError("capture/tts are not both inactive")
         data["current_environment"] = mode_mute()
-        atomic_json(args.workdir / "services_ready.json", data)
+        atomic_json(args.workdir / "services_ready.json", data, replace=False)
     except Exception as exc:
         data["error"] = f"{type(exc).__name__}: {exc}"
         if initial:
@@ -366,7 +391,7 @@ def restore_services(workdir, initial=None):
             operations.append({"operation": "start", "unit": unit, "returncode": proc.returncode, "stderr": proc.stderr})
     final = {unit: unit_state(unit) for unit in initial}
     result = {"restored_utc": utc_now(), "operations": operations, "final": final, "environment": mode_mute()}
-    atomic_json(Path(workdir) / "services_restored.json", result)
+    atomic_json(Path(workdir) / "services_restored.json", result, replace=False)
     if any(final[unit]["ActiveState"] != state["ActiveState"] for unit, state in initial.items()):
         raise RuntimeError(f"failed to restore unit states: {final}")
     return result
@@ -432,20 +457,24 @@ def run_series(args):
                        "source_sha256": checked["pcm_sha256"], "created": timestamp_pair()}
             request_wall = time.time()
             atomic_json(args.workdir / f"request_{variant}.json", request, replace=False)
-            wait_json(args.workdir / f"host_ready_{variant}.json", args.handshake_timeout,
+            ready_path = args.workdir / f"host_ready_{variant}.json"
+            wait_json(ready_path, args.handshake_timeout,
                       lambda item, rid=run_id, name=variant: response_matches(
                           item, name, rid, checked["pcm_sha256"], required_status="ready"), failure_path=failure_path,
                       not_before=request_wall)
+            guard_playback_artifacts(args.workdir, variant, run_id,
+                                     max(request_wall, ready_path.stat().st_mtime))
             start = timestamp_pair()
-            atomic_json(args.workdir / f"playback_start_{variant}.json",
-                        {"variant": variant, "run_id": run_id, "started": start})
+            start_path = args.workdir / f"playback_start_{variant}.json"
+            atomic_json(start_path, {"variant": variant, "run_id": run_id, "started": start}, replace=False)
             run = play_source(pcm, seconds, blocksize, workdir=args.workdir, variant=variant)
             run.update({"run_id": run_id, "start": start, "pcm_sha256": checked["pcm_sha256"]})
             data["runs"][variant] = run
+            guard_playback_artifacts(args.workdir, variant, run_id, start_path.stat().st_mtime, stages=("done",))
             atomic_json(args.workdir / f"playback_done_{variant}.json", {
                 "variant": variant, "run_id": run_id, "finished": timestamp_pair(),
                 "completed": run["completed"], "error": run["error"], "chunks": len(run["chunks"]),
-            })
+            }, replace=False)
             if run["error"] or not run["completed"]:
                 raise RuntimeError(f"playback {variant} failed: completed={run['completed']} error={run['error']}")
             capture = wait_json(args.workdir / f"capture_ok_{variant}.json", args.handshake_timeout,

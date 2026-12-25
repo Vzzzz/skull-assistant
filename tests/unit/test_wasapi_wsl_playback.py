@@ -1,5 +1,7 @@
 import json
+import os
 import sys
+import threading
 import wave
 from pathlib import Path
 from types import SimpleNamespace
@@ -193,6 +195,8 @@ def test_run_series_host_ready_without_run_id_reaches_playback(monkeypatch, tmp_
         status = "ready" if name.startswith("host_ready_") else "ok"
         data = {"status": status, "variant": matching[0], "source_sha256": source_info["pcm_sha256"]}
         assert predicate(data)
+        if status == "ready":
+            harness.atomic_json(Path(path), data)
         return data
 
     def fake_play(pcm, seconds, blocksize, **kwargs):
@@ -223,3 +227,101 @@ def test_capture_done_requires_valid_marker_analysis():
     assert not harness.host_capture_ok({**valid, "marker_analysis": {**valid["marker_analysis"], "count": 0}})
     assert not harness.host_capture_ok({**valid, "marker_analysis": {**valid["marker_analysis"], "missing_count": 1}})
     assert not harness.host_capture_ok({**valid, "marker_analysis": {**valid["marker_analysis"], "duplicate_count": 1}})
+
+
+
+def _series_args(tmp_path):
+    source_path = tmp_path / "source.wav"
+    harness.write_wav_atomic(source_path, np.zeros(harness.FEED_CHUNK, dtype=np.int16))
+    source_info = harness.read_wav(source_path)[1]
+    harness.atomic_json(tmp_path / "source_ready.json", {
+        "path": str(source_path), "pcm_sha256": source_info["pcm_sha256"],
+    })
+    args = SimpleNamespace(
+        workdir=tmp_path, output=tmp_path / "result.json", base="base",
+        host_timeout=0.02, handshake_timeout=0.02,
+    )
+    return args, source_info
+
+
+@pytest.mark.parametrize("stage", ("start", "done"))
+def test_duplicate_playback_artifact_cannot_be_overwritten(tmp_path, stage):
+    path = tmp_path / f"playback_{stage}_wsl_smoke.json"
+    original = {"variant": "wsl_smoke", "run_id": "original"}
+    harness.atomic_json(path, original, replace=False)
+    with pytest.raises(FileExistsError, match="refusing to overwrite"):
+        harness.atomic_json(path, {"run_id": "duplicate"}, replace=False)
+    assert json.loads(path.read_text(encoding="utf-8")) == original
+
+
+def test_atomic_json_no_replace_allows_only_one_racing_writer(tmp_path):
+    path = tmp_path / "playback_start_wsl_smoke.json"
+    barrier = threading.Barrier(2)
+    outcomes = []
+
+    def write(value):
+        barrier.wait()
+        try:
+            harness.atomic_json(path, {"value": value}, replace=False)
+        except FileExistsError:
+            outcomes.append("duplicate")
+        else:
+            outcomes.append("written")
+
+    threads = [threading.Thread(target=write, args=(value,)) for value in ("first", "second")]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=5)
+    assert all(not thread.is_alive() for thread in threads)
+    assert sorted(outcomes) == ["duplicate", "written"]
+    assert json.loads(path.read_text(encoding="utf-8")) in ({"value": "first"}, {"value": "second"})
+
+
+def test_stale_host_ready_does_not_start_playback(monkeypatch, tmp_path):
+    args, source_info = _series_args(tmp_path)
+    harness.atomic_json(tmp_path / "host_direct_done.json", {})
+    ready_path = tmp_path / "host_ready_wsl_smoke.json"
+    harness.atomic_json(ready_path, {
+        "status": "ready", "variant": "wsl_smoke", "source_sha256": source_info["pcm_sha256"],
+    })
+    stale = ready_path.stat().st_mtime - 100
+    os.utime(ready_path, (stale, stale))
+    play = Mock()
+    monkeypatch.setattr(harness, "play_source", play)
+    monkeypatch.setattr(harness, "restore_services", lambda workdir: {"final": "restored"})
+
+    with pytest.raises(TimeoutError):
+        harness.run_series(args)
+    play.assert_not_called()
+    assert not (tmp_path / "playback_start_wsl_smoke.json").exists()
+
+
+@pytest.mark.parametrize("stage", ("start", "done"))
+def test_stale_playback_artifact_does_not_start_playback(monkeypatch, tmp_path, stage):
+    args, source_info = _series_args(tmp_path)
+    harness.atomic_json(tmp_path / "host_direct_done.json", {})
+    ready_path = tmp_path / "host_ready_wsl_smoke.json"
+    ready = {"status": "ready", "variant": "wsl_smoke", "source_sha256": source_info["pcm_sha256"]}
+    harness.atomic_json(ready_path, ready)
+    stale_path = tmp_path / f"playback_{stage}_wsl_smoke.json"
+    original = {"variant": "wsl_smoke", "run_id": "old-run"}
+    harness.atomic_json(stale_path, original)
+    stale = stale_path.stat().st_mtime - 100
+    os.utime(stale_path, (stale, stale))
+    play = Mock()
+
+    def fake_wait(path, timeout_s, predicate=lambda data: True, **kwargs):
+        if Path(path).name == "host_direct_done.json":
+            return {}
+        assert Path(path) == ready_path
+        assert predicate(ready)
+        return ready
+
+    monkeypatch.setattr(harness, "wait_json", fake_wait)
+    monkeypatch.setattr(harness, "play_source", play)
+    monkeypatch.setattr(harness, "restore_services", lambda workdir: {"final": "restored"})
+    with pytest.raises(RuntimeError, match="stale playback artifact"):
+        harness.run_series(args)
+    play.assert_not_called()
+    assert json.loads(stale_path.read_text(encoding="utf-8")) == original
