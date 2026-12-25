@@ -168,3 +168,48 @@ def test_wait_json_rejects_file_older_than_request(tmp_path):
 
     with pytest.raises(TimeoutError):
         harness.wait_json(path, 0.2, clock=lambda: clock[0], sleep=sleep, not_before=stale_before)
+
+
+def test_run_series_host_ready_without_run_id_reaches_playback(monkeypatch, tmp_path):
+    source_path = tmp_path / "source.wav"
+    harness.write_wav_atomic(source_path, np.zeros(harness.FEED_CHUNK, dtype=np.int16))
+    source_info = harness.read_wav(source_path)[1]
+    harness.atomic_json(tmp_path / "source_ready.json", {
+        "path": str(source_path), "pcm_sha256": source_info["pcm_sha256"],
+    })
+    args = SimpleNamespace(
+        workdir=tmp_path, output=tmp_path / "result.json", base="base",
+        host_timeout=0.1, handshake_timeout=0.1,
+    )
+    played = []
+
+    def fake_wait(path, timeout_s, predicate=lambda data: True, **kwargs):
+        name = Path(path).name
+        if name == "host_direct_done.json":
+            return {"status": "done"}
+        matching = [variant for variant, _, _ in harness.VARIANTS
+                    if name in (f"host_ready_{variant}.json", f"capture_ok_{variant}.json")]
+        assert len(matching) == 1
+        status = "ready" if name.startswith("host_ready_") else "ok"
+        data = {"status": status, "variant": matching[0], "source_sha256": source_info["pcm_sha256"]}
+        assert predicate(data)
+        return data
+
+    def fake_play(pcm, seconds, blocksize, **kwargs):
+        variant = kwargs["variant"]
+        played.append(variant)
+        return {
+            "variant": variant, "seconds": seconds, "blocksize": blocksize,
+            "chunks": [], "metrics": [], "error": None, "completed": True, "wall_s": 0.0,
+        }
+
+    monkeypatch.setattr(harness, "wait_json", fake_wait)
+    monkeypatch.setattr(harness, "play_source", fake_play)
+    monkeypatch.setattr(harness, "restore_services", lambda workdir: {"final": "restored"})
+    harness.run_series(args)
+
+    assert played == [name for name, _, _ in harness.VARIANTS]
+    for variant in played:
+        start = json.loads((tmp_path / f"playback_start_{variant}.json").read_text(encoding="utf-8"))
+        assert start["variant"] == variant
+    assert json.loads(args.output.read_text(encoding="utf-8"))["validation"]["complete"] is True

@@ -1,0 +1,935 @@
+{
+  "task": "T-066-wasapi-wsl-debug",
+  "created_utc": "2026-12-25T14:03:29.765307+00:00",
+  "branch": "feat/T-066-wasapi-wsl",
+  "base": "875ad35e024c8af5f2cbd2e13339f3a64470521a",
+  "wip_commit": "e4bce4d",
+  "scope": {
+    "purpose": "diagnose saved WSL smoke failure and bounded short smoke gate",
+    "new_600_second_run_performed": false,
+    "maximum_requested_playback_seconds_per_probe": 2.0,
+    "production_or_manifest_changes": false,
+    "native_windows_baseline": "pre-existing host_direct_done.json inspected; not rerun"
+  },
+  "source": {
+    "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/source.wav",
+    "samples": 13653408,
+    "duration_s": 619.2021768707483,
+    "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+    "rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "tiny_probe_source": {
+      "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/debug_20261225T135402Z/existing_source_first_1s.wav",
+      "samples": 22050,
+      "duration_s": 1.0,
+      "pcm_sha256": "1149858b652c52aa0a21f596c347b71f38f86ecedd8fb3694d40e2680a6a1a96",
+      "rate": 22050,
+      "channels": 1,
+      "sample_width": 2,
+      "selection": "first 22050 samples of existing source.wav; no synthesis"
+    }
+  },
+  "confirmed_failure": {
+    "classification": "research_harness_handshake_defect",
+    "stage": "run_series waiting for host_ready_wsl_smoke.json before playback_start; SoundCard was not entered",
+    "request_utc": "2026-12-25T13:31:27.546525+00:00",
+    "host_ready_utc": "2026-12-25T13:32:05.2199192Z",
+    "failed_utc": "2026-12-25T13:34:12.852605+00:00",
+    "host_ready_run_id_present": false,
+    "playback_start_exists": false,
+    "playback_done_exists": false,
+    "legacy_predicate": "item.get('run_id') == rid",
+    "legacy_predicate_result": false,
+    "script_mtime_utc": "2026-12-25T13:38:37.772272+00:00",
+    "hardening_postdates_failed_run": true,
+    "request_mtime_utc": "2026-12-25T13:31:27.552459+00:00",
+    "host_ready_mtime_utc": "2026-12-25T13:32:05.240736+00:00",
+    "current_response_matches_result": true,
+    "current_wait_json_accepted_saved_ready": true,
+    "existing_failure_record": {
+      "source": "wsl",
+      "variant": "wsl_smoke",
+      "timestamp": {
+        "utc": "2026-12-25T13:34:12.852605+00:00",
+        "monotonic": 21073.706848692
+      },
+      "error": "SoundCard smoke exceeded 10 s without playback_done; host capture contains only WAV header; cancelling hung harness"
+    },
+    "later_shared_host_failure": {
+      "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/failed.json",
+      "mtime_utc": "2026-12-25T13:56:46.452227+00:00",
+      "record": {
+        "status": "failed",
+        "variant": "wsl_smoke",
+        "timestamp": {
+          "qpc": 3378002643673,
+          "utc": "2026-12-25T13:52:05.2692671Z",
+          "utc_ticks": 639338035252692671
+        },
+        "message": "Timed out waiting for C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\playback_start_wsl_smoke.json",
+        "error_type": "System.Management.Automation.RuntimeException",
+        "operation": "wait playback_start_wsl_smoke.json; timeout 1200 s",
+        "playback_start_present": false,
+        "playback_done_present": false,
+        "capture_stop": {
+          "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi\\wsl_smoke_capture.wav",
+          "capture_frames": 48357600,
+          "capture_packets": 100745,
+          "capture_duration_s": 1007.45,
+          "capture_discontinuities": 1,
+          "capture_silent_packets": 33,
+          "capture_timestamp_errors": 0
+        },
+        "offline_marker_analysis": {
+          "detected_markers": 0,
+          "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b"
+        },
+        "observer": "Native Windows shared-mode loopback only; no control of WSL, PulseAudio or msrdc buffers"
+      },
+      "note": "The host replaced shared failed.json after the original watchdog record; original failure is preserved in i15_wasapi_wsl_2026-12-25.json."
+    }
+  },
+  "harness_fix": {
+    "preserved_in_wip_commit": "e4bce4d",
+    "file": "research/bench/wasapi_wsl_playback.py",
+    "behavior": [
+      "host ready accepts an absent run_id while checking variant, source SHA256 and ready status",
+      "present but mismatched run_id remains rejected",
+      "host ready and capture responses must have mtime at or after the request"
+    ],
+    "regression_tests": [
+      "test_host_response_allows_missing_run_id_but_checks_variant_and_hash",
+      "test_wait_json_rejects_file_older_than_request",
+      "test_run_series_host_ready_without_run_id_reaches_playback"
+    ]
+  },
+  "diagnostics": {
+    "raw_results": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/debug_20261225T135402Z/diagnostics.json",
+    "default_speaker_and_player_creation": [
+      {
+        "name": "create_none",
+        "blocksize": null,
+        "speaker": "<Speaker RDP Sink (2 channels)>",
+        "returncode": 0,
+        "timed_out": false,
+        "timeout_s": 12,
+        "wall_s": 0.501976735999051,
+        "stages": [
+          {
+            "stage": "probe_start",
+            "offset_s": 0.0
+          },
+          {
+            "stage": "before_import_soundcard",
+            "offset_s": 6.243899770197459e-05
+          },
+          {
+            "stage": "before_default_speaker",
+            "offset_s": 0.15788663999774144
+          },
+          {
+            "stage": "after_default_speaker:<Speaker RDP Sink (2 channels)>",
+            "offset_s": 0.16812166199815692
+          },
+          {
+            "stage": "after_player_create",
+            "offset_s": 0.16818647499894723
+          },
+          {
+            "stage": "after_player_enter",
+            "offset_s": 0.186998835997656
+          },
+          {
+            "stage": "after_player_exit",
+            "offset_s": 0.2988801009996678
+          }
+        ]
+      },
+      {
+        "name": "create_50ms",
+        "blocksize": 1102,
+        "speaker": "<Speaker RDP Sink (2 channels)>",
+        "returncode": 0,
+        "timed_out": false,
+        "timeout_s": 12,
+        "wall_s": 0.3316073720015993,
+        "stages": [
+          {
+            "stage": "probe_start",
+            "offset_s": 0.0
+          },
+          {
+            "stage": "before_import_soundcard",
+            "offset_s": 7.1876998845255e-05
+          },
+          {
+            "stage": "before_default_speaker",
+            "offset_s": 0.1539115080013289
+          },
+          {
+            "stage": "after_default_speaker:<Speaker RDP Sink (2 channels)>",
+            "offset_s": 0.16391597400070168
+          },
+          {
+            "stage": "after_player_create",
+            "offset_s": 0.16404708299887716
+          },
+          {
+            "stage": "after_player_enter",
+            "offset_s": 0.18167278100008843
+          },
+          {
+            "stage": "after_player_exit",
+            "offset_s": 0.2935186210015672
+          }
+        ]
+      }
+    ],
+    "playback_monitor_matrix": [
+      {
+        "name": "play_none_monitor_off",
+        "blocksize": null,
+        "monitor": false,
+        "requested_s": 0.8,
+        "timeout_s": 20,
+        "timed_out": false,
+        "returncode": 0,
+        "subprocess_wall_s": 2.4518082510003296,
+        "wall_s": 2.313072987999476,
+        "completed": true,
+        "error": null,
+        "chunks": 11,
+        "play_call_s_min": 0.0001589920029800851,
+        "play_call_s_max": 0.7807819730005576,
+        "metrics_count": 0,
+        "metrics": []
+      },
+      {
+        "name": "play_50ms_monitor_off",
+        "blocksize": 1102,
+        "monitor": false,
+        "requested_s": 0.8,
+        "timeout_s": 20,
+        "timed_out": false,
+        "returncode": 0,
+        "subprocess_wall_s": 1.2437161079978978,
+        "wall_s": 1.0893621729992446,
+        "completed": true,
+        "error": null,
+        "chunks": 1,
+        "play_call_s_min": 0.9144435910020547,
+        "play_call_s_max": 0.9144435910020547,
+        "metrics_count": 0,
+        "metrics": []
+      },
+      {
+        "name": "play_none_monitor_on",
+        "blocksize": null,
+        "monitor": true,
+        "requested_s": 0.8,
+        "timeout_s": 20,
+        "timed_out": false,
+        "returncode": 0,
+        "subprocess_wall_s": 2.2570867169997655,
+        "wall_s": 2.103380468000978,
+        "completed": true,
+        "error": null,
+        "chunks": 6,
+        "play_call_s_min": 0.00016197799777728505,
+        "play_call_s_max": 0.9886517280028784,
+        "metrics_count": 1,
+        "metrics": [
+          {
+            "timestamp": "2026-12-25T13:54:08.226730+00:00",
+            "monotonic": 22269.080959447,
+            "pactl_sinks_s": 0.005833,
+            "pactl_sink_inputs_s": 0.004998,
+            "pactl_timed_out": false,
+            "rdp_latency_us": 0,
+            "rdp_configured_latency_us": 980000,
+            "sink_input_buffer_us": 400000,
+            "sink_input_sink_us": 0,
+            "player_latency_s": 0.589369,
+            "q": {
+              "overrun_count": 0,
+              "underrun_count": 0,
+              "lines": []
+            },
+            "log_offset": 23
+          }
+        ]
+      },
+      {
+        "name": "play_50ms_monitor_on",
+        "blocksize": 1102,
+        "monitor": true,
+        "requested_s": 0.8,
+        "timeout_s": 20,
+        "timed_out": false,
+        "returncode": 0,
+        "subprocess_wall_s": 1.2616303719987627,
+        "wall_s": 1.0731158779999532,
+        "completed": true,
+        "error": null,
+        "chunks": 1,
+        "play_call_s_min": 0.9266585849982221,
+        "play_call_s_max": 0.9266585849982221,
+        "metrics_count": 1,
+        "metrics": [
+          {
+            "timestamp": "2026-12-25T13:54:10.500129+00:00",
+            "monotonic": 22271.354363594,
+            "pactl_sinks_s": 0.004923,
+            "pactl_sink_inputs_s": 0.004857,
+            "pactl_timed_out": false,
+            "rdp_latency_us": 0,
+            "rdp_configured_latency_us": 12517,
+            "sink_input_buffer_us": 37460,
+            "sink_input_sink_us": 0,
+            "player_latency_s": 0.037122,
+            "q": {
+              "overrun_count": 0,
+              "underrun_count": 0,
+              "lines": []
+            },
+            "log_offset": 23
+          }
+        ]
+      }
+    ],
+    "paplay_control": {
+      "name": "paplay_same_1s_pcm",
+      "argv": [
+        "paplay",
+        "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/debug_20261225T135402Z/existing_source_first_1s.wav"
+      ],
+      "source": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/debug_20261225T135402Z/existing_source_first_1s.wav",
+      "source_sha256": "1149858b652c52aa0a21f596c347b71f38f86ecedd8fb3694d40e2680a6a1a96",
+      "timeout_s": 8,
+      "timed_out": false,
+      "returncode": 0,
+      "wall_s": 0.016381618999730563,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "final_short_smoke_gate": {
+    "raw_results": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/debug_20261225T135402Z/final_gate.json",
+    "player_factory": "unmodified wasapi_wsl_playback.play_source default SoundCard factory",
+    "monitor": true,
+    "runs": [
+      {
+        "variant": "none",
+        "blocksize": null,
+        "requested_s": 2.0,
+        "timeout_s": 20,
+        "timed_out": false,
+        "returncode": 0,
+        "subprocess_wall_s": 3.319046796998009,
+        "record": {
+          "variant": "final_none",
+          "seconds": 2.0,
+          "blocksize": null,
+          "chunks": [
+            {
+              "index": 0,
+              "source_offset": 0,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.237264+00:00",
+                "monotonic": 22452.091509807
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.238544+00:00",
+                "monotonic": 22452.092777626
+              },
+              "player_latency_s": 0.199727,
+              "elapsed_s": 0.03028847400128143
+            },
+            {
+              "index": 1,
+              "source_offset": 4410,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.245036+00:00",
+                "monotonic": 22452.099272445
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.245565+00:00",
+                "monotonic": 22452.099794717
+              },
+              "player_latency_s": 0.399661,
+              "elapsed_s": 0.03730556500158855
+            },
+            {
+              "index": 2,
+              "source_offset": 8820,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.250064+00:00",
+                "monotonic": 22452.104303283
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.250532+00:00",
+                "monotonic": 22452.104765551
+              },
+              "player_latency_s": 0.599661,
+              "elapsed_s": 0.042276399002730614
+            },
+            {
+              "index": 3,
+              "source_offset": 13230,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.254457+00:00",
+                "monotonic": 22452.108687262
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.255164+00:00",
+                "monotonic": 22452.109393484
+              },
+              "player_latency_s": 0.799661,
+              "elapsed_s": 0.046904332000849536
+            },
+            {
+              "index": 4,
+              "source_offset": 17640,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.258353+00:00",
+                "monotonic": 22452.112587993
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.258504+00:00",
+                "monotonic": 22452.112731305
+              },
+              "player_latency_s": 0.999659,
+              "elapsed_s": 0.050242152999999234
+            },
+            {
+              "index": 5,
+              "source_offset": 0,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.262319+00:00",
+                "monotonic": 22452.116553617
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.313072+00:00",
+                "monotonic": 22452.16731095
+              },
+              "player_latency_s": 0.214481,
+              "elapsed_s": 0.10482179800237645
+            },
+            {
+              "index": 6,
+              "source_offset": 4410,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.316466+00:00",
+                "monotonic": 22452.170696601
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.316574+00:00",
+                "monotonic": 22452.170798936
+              },
+              "player_latency_s": 0.41447,
+              "elapsed_s": 0.10830978400190361
+            },
+            {
+              "index": 7,
+              "source_offset": 8820,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.320074+00:00",
+                "monotonic": 22452.17431229
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.320227+00:00",
+                "monotonic": 22452.174452206
+              },
+              "player_latency_s": 0.614418,
+              "elapsed_s": 0.11196305400153506
+            },
+            {
+              "index": 8,
+              "source_offset": 13230,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.323633+00:00",
+                "monotonic": 22452.177866393
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.323738+00:00",
+                "monotonic": 22452.177963708
+              },
+              "player_latency_s": 0.814418,
+              "elapsed_s": 0.11547455600157264
+            },
+            {
+              "index": 9,
+              "source_offset": 17640,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.327269+00:00",
+                "monotonic": 22452.181506679
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:11.327462+00:00",
+                "monotonic": 22452.181687182
+              },
+              "player_latency_s": 1.014367,
+              "elapsed_s": 0.11919803000273532
+            },
+            {
+              "index": 10,
+              "source_offset": 0,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:11.330855+00:00",
+                "monotonic": 22452.185090879
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:12.299044+00:00",
+                "monotonic": 22453.153283305
+              },
+              "player_latency_s": 0.781136,
+              "elapsed_s": 1.0907941530022072
+            },
+            {
+              "index": 11,
+              "source_offset": 4410,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:12.302468+00:00",
+                "monotonic": 22453.156697535
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:12.302544+00:00",
+                "monotonic": 22453.156767708
+              },
+              "player_latency_s": 0.981136,
+              "elapsed_s": 1.094278556000063
+            },
+            {
+              "index": 12,
+              "source_offset": 8820,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:12.305848+00:00",
+                "monotonic": 22453.160081931
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:12.305961+00:00",
+                "monotonic": 22453.160185558
+              },
+              "player_latency_s": 1.181136,
+              "elapsed_s": 1.0976964060027967
+            },
+            {
+              "index": 13,
+              "source_offset": 13230,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:12.309049+00:00",
+                "monotonic": 22453.163276985
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:12.309135+00:00",
+                "monotonic": 22453.163360013
+              },
+              "player_latency_s": 1.381136,
+              "elapsed_s": 1.1008708610024769
+            },
+            {
+              "index": 14,
+              "source_offset": 17640,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:12.312383+00:00",
+                "monotonic": 22453.166615848
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:12.312558+00:00",
+                "monotonic": 22453.166782976
+              },
+              "player_latency_s": 1.581136,
+              "elapsed_s": 1.104293824002525
+            },
+            {
+              "index": 15,
+              "source_offset": 0,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:12.315602+00:00",
+                "monotonic": 22453.169829053
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:13.299890+00:00",
+                "monotonic": 22454.154127291
+              },
+              "player_latency_s": 0.880354,
+              "elapsed_s": 2.0916381390015886
+            }
+          ],
+          "metrics": [
+            {
+              "timestamp": "2026-12-25T13:57:11.265227+00:00",
+              "monotonic": 22452.119458092,
+              "pactl_sinks_s": 0.005162,
+              "pactl_sink_inputs_s": 0.004963,
+              "pactl_timed_out": false,
+              "rdp_latency_us": 0,
+              "rdp_configured_latency_us": 980000,
+              "sink_input_buffer_us": 1020000,
+              "sink_input_sink_us": 0,
+              "player_latency_s": 1.019659,
+              "q": {
+                "overrun_count": 0,
+                "underrun_count": 0,
+                "lines": []
+              },
+              "log_offset": 25
+            }
+          ],
+          "error": null,
+          "completed": true,
+          "wall_s": 3.101583568000933
+        }
+      },
+      {
+        "variant": "50ms",
+        "blocksize": 1102,
+        "requested_s": 2.0,
+        "timeout_s": 20,
+        "timed_out": false,
+        "returncode": 0,
+        "subprocess_wall_s": 2.4416271119989688,
+        "record": {
+          "variant": "final_50ms",
+          "seconds": 2.0,
+          "blocksize": 1102,
+          "chunks": [
+            {
+              "index": 0,
+              "source_offset": 0,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:14.541103+00:00",
+                "monotonic": 22455.395338991
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:15.498613+00:00",
+                "monotonic": 22456.352853509
+              },
+              "player_latency_s": 0.025209,
+              "elapsed_s": 0.9847597949992632
+            },
+            {
+              "index": 1,
+              "source_offset": 4410,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:15.501849+00:00",
+                "monotonic": 22456.356084076
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:15.698279+00:00",
+                "monotonic": 22456.552520468
+              },
+              "player_latency_s": 0.225209,
+              "elapsed_s": 1.1844267540000146
+            },
+            {
+              "index": 2,
+              "source_offset": 8820,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:15.701646+00:00",
+                "monotonic": 22456.555882103
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:15.898334+00:00",
+                "monotonic": 22456.752573756
+              },
+              "player_latency_s": 0.233219,
+              "elapsed_s": 1.384480041997449
+            },
+            {
+              "index": 3,
+              "source_offset": 13230,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:15.901417+00:00",
+                "monotonic": 22456.75564813
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:16.098122+00:00",
+                "monotonic": 22456.952360537
+              },
+              "player_latency_s": 0.232403,
+              "elapsed_s": 1.5842668229997798
+            },
+            {
+              "index": 4,
+              "source_offset": 17640,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:16.101173+00:00",
+                "monotonic": 22456.955402115
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:16.297911+00:00",
+                "monotonic": 22457.152151072
+              },
+              "player_latency_s": 0.233555,
+              "elapsed_s": 1.7840573579996999
+            },
+            {
+              "index": 5,
+              "source_offset": 0,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:16.301038+00:00",
+                "monotonic": 22457.155267422
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:16.497597+00:00",
+                "monotonic": 22457.351835005
+              },
+              "player_latency_s": 0.233579,
+              "elapsed_s": 1.9837412909982959
+            },
+            {
+              "index": 6,
+              "source_offset": 4410,
+              "samples": 4410,
+              "before": {
+                "utc": "2026-12-25T13:57:16.500811+00:00",
+                "monotonic": 22457.355045854
+              },
+              "after": {
+                "utc": "2026-12-25T13:57:16.698028+00:00",
+                "monotonic": 22457.552268231
+              },
+              "player_latency_s": 0.233816,
+              "elapsed_s": 2.1841745169986098
+            }
+          ],
+          "metrics": [
+            {
+              "timestamp": "2026-12-25T13:57:14.560690+00:00",
+              "monotonic": 22455.414921826,
+              "pactl_sinks_s": 0.004508,
+              "pactl_sink_inputs_s": 0.004356,
+              "pactl_timed_out": false,
+              "rdp_latency_us": 0,
+              "rdp_configured_latency_us": 12517,
+              "sink_input_buffer_us": 37460,
+              "sink_input_sink_us": 0,
+              "player_latency_s": 0.037264,
+              "q": {
+                "overrun_count": 0,
+                "underrun_count": 0,
+                "lines": []
+              },
+              "log_offset": 25
+            }
+          ],
+          "error": null,
+          "completed": true,
+          "wall_s": 2.2441786489980586
+        }
+      }
+    ],
+    "both_variants_passed": true
+  },
+  "service_sessions": [
+    {
+      "purpose": "creation/matrix/paplay probes",
+      "initial": {
+        "skull-capture": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-tts": {
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "stopped": {
+        "skull-capture": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-tts": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        }
+      },
+      "operations": [
+        {
+          "operation": "stop",
+          "units": [
+            "skull-capture",
+            "skull-tts"
+          ],
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "operation": "start",
+          "unit": "skull-capture",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "operation": "start",
+          "unit": "skull-tts",
+          "returncode": 0,
+          "stderr": ""
+        }
+      ],
+      "final": {
+        "skull-capture": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-tts": {
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "final_environment": {
+        "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
+        "mute": {
+          "seconds": 0.555442,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Mute: no"
+        },
+        "pulse": {
+          "seconds": 0.004122,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 85\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
+        }
+      }
+    },
+    {
+      "purpose": "final two-variant smoke gate",
+      "initial": {
+        "skull-capture": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-tts": {
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "stopped": {
+        "skull-capture": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-tts": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        }
+      },
+      "operations": [
+        {
+          "operation": "stop",
+          "units": [
+            "skull-capture",
+            "skull-tts"
+          ],
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "operation": "start",
+          "unit": "skull-capture",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "operation": "start",
+          "unit": "skull-tts",
+          "returncode": 0,
+          "stderr": ""
+        }
+      ],
+      "final": {
+        "skull-capture": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-tts": {
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "final_environment": {
+        "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
+        "mute": {
+          "seconds": 0.006648,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Mute: no"
+        },
+        "pulse": {
+          "seconds": 0.00435,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 96\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
+        }
+      }
+    }
+  ],
+  "restored_service_state": {
+    "skull-capture": {
+      "ActiveState": "active",
+      "SubState": "running"
+    },
+    "skull-tts": {
+      "ActiveState": "active",
+      "SubState": "running"
+    }
+  },
+  "offline_checks": {
+    "focused_pytest": {
+      "command": ".venv/bin/pytest tests/unit/test_wasapi_wsl_playback.py",
+      "passed": 15,
+      "failed": 0,
+      "duration_s": 0.19
+    },
+    "full_pytest": {
+      "command": ".venv/bin/pytest",
+      "passed": 626,
+      "failed": 0,
+      "duration_s": 1.71
+    },
+    "py_compile": {
+      "command": ".venv/bin/python -m py_compile research/bench/wasapi_wsl_playback.py",
+      "returncode": 0
+    },
+    "help": {
+      "command": ".venv/bin/python research/bench/wasapi_wsl_playback.py --help",
+      "returncode": 0
+    },
+    "git_diff_check_before_result_files": {
+      "returncode": 0
+    },
+    "git_diff_check_final": {
+      "returncode": 0
+    }
+  },
+  "remaining_hypotheses": [
+    "Long-duration WSL SoundCard behavior remains untested by this debug session; buffer, WSLg/RDP and concurrent-capture hypotheses are unresolved.",
+    "MetricsMonitor/pactl did not reproduce a short-smoke failure; this does not exclude long-run interference.",
+    "The pre-existing native Windows 600.35 s baseline and its 24/24 markers remain a separate prior result, not evidence from a new WSL long run."
+  ]
+}
