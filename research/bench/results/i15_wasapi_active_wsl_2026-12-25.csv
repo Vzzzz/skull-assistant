@@ -1,0 +1,4 @@
+variant,status,requested_s,blocksize,run_id,reason
+wsl_smoke,failed_before_playback,10,,wsl_smoke-baa37aac45e2,NamedParameterNotFound: CaptureServiceState; the snapshotted wasapi_loopback.ps1 does not expose this parameter
+wsl_50ms,not_run,600,1102,,The smoke host invocation failed before readiness; no 50 ms request was created.
+wsl_none,not_run,600,None,,The smoke host invocation failed before readiness; no None request was created.
