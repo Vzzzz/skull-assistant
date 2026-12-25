@@ -1,0 +1,149 @@
+import json
+import sys
+import wave
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "research/bench"))
+import wasapi_wsl_playback as harness
+
+
+def test_atomic_json_replaces_complete_document_without_temp_files(tmp_path):
+    path = tmp_path / "nested/ready.json"
+    harness.atomic_json(path, {"status": "ready"}, replace=False)
+    assert json.loads(path.read_text(encoding="utf-8")) == {"status": "ready"}
+    assert list(path.parent.iterdir()) == [path]
+    with pytest.raises(FileExistsError):
+        harness.atomic_json(path, {"status": "bad"}, replace=False)
+
+
+def test_wav_reading_and_hash_validation(tmp_path):
+    path = tmp_path / "source.wav"
+    pcm = np.arange(1000, dtype=np.int16)
+    harness.write_wav_atomic(path, pcm)
+    loaded, info = harness.read_wav(path)
+    assert np.array_equal(loaded, pcm)
+    assert info["rate"] == harness.RATE and info["channels"] == 1 and info["sample_width"] == 2
+    assert harness.read_wav(path, info["pcm_sha256"])[1]["samples"] == 1000
+    with pytest.raises(ValueError, match="SHA256 mismatch"):
+        harness.read_wav(path, "0" * 64)
+
+
+def test_source_repetitions_have_two_tone_marker_grid():
+    speech = np.zeros(harness.RATE, dtype=np.int16)
+    source = harness.build_source(speech, 3)
+    unit_s = len(harness.two_tone()) / harness.RATE + 1.0
+    grid = harness.marker_grid(3, unit_s)
+    assert len(source) == 3 * (len(speech) + len(harness.two_tone()))
+    assert [item["start_s"] for item in grid] == [0.0, unit_s, 2 * unit_s]
+    assert all(item["end_s"] - item["start_s"] == pytest.approx(harness.MARKER_S) for item in grid)
+    assert np.array_equal(source[:len(harness.two_tone())], harness.two_tone())
+
+
+def test_feed_chunks_are_200_ms_and_cover_source_once():
+    bounds = harness.chunk_bounds(harness.FEED_CHUNK * 2 + 17)
+    assert [(end - start) for start, end in bounds] == [harness.FEED_CHUNK, harness.FEED_CHUNK, 17]
+    assert bounds[-1][1] == harness.FEED_CHUNK * 2 + 17
+    assert harness.FEED_CHUNK / harness.RATE == 0.2
+
+
+def test_timestamp_pair_contains_utc_and_monotonic():
+    result = harness.timestamp_pair(clock=lambda: 123.5)
+    assert result["monotonic"] == 123.5
+    assert result["utc"].endswith("+00:00")
+
+
+def test_wait_json_matches_run_id(tmp_path):
+    path = tmp_path / "host_ready.json"
+    harness.atomic_json(path, {"run_id": "current", "ready": True})
+    result = harness.wait_json(path, 0.2, lambda item: item.get("run_id") == "current")
+    assert result["ready"] is True
+
+
+def test_wait_json_has_bounded_timeout(tmp_path):
+    clock = [0.0]
+
+    def sleep(seconds):
+        clock[0] += seconds
+
+    with pytest.raises(TimeoutError, match="timed out"):
+        harness.wait_json(tmp_path / "missing.json", 0.35, clock=lambda: clock[0], sleep=sleep)
+    assert clock[0] >= 0.35
+
+
+def test_wait_json_propagates_shared_failure(tmp_path):
+    failure = tmp_path / "failed.json"
+    harness.atomic_json(failure, {"source": "host", "error": "capture failed"})
+    with pytest.raises(RuntimeError, match="capture failed"):
+        harness.wait_json(tmp_path / "missing.json", 10, failure_path=failure)
+
+
+def test_capture_success_is_explicit():
+    assert harness.host_capture_ok({"ok": True})
+    assert harness.host_capture_ok({"success": True})
+    assert harness.host_capture_ok({"status": "ok"})
+    assert not harness.host_capture_ok({"status": "failed"})
+
+
+def test_play_source_mocked_player_has_ordered_timestamps_and_fixed_chunks():
+    now = [0.0]
+    played = []
+
+    class Player:
+        latency = 0.01
+
+        def play(self, audio):
+            played.append(audio)
+            now[0] += 0.2
+
+    class Context:
+        def __enter__(self):
+            return Player()
+
+        def __exit__(self, *args):
+            return None
+
+    pcm = np.zeros(harness.FEED_CHUNK * 2, dtype=np.int16)
+    result = harness.play_source(pcm, 0.45, None, player_factory=Context, clock=lambda: now[0],
+                                 with_monitor=False, variant="test")
+    assert result["completed"] is True and result["error"] is None
+    assert len(result["chunks"]) == 3
+    assert all(item["samples"] == harness.FEED_CHUNK for item in result["chunks"])
+    assert all(item["after"]["monotonic"] > item["before"]["monotonic"] for item in result["chunks"])
+    assert all(item["after"]["utc"] for item in result["chunks"])
+    assert all(audio.dtype == np.float32 for audio in played)
+
+
+def test_incomplete_series_is_not_reported_complete():
+    assert harness.validate_series({})["complete"] is False
+    runs = {name: {"completed": True, "error": None} for name, _, _ in harness.VARIANTS}
+    assert harness.validate_series(runs)["complete"] is True
+    runs["wsl_none"]["error"] = "play failed"
+    result = harness.validate_series(runs)
+    assert result["complete"] is False and result["errors"] == {"wsl_none": "play failed"}
+
+
+def test_restore_starts_only_initially_active_units(monkeypatch, tmp_path):
+    initial = {
+        "skull-capture": {"ActiveState": "active", "SubState": "running"},
+        "skull-tts": {"ActiveState": "inactive", "SubState": "dead"},
+    }
+    harness.atomic_json(tmp_path / "services_ready.json", {"initial": initial})
+    current = {"skull-capture": "inactive", "skull-tts": "inactive"}
+    monkeypatch.setattr(harness, "unit_state", lambda unit: {"ActiveState": current[unit], "SubState": "dead"})
+    monkeypatch.setattr(harness, "mode_mute", lambda: {"mode": "A", "mute": "no"})
+
+    def start(command, **kwargs):
+        current[command[-1]] = "active"
+        return SimpleNamespace(returncode=0, stderr="")
+
+    monkeypatch.setattr(harness.subprocess, "run", start)
+    result = harness.restore_services(tmp_path)
+    assert [item["unit"] for item in result["operations"]] == ["skull-capture"]
+    assert result["final"]["skull-capture"]["ActiveState"] == "active"
+    assert result["final"]["skull-tts"]["ActiveState"] == "inactive"

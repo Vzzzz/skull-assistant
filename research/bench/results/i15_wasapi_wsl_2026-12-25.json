@@ -1,0 +1,238 @@
+{
+  "task": "T-066-wasapi-wsl",
+  "created_utc": "2026-12-25T12:32:30.099210+00:00",
+  "base": "e1ad7d0c393d722834cbd1a838f77768233be171",
+  "commands": [
+    {
+      "argv": [
+        "research/bench/wasapi_wsl_playback.py",
+        "--workdir",
+        "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi",
+        "run-series",
+        "--host-timeout",
+        "900",
+        "--handshake-timeout",
+        "300"
+      ],
+      "python": "/home/valeriy/skull-assistant/.venv/bin/python",
+      "cwd": "/home/valeriy/skull-assistant"
+    }
+  ],
+  "runs": {},
+  "errors": [
+    "RuntimeError: shared failure: {'status': 'failed', 'variant': 'direct_smoke', 'timestamp': {'qpc': 3329129232833, 'utc': '2026-12-25T12:30:37.9329382Z', 'utc_ticks': 639337986379329382}, 'message': 'Исключение при вызове \".ctor\" с \"2\" аргументами: \"Не поддерживается\\r\\n\\r\\nНе поддерживается\\r\\n\"', 'error_type': 'System.Management.Automation.MethodInvocationException'}"
+  ],
+  "handshake_timeout_s": 300.0,
+  "source": {
+    "status": "ready",
+    "created_utc": "2026-12-25T12:28:51.890565+00:00",
+    "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/source.wav",
+    "samples": 13653408,
+    "duration_s": 619.2021768707483,
+    "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+    "rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "repeat_count": 24,
+    "unit_duration_s": 25.800090702947845,
+    "speech_duration_s": 25.600090702947846,
+    "marker_hz": [
+      2500,
+      3000
+    ],
+    "marker_s": 0.2,
+    "markers": [
+      {
+        "index": 0,
+        "start_s": 0.0,
+        "end_s": 0.2
+      },
+      {
+        "index": 1,
+        "start_s": 25.800090702947845,
+        "end_s": 26.000090702947844
+      },
+      {
+        "index": 2,
+        "start_s": 51.60018140589569,
+        "end_s": 51.80018140589569
+      },
+      {
+        "index": 3,
+        "start_s": 77.40027210884354,
+        "end_s": 77.60027210884354
+      },
+      {
+        "index": 4,
+        "start_s": 103.20036281179138,
+        "end_s": 103.40036281179138
+      },
+      {
+        "index": 5,
+        "start_s": 129.00045351473923,
+        "end_s": 129.20045351473922
+      },
+      {
+        "index": 6,
+        "start_s": 154.80054421768708,
+        "end_s": 155.00054421768706
+      },
+      {
+        "index": 7,
+        "start_s": 180.60063492063492,
+        "end_s": 180.8006349206349
+      },
+      {
+        "index": 8,
+        "start_s": 206.40072562358276,
+        "end_s": 206.60072562358275
+      },
+      {
+        "index": 9,
+        "start_s": 232.2008163265306,
+        "end_s": 232.4008163265306
+      },
+      {
+        "index": 10,
+        "start_s": 258.00090702947847,
+        "end_s": 258.20090702947846
+      },
+      {
+        "index": 11,
+        "start_s": 283.8009977324263,
+        "end_s": 284.0009977324263
+      },
+      {
+        "index": 12,
+        "start_s": 309.60108843537415,
+        "end_s": 309.80108843537414
+      },
+      {
+        "index": 13,
+        "start_s": 335.401179138322,
+        "end_s": 335.601179138322
+      },
+      {
+        "index": 14,
+        "start_s": 361.20126984126983,
+        "end_s": 361.4012698412698
+      },
+      {
+        "index": 15,
+        "start_s": 387.0013605442177,
+        "end_s": 387.20136054421766
+      },
+      {
+        "index": 16,
+        "start_s": 412.8014512471655,
+        "end_s": 413.0014512471655
+      },
+      {
+        "index": 17,
+        "start_s": 438.60154195011336,
+        "end_s": 438.80154195011335
+      },
+      {
+        "index": 18,
+        "start_s": 464.4016326530612,
+        "end_s": 464.6016326530612
+      },
+      {
+        "index": 19,
+        "start_s": 490.20172335600904,
+        "end_s": 490.40172335600903
+      },
+      {
+        "index": 20,
+        "start_s": 516.0018140589569,
+        "end_s": 516.201814058957
+      },
+      {
+        "index": 21,
+        "start_s": 541.8019047619048,
+        "end_s": 542.0019047619048
+      },
+      {
+        "index": 22,
+        "start_s": 567.6019954648526,
+        "end_s": 567.8019954648527
+      },
+      {
+        "index": 23,
+        "start_s": 593.4020861678005,
+        "end_s": 593.6020861678005
+      }
+    ],
+    "feed_chunk_samples": 4410,
+    "feed_chunk_s": 0.2,
+    "source_text": "/home/valeriy/skull-assistant/research/bench/results/i15_dialog_2026-11-29.json",
+    "sentence_count": 10,
+    "brain_called": false,
+    "synth_s": 1.9363127420037927,
+    "sox_s": 0.20766118600295158,
+    "previous_pcm_sha256": "082d9e38ab1883e99a82834c5be0d42d9b07f23146f5662bed8e724c4fd147d4",
+    "restored_previous_layout_sha256": "7b7b9a92bee6dc69ee919fded4ce64d2765a183089ba10c3e27c698c883abdac",
+    "matches_previous_pcm": false,
+    "source_differs_by_design": true
+  },
+  "source_checked": {
+    "samples": 13653408,
+    "duration_s": 619.2021768707483,
+    "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+    "rate": 22050,
+    "channels": 1,
+    "sample_width": 2
+  },
+  "validation": {
+    "complete": false,
+    "missing": [
+      "wsl_50ms",
+      "wsl_none",
+      "wsl_smoke"
+    ],
+    "errors": {},
+    "completed": {}
+  },
+  "restoration": {
+    "restored_utc": "2026-12-25T12:32:30.299545+00:00",
+    "operations": [
+      {
+        "operation": "start",
+        "unit": "skull-capture",
+        "returncode": 0,
+        "stderr": ""
+      },
+      {
+        "operation": "start",
+        "unit": "skull-tts",
+        "returncode": 0,
+        "stderr": ""
+      }
+    ],
+    "final": {
+      "skull-capture": {
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "skull-tts": {
+        "ActiveState": "active",
+        "SubState": "running"
+      }
+    },
+    "environment": {
+      "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
+      "mute": {
+        "seconds": 0.126023,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Mute: no"
+      },
+      "pulse": {
+        "seconds": 0.004414,
+        "returncode": 0,
+        "timed_out": false,
+        "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 19\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
+      }
+    }
+  }
+}
