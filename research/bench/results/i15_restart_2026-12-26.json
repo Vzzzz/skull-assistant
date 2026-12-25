@@ -1,0 +1,672 @@
+{
+  "task": "T-066-restart-check",
+  "created_utc": "2026-12-25T17:17:19.455649+00:00",
+  "base": "6352e1aba7257cab6ef0e898c15596a020dd0f78",
+  "branch": "feat/T-066-restart-check",
+  "restart_succeeded": true,
+  "pulse_after_ok": true,
+  "q_observation_clear_60s": true,
+  "stability_proven": false,
+  "before": {
+    "created_utc": "2026-12-25T17:14:30.099477+00:00",
+    "git_head": {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "stdout": "6352e1aba7257cab6ef0e898c15596a020dd0f78\n",
+      "stderr": "",
+      "seconds": 0.0019665979998535477
+    },
+    "git_status": {
+      "argv": [
+        "git",
+        "status",
+        "short",
+        "--branch"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "stdout": "On branch feat/T-066-restart-check\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n",
+      "stderr": "",
+      "seconds": 0.0027893079968634993
+    },
+    "units": {
+      "skull.target": {
+        "ActiveState": "active",
+        "SubState": "active",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull.target",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=active\n",
+          "stderr": "",
+          "seconds": 0.020396319996507373
+        }
+      },
+      "skull-capture": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-capture",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.004225519995088689
+        }
+      },
+      "skull-wakeword": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-wakeword",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.004722613004560117
+        }
+      },
+      "skull-stt": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-stt",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.0047831680058152415
+        }
+      },
+      "skull-brain": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-brain",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.004661089995352086
+        }
+      },
+      "skull-tts": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-tts",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.004797039997356478
+        }
+      },
+      "skull-llm": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-llm",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.004400609999720473
+        }
+      },
+      "skull-embed": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-embed",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.005579161006608047
+        }
+      },
+      "skull-dispatcher": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-dispatcher",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.006916559999808669
+        }
+      },
+      "skull-vision": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-vision",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.0053915390017209575
+        }
+      }
+    },
+    "mode": {
+      "status": "ok",
+      "value": "A"
+    },
+    "mute": {
+      "argv": [
+        "pactl",
+        "get-sink-mute",
+        "@DEFAULT_SINK@"
+      ],
+      "returncode": 124,
+      "timed_out": true,
+      "stdout": "",
+      "stderr": "Command '['pactl', 'get-sink-mute', '@DEFAULT_SINK@']' timed out after 15 seconds",
+      "seconds": 15.018083969000145
+    },
+    "pulse": {
+      "argv": [
+        "pactl",
+        "info"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "stdout": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 735\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6\n",
+      "stderr": "",
+      "seconds": 5.6873421170021174
+    },
+    "last_mic_id": {
+      "status": "ok",
+      "value": "1798218890301-1"
+    }
+  },
+  "restart": {
+    "command": "bash deploy/stand/skull-restart.sh",
+    "argv": [
+      "bash",
+      "deploy/stand/skull-restart.sh"
+    ],
+    "cwd": "/home/valeriy/skull-assistant",
+    "outer_timeout_s": 260,
+    "internal_deadline_s": 240,
+    "started_utc": "2026-12-25T17:14:50.305830+00:00",
+    "finished_utc": "2026-12-25T17:16:20.423222+00:00",
+    "monotonic_seconds": 91.93017713799782,
+    "returncode": 0,
+    "timed_out": false,
+    "log_path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-restart-20261226/restart-output.log",
+    "phase_output": "перезапуск: stop 27.3 с (GPU-процессов после: 0), start 62.4 с; VRAM 3838 → 0 → 3838 МБ; режим A; звук ожил после остановки захвата (4 проверок); звук ok\n"
+  },
+  "after": {
+    "created_utc": "2026-12-25T17:16:20.426299+00:00",
+    "units": {
+      "skull.target": {
+        "ActiveState": "active",
+        "SubState": "active",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull.target",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=active\n",
+          "stderr": "",
+          "seconds": 0.004077448000316508
+        }
+      },
+      "skull-capture": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-capture",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.004418969998368993
+        }
+      },
+      "skull-wakeword": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-wakeword",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.0040660379963810556
+        }
+      },
+      "skull-stt": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-stt",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.00393397099833237
+        }
+      },
+      "skull-brain": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-brain",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.004290650998882484
+        }
+      },
+      "skull-tts": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-tts",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.004179212002782151
+        }
+      },
+      "skull-llm": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-llm",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.004418071999680251
+        }
+      },
+      "skull-embed": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-embed",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.0040837240012479015
+        }
+      },
+      "skull-dispatcher": {
+        "ActiveState": "active",
+        "SubState": "running",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-dispatcher",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=active\nSubState=running\n",
+          "stderr": "",
+          "seconds": 0.00437677599984454
+        }
+      },
+      "skull-vision": {
+        "ActiveState": "activating",
+        "SubState": "auto-restart",
+        "command": {
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "skull-vision",
+            "-p",
+            "ActiveState",
+            "-p",
+            "SubState"
+          ],
+          "returncode": 0,
+          "timed_out": false,
+          "stdout": "ActiveState=activating\nSubState=auto-restart\n",
+          "stderr": "",
+          "seconds": 0.004214809006953146
+        }
+      }
+    },
+    "mode": {
+      "status": "ok",
+      "value": "A"
+    },
+    "mute": {
+      "argv": [
+        "pactl",
+        "get-sink-mute",
+        "@DEFAULT_SINK@"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "stdout": "Mute: no\n",
+      "stderr": "",
+      "seconds": 0.23935461299697636
+    },
+    "pulse": {
+      "argv": [
+        "pactl",
+        "info"
+      ],
+      "returncode": 0,
+      "timed_out": false,
+      "stdout": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 746\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6\n",
+      "stderr": "",
+      "seconds": 0.004449512998689897
+    },
+    "fresh_mic_id": {
+      "status": "ok",
+      "value": "1798218980737-0"
+    }
+  },
+  "q_observation": {
+    "started_utc": "2026-12-25T17:16:20.737942+00:00",
+    "duration_requested_s": 60,
+    "sample_interval_s": 5,
+    "samples": [
+      {
+        "index": 0,
+        "elapsed_s": 0.00021763000404462218,
+        "utc": "2026-12-25T17:16:20.737942+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 1,
+        "elapsed_s": 5.005204332002904,
+        "utc": "2026-12-25T17:16:25.743118+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 2,
+        "elapsed_s": 10.006668269001239,
+        "utc": "2026-12-25T17:16:30.744529+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 3,
+        "elapsed_s": 15.011882967999554,
+        "utc": "2026-12-25T17:16:35.749736+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 4,
+        "elapsed_s": 20.009274156000174,
+        "utc": "2026-12-25T17:16:40.747146+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 5,
+        "elapsed_s": 25.00637637299951,
+        "utc": "2026-12-25T17:16:45.744233+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 6,
+        "elapsed_s": 30.017570016003447,
+        "utc": "2026-12-25T17:16:50.104113+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 7,
+        "elapsed_s": 35.011275568998826,
+        "utc": "2026-12-25T17:16:55.097846+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 8,
+        "elapsed_s": 40.01982956400025,
+        "utc": "2026-12-25T17:17:00.106409+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 9,
+        "elapsed_s": 45.01774886500061,
+        "utc": "2026-12-25T17:17:05.104287+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 10,
+        "elapsed_s": 50.015071020003234,
+        "utc": "2026-12-25T17:17:10.101665+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 11,
+        "elapsed_s": 55.005458236002596,
+        "utc": "2026-12-25T17:17:15.092026+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      },
+      {
+        "index": 12,
+        "elapsed_s": 60.001370407997456,
+        "utc": "2026-12-25T17:17:19.455649+00:00",
+        "new_q_overrun_count": 0,
+        "new_underrun_count": 0,
+        "new_lines": []
+      }
+    ],
+    "new_q_overrun_count": 0,
+    "new_underrun_count": 0,
+    "new_lines": [],
+    "log_path": "/mnt/wslg/pulseaudio.log",
+    "stability_proven": false,
+    "interpretation": "This is only a bounded 60-second observation; one successful pactl or a quiet minute is not proof of long-term stability.",
+    "finished_utc": "2026-12-25T17:17:19.455649+00:00",
+    "actual_duration_s": 60.001370407997456
+  },
+  "external_evidence": {
+    "before_json": "/mnt/c/Users/valer/AppData/Local/Temp/skull-restart-20261226/before.json",
+    "execution_json": "/mnt/c/Users/valer/AppData/Local/Temp/skull-restart-20261226/execution.json",
+    "restart_output_log": "/mnt/c/Users/valer/AppData/Local/Temp/skull-restart-20261226/restart-output.log",
+    "run_json": "/mnt/c/Users/valer/AppData/Local/Temp/skull-restart-20261226/run.json"
+  },
+  "remaining_blockers": [
+    "No blocker was observed by this bounded restart and 60-second read-only check, but longer-term stability and the earlier active 50 ms q-overrun cause remain unproven. No further experiments were performed."
+  ]
+}
