@@ -11,8 +11,8 @@
 #                            manifest — снять ключ (вернуть значение из манифеста), status — показать, откуда взято
 #   skull-stand.sh stop      остановить WSL целиком (все сервисы гаснут)
 #
-# service/normal intentionally use $HOME/.skull-maintenance on the Windows side. status calls
-# deploy/systemd/maint_flag.sh so Git Bash and WSL check the same canonical ConditionPathExists path.
+# service/normal intentionally use $HOME/.skull-maintenance on the Windows side. status uses wslq for both
+# deploy/systemd/maint_flag.sh and test -e, so Git Bash and WSL check the same canonical ConditionPathExists path.
 # Units skull-*, skull.target and ollama do not start when that canonical flag exists.
 set -u
 MODE="${1:-status}"
@@ -68,11 +68,12 @@ case "$MODE" in
     exec wsl.exe -d "$DISTRO" --cd "$PROJECT"
     ;;
   status)
-    if ! STATUS_FLAG="$(deploy/systemd/maint_flag.sh)" || [ -z "$STATUS_FLAG" ]; then
+    if ! STATUS_FLAG="$(wslq "cd $PROJECT && deploy/systemd/maint_flag.sh")" || [ -z "$STATUS_FLAG" ]; then
       echo "флаг сервисного режима: ошибка резолвера deploy/systemd/maint_flag.sh (canonical path не получен)" >&2
       exit 2
     fi
-    if [ -e "$STATUS_FLAG" ]; then echo "флаг сервисного режима: ЕСТЬ (сервисы не стартуют)"; else echo "флаг сервисного режима: нет"; fi
+    printf -v STATUS_FLAG_Q '%q' "$STATUS_FLAG"
+    if wslq "test -e $STATUS_FLAG_Q"; then echo "флаг сервисного режима: ЕСТЬ (сервисы не стартуют)"; else echo "флаг сервисного режима: нет"; fi
     wsl.exe -l -v 2>&1 | tr -d '\0'
     wslq 'systemctl --user list-units "skull*" --no-pager 2>/dev/null; echo "ollama: $(systemctl is-active ollama 2>/dev/null)"; timeout 10 ollama ps 2>/dev/null'
     winsound; w=$?

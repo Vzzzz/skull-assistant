@@ -15,20 +15,27 @@ def write_executable(path, text):
     path.chmod(0o755)
 
 
-def stand_fixture(tmp_path, resolver_rc=0):
+def stand_fixture(tmp_path, wsl_resolver_rc=0):
     home = tmp_path / "home"
     canonical = tmp_path / "canonical/.skull-maintenance"
     local = home / ".skull-maintenance"
     home.mkdir()
     write_executable(tmp_path / "deploy/systemd/maint_flag.sh", f"""#!/usr/bin/env bash
-if [ "$0" = "" ]; then exit 1; fi
-exit {resolver_rc}
+: > '{tmp_path}/host_resolver.called'
+exit 99
 """)
-    if resolver_rc == 0:
-        (tmp_path / "deploy/systemd/maint_flag.sh").write_text(
-            f"#!/usr/bin/env bash\nprintf '%s\\n' '{canonical}'\n", encoding="utf-8")
-    write_executable(tmp_path / "bin/wsl.exe", f"""#!/usr/bin/env bash
-: > '{tmp_path}/wsl.called'
+    write_executable(tmp_path / "bin/wsl.exe", rf"""#!/usr/bin/env bash
+printf '%s\\n' "$*" >> '{tmp_path}/wsl.log'
+case "$*" in
+  *maint_flag.sh*)
+    if [ "$WSL_RESOLVER_RC" -ne 0 ]; then exit "$WSL_RESOLVER_RC"; fi
+    printf '%s\\n' "$WSL_CANONICAL"
+    ;;
+  *test\ -e*)
+    [ -e "$WSL_CANONICAL" ]
+    exit $?
+    ;;
+esac
 exit 0
 """)
     write_executable(tmp_path / "bin/powershell.exe", """#!/usr/bin/env bash
@@ -39,6 +46,8 @@ printf 'OUT|Realtek Speakers\nIN|Realtek Microphone\n'
         "PATH": f"{tmp_path / 'bin'}:{os.environ['PATH']}",
         "HOME": str(home),
         "DISTRO": "test",
+        "WSL_CANONICAL": str(canonical),
+        "WSL_RESOLVER_RC": str(wsl_resolver_rc),
     }
     return home, canonical, local, env
 
@@ -69,14 +78,27 @@ def test_canonical_present_reports_service_mode_even_with_local_file(tmp_path):
 
 
 def test_resolver_failure_is_not_reported_as_absent(tmp_path):
-    _, _, local, env = stand_fixture(tmp_path, resolver_rc=1)
+    _, _, local, env = stand_fixture(tmp_path, wsl_resolver_rc=1)
     local.write_text("local", encoding="utf-8")
     result = run_stand(tmp_path, env)
     assert result.returncode != 0
     assert "ошибка резолвера" in result.stderr
     assert "maint_flag.sh" in result.stderr
     assert "флаг сервисного режима: нет" not in result.stdout
-    assert not (tmp_path / "wsl.called").exists()
+    assert not (tmp_path / "host_resolver.called").exists()
+    assert "maint_flag.sh" in (tmp_path / "wsl.log").read_text(encoding="utf-8")
+    assert "check-sound" not in (tmp_path / "wsl.log").read_text(encoding="utf-8")
+
+
+def test_status_uses_wsl_resolver_and_test_even_if_host_resolver_fails(tmp_path):
+    _, _, local, env = stand_fixture(tmp_path)
+    local.write_text("local only", encoding="utf-8")
+    result = run_stand(tmp_path, env)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines()[0] == "флаг сервисного режима: нет"
+    assert not (tmp_path / "host_resolver.called").exists()
+    log = (tmp_path / "wsl.log").read_text(encoding="utf-8")
+    assert "maint_flag.sh" in log and "test -e" in log
 
 
 def test_service_and_normal_keep_windows_home_flag_semantics(tmp_path):
