@@ -201,3 +201,57 @@ if ($staleStart -or -not $freshStart -or $staleDone -or -not $freshDone) {{ exit
         }
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
+
+
+def test_wait_readiness_active_capture_is_explicit():
+    workdir = make_workdir()
+    try:
+        source = workdir / "source.wav"
+        source.write_bytes(b"offline readiness fixture")
+        (workdir / "source_ready.json").write_text(json.dumps({
+            "ready": True,
+            "path": windows_path(source),
+            "pcm_sha256": "hash",
+        }), encoding="utf-8")
+        (workdir / "services_ready.json").write_text(json.dumps({
+            "ready": True,
+            "current": {
+                "skull-capture": {"ActiveState": "active"},
+                "skull-tts": {"ActiveState": "inactive"},
+            },
+        }), encoding="utf-8")
+        harness = windows_path(SCRIPT).replace("'", "''")
+        directory = windows_path(workdir).replace("'", "''")
+        command = f"""
+$tokens = $null
+$errors = $null
+$ast = [System.Management.Automation.Language.Parser]::ParseFile('{harness}', [ref]$tokens, [ref]$errors)
+if ($errors.Count) {{ throw ($errors | Out-String) }}
+$names = @('Read-JsonFile', 'Get-Field', 'Convert-ToWindowsPath', 'Wait-Readiness')
+$definitions = $ast.FindAll({{ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $names -contains $node.Name }}, $true)
+foreach ($definition in $definitions) {{ . ([scriptblock]::Create($definition.Extent.Text)) }}
+function Wait-File {{ param($Path, $TimeoutSec, $Description) return Get-Item -LiteralPath $Path }}
+function Get-WavHashes {{ param($Path) return @{{ FileHash = 'wav-hash'; PcmHash = 'hash' }} }}
+$ready = Wait-Readiness -Directory '{directory}' -TimeoutSec 1 -RequiredCaptureState active
+$accepted = $ready.SourceHash -eq 'hash'
+$inactiveRejected = $false
+try {{ Wait-Readiness -Directory '{directory}' -TimeoutSec 1 -RequiredCaptureState inactive }}
+catch {{ $inactiveRejected = $_.Exception.Message -like '*skull-capture=inactive*' }}
+[Console]::Out.Write((@{{ active_accepted = [bool]$accepted; inactive_rejected = [bool]$inactiveRejected }} | ConvertTo-Json -Compress))
+if (-not $accepted -or -not $inactiveRejected) {{ exit 1 }}
+"""
+        completed = REAL_RUN(
+            [POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", command],
+            capture_output=True,
+            timeout=15,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        assert completed.returncode == 0, completed.stdout + completed.stderr
+        assert json.loads(completed.stdout.strip().splitlines()[-1]) == {
+            "active_accepted": True,
+            "inactive_rejected": True,
+        }
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
