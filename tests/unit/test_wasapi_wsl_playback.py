@@ -213,3 +213,13 @@ def test_run_series_host_ready_without_run_id_reaches_playback(monkeypatch, tmp_
         start = json.loads((tmp_path / f"playback_start_{variant}.json").read_text(encoding="utf-8"))
         assert start["variant"] == variant
     assert json.loads(args.output.read_text(encoding="utf-8"))["validation"]["complete"] is True
+
+
+
+def test_capture_done_requires_valid_marker_analysis():
+    valid = {"status": "done", "marker_analysis": {"count": 1, "missing_count": 0, "duplicate_count": 0}}
+    assert harness.host_capture_ok(valid)
+    assert not harness.host_capture_ok({"status": "done"})
+    assert not harness.host_capture_ok({**valid, "marker_analysis": {**valid["marker_analysis"], "count": 0}})
+    assert not harness.host_capture_ok({**valid, "marker_analysis": {**valid["marker_analysis"], "missing_count": 1}})
+    assert not harness.host_capture_ok({**valid, "marker_analysis": {**valid["marker_analysis"], "duplicate_count": 1}})

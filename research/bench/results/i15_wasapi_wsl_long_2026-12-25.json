@@ -1,0 +1,442 @@
+{
+  "task": "T-066-wasapi-wsl-long",
+  "created_utc": "2026-12-25T14:23:08.632221+00:00",
+  "base": "68c502c6ffd5e40c38dd550581924a3766bead0b",
+  "branch": "feat/T-066-wasapi-wsl",
+  "overall_success": false,
+  "stop_reason": "A second host-capture agent was launched for the already-served smoke request. It observed stale start/done files, captured zero frames, overwrote the initial success artifacts and wrote failed.json. Per the stop rule, neither long variant was started.",
+  "long_runs_performed": false,
+  "physical_audibility_claimed": false,
+  "source": {
+    "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/source.wav",
+    "samples": 13653408,
+    "duration_s": 619.2021768707483,
+    "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+    "rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "copied_from": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/source.wav",
+    "synthesis_performed": false
+  },
+  "direct_evidence": {
+    "copied_from": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/host_direct_done.json",
+    "replayed": false,
+    "status": "done",
+    "capture_duration_s": 600.35,
+    "markers": 24,
+    "missing": 0,
+    "duplicates": 0,
+    "median_send_to_loopback_s": 0.2718671783935547
+  },
+  "windows_agent": {
+    "repository": "C:/Users/valer/git/skull-assistant",
+    "branch": "feat/T-066-wasapi-host",
+    "head": "77e12148fbf25e80de72bc353c1055d666a18b1e",
+    "script": "C:/Users/valer/git/skull-assistant/research/bench/wasapi_loopback.ps1",
+    "script_sha256": "d27a3ae71aa7e4a86fe28f49460ee6cfc386edc6fdb35df836f4b7e17c906524",
+    "metrics_sha256": "2a28312cb50b21dbc6733be380a881c6bf57dcb4be205bfd8461025113f74c2c"
+  },
+  "shared_directory": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225",
+  "variants": {
+    "wsl_smoke": {
+      "playback": {
+        "variant": "wsl_smoke",
+        "run_id": "wsl_smoke-6c04741a47e5",
+        "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "requested_s": 10,
+        "blocksize": null,
+        "feed_chunk_samples": 4410,
+        "feed_chunk_s": 0.2,
+        "wall_s": 11.051018295001995,
+        "completed": true,
+        "error": null,
+        "chunks": 51,
+        "play_call_s": {
+          "min": 6.511399988085032e-05,
+          "median": 9.213500015903264e-05,
+          "max": 1.0085070839995751
+        },
+        "player_latency_s": {
+          "min": 0.199242,
+          "median": 1.237482,
+          "max": 1.695622
+        },
+        "metrics": [
+          {
+            "timestamp": "2026-12-25T14:16:44.858909+00:00",
+            "monotonic": 23625.713137284,
+            "pactl_sinks_s": 0.00455,
+            "pactl_sink_inputs_s": 0.004415,
+            "pactl_timed_out": false,
+            "rdp_latency_us": 0,
+            "rdp_configured_latency_us": 980000,
+            "sink_input_buffer_us": 1020000,
+            "sink_input_sink_us": 0,
+            "player_latency_s": 1.019127,
+            "q": {
+              "overrun_count": 0,
+              "underrun_count": 0,
+              "lines": []
+            },
+            "log_offset": 27
+          },
+          {
+            "timestamp": "2026-12-25T14:16:49.879249+00:00",
+            "monotonic": 23630.733480132,
+            "pactl_sinks_s": 0.004627,
+            "pactl_sink_inputs_s": 0.004273,
+            "pactl_timed_out": false,
+            "rdp_latency_us": 1000900,
+            "rdp_configured_latency_us": 980000,
+            "sink_input_buffer_us": 1020362,
+            "sink_input_sink_us": 992351,
+            "player_latency_s": 1.69625,
+            "q": {
+              "overrun_count": 0,
+              "underrun_count": 0,
+              "lines": []
+            },
+            "log_offset": 27
+          },
+          {
+            "timestamp": "2026-12-25T14:16:54.900394+00:00",
+            "monotonic": 23635.754625718,
+            "pactl_sinks_s": 0.004914,
+            "pactl_sink_inputs_s": 0.004042,
+            "pactl_timed_out": false,
+            "rdp_latency_us": 1010605,
+            "rdp_configured_latency_us": 980000,
+            "sink_input_buffer_us": 214602,
+            "sink_input_sink_us": 1010605,
+            "player_latency_s": 0.88961,
+            "q": {
+              "overrun_count": 0,
+              "underrun_count": 0,
+              "lines": []
+            },
+            "log_offset": 27
+          }
+        ],
+        "full_timings_json": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/wsl_playback_full.json",
+        "full_timings_csv": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/wsl_playback_full.csv"
+      },
+      "documents": {
+        "request": {
+          "variant": "wsl_smoke",
+          "run_id": "wsl_smoke-6c04741a47e5",
+          "seconds": 10,
+          "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+          "created": {
+            "utc": "2026-12-25T14:16:44.584743+00:00",
+            "monotonic": 23625.438977376
+          }
+        },
+        "playback_start": {
+          "variant": "wsl_smoke",
+          "run_id": "wsl_smoke-6c04741a47e5",
+          "started": {
+            "utc": "2026-12-25T14:16:44.705259+00:00",
+            "monotonic": 23625.559496894
+          }
+        },
+        "playback_done": {
+          "variant": "wsl_smoke",
+          "run_id": "wsl_smoke-6c04741a47e5",
+          "finished": {
+            "utc": "2026-12-25T14:16:55.860429+00:00",
+            "monotonic": 23636.714666684
+          },
+          "completed": true,
+          "error": null,
+          "chunks": 51
+        }
+      },
+      "initial_host_capture": {
+        "status": "done",
+        "invocation": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\valer\\git\\skull-assistant\\research\\bench\\wasapi_loopback.ps1 -Mode Capture -Variant wsl_smoke -WorkDir C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225 -ReadyTimeoutSec 600 -RequestTimeoutSec 600 -PlaybackTimeoutSec 120 -DrainSec 2",
+        "capture_start": {
+          "qpc": 3392795983368,
+          "utc": "2026-12-25T14:16:44.6080380Z",
+          "utc_ticks": 639338050046080380,
+          "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+          "capture_timestamps_csv": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture_timestamps.csv",
+          "loopback_started": true
+        },
+        "capture_stop": {
+          "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+          "capture_frames": 598560,
+          "capture_packets": 1247,
+          "capture_duration_s": 12.47,
+          "capture_discontinuities": 1,
+          "capture_silent_packets": 33,
+          "capture_timestamp_errors": 0,
+          "capture_channels": 2,
+          "capture_sample_rate": 48000,
+          "capture_format": "float32",
+          "stop": {
+            "qpc": 3392928898933,
+            "utc": "2026-12-25T14:16:57.8996264Z",
+            "utc_ticks": 639338050178996264
+          }
+        },
+        "observed": {
+          "playback_start_observed": {
+            "qpc": 3392797263672,
+            "utc": "2026-12-25T14:16:44.7361051Z",
+            "utc_ticks": 639338050047361051
+          },
+          "playback_done_observed": {
+            "qpc": 3392908861640,
+            "utc": "2026-12-25T14:16:55.8958551Z",
+            "utc_ticks": 639338050158958551
+          }
+        },
+        "marker_analysis": {
+          "markers": [
+            {
+              "start_s": 1.02,
+              "end_s": 1.27,
+              "duration_s": 0.25,
+              "max_ratio": 0.3283157957646052,
+              "grid_index": 0,
+              "grid_offset_s": 0.0,
+              "observed_qpc": 3392812062307.329
+            }
+          ],
+          "count": 1,
+          "expected_count": null,
+          "intervals_s": [],
+          "grid_indices": [
+            0
+          ],
+          "grid_offsets_s": [
+            0.0
+          ],
+          "missing_count": 0,
+          "missing_between_count": 0,
+          "missing_tail_count": 0,
+          "duplicate_count": 0,
+          "duplicate_interval_indices": [],
+          "drift_s": null,
+          "drift_ppm": null,
+          "fitted_period_s": null,
+          "expected_period_s": 25.800090702947845
+        },
+        "matching": {
+          "matched": [],
+          "missing_send_indices": [],
+          "latency_s": {
+            "count": 0
+          }
+        },
+        "clock_sync": null,
+        "recovered_analysis": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/capture_ok_wsl_smoke_initial_recovered.json",
+        "recovery_source": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/wsl_playback_full.json#runs.wsl_smoke.capture_result",
+        "raw_wav_state": "The duplicate capture truncated/overwrote wsl_smoke_capture.wav; the initial analysis survives in the embedded WSL result, but the initial WAV does not.",
+        "windows_mix_only": true
+      },
+      "duplicate_host_capture": {
+        "status": "failed",
+        "invocation": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:/Users/valer/git/skull-assistant/research/bench/wasapi_loopback.ps1 -Mode Capture -Variant wsl_smoke -WorkDir C:/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225 -ReadyTimeoutSec 30 -RequestTimeoutSec 30 -PlaybackTimeoutSec 180",
+        "capture_start": {
+          "qpc": 3392972438684,
+          "utc": "2026-12-25T14:17:02.2532511Z",
+          "utc_ticks": 639338050222532511,
+          "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+          "capture_timestamps_csv": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture_timestamps.csv",
+          "loopback_started": true
+        },
+        "capture_stop": {
+          "capture_wav": "C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\wsl_smoke_capture.wav",
+          "capture_frames": 0,
+          "capture_packets": 0,
+          "capture_duration_s": 0,
+          "capture_discontinuities": 0,
+          "capture_silent_packets": 0,
+          "capture_timestamp_errors": 0,
+          "capture_channels": 2,
+          "capture_sample_rate": 48000,
+          "capture_format": "float32",
+          "stop": {
+            "qpc": 3392992756875,
+            "utc": "2026-12-25T14:17:04.2853706Z",
+            "utc_ticks": 639338050242853706
+          }
+        },
+        "observed": {
+          "playback_start_observed": {
+            "qpc": 3392972649930,
+            "utc": "2026-12-25T14:17:02.2746448Z",
+            "utc_ticks": 639338050222746448
+          },
+          "playback_done_observed": {
+            "qpc": 3392972664909,
+            "utc": "2026-12-25T14:17:02.2766835Z",
+            "utc_ticks": 639338050222766835
+          }
+        },
+        "marker_analysis": {
+          "markers": [],
+          "count": 0,
+          "expected_count": null,
+          "intervals_s": [],
+          "grid_indices": [],
+          "grid_offsets_s": [],
+          "missing_count": 0,
+          "missing_between_count": 0,
+          "missing_tail_count": 0,
+          "duplicate_count": 0,
+          "duplicate_interval_indices": [],
+          "drift_s": null,
+          "drift_ppm": null,
+          "fitted_period_s": null,
+          "expected_period_s": 25.800090702947845
+        },
+        "failure": {
+          "status": "failed",
+          "variant": "wsl_smoke",
+          "timestamp": {
+            "qpc": 3393005299873,
+            "utc": "2026-12-25T14:17:05.5400307Z",
+            "utc_ticks": 639338050255400307
+          },
+          "message": "Offline marker analysis failed with exit code 3; see C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\capture_ok_wsl_smoke.json and failed_wsl_smoke.json",
+          "error_type": "System.Management.Automation.RuntimeException",
+          "exception_details": "System.Management.Automation.RuntimeException: Offline marker analysis failed with exit code 3; see C:\\Users\\valer\\AppData\\Local\\Temp\\skull-wasapi-long-20261225\\capture_ok_wsl_smoke.json and failed_wsl_smoke.json",
+          "script_stack_trace": "в Invoke-Analysis, C:\\Users\\valer\\git\\skull-assistant\\research\\bench\\wasapi_loopback.ps1: строка 1044\r\nв <ScriptBlock>, C:\\Users\\valer\\git\\skull-assistant\\research\\bench\\wasapi_loopback.ps1: строка 1181"
+        },
+        "analysis_path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/capture_ok_wsl_smoke.json",
+        "host_ready_path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-long-20261225/host_ready_wsl_smoke.json",
+        "effect": "failed.json aborted run_series while it waited for host_ready_wsl_none.json"
+      },
+      "initial_gate_passed": true,
+      "sequence_succeeded": false
+    },
+    "wsl_none": {
+      "status": "not_run",
+      "requested_s": 600,
+      "blocksize": null,
+      "request": {
+        "variant": "wsl_none",
+        "run_id": "wsl_none-60b70b53b5d5",
+        "seconds": 600,
+        "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "created": {
+          "utc": "2026-12-25T14:16:59.281762+00:00",
+          "monotonic": 23640.135997623
+        }
+      },
+      "host_ready_exists": false,
+      "playback_start_exists": false,
+      "playback_done_exists": false,
+      "capture_ok_exists": false,
+      "reason": "The duplicate smoke agent wrote failed.json before host_ready_wsl_none.json; no None playback or host capture occurred."
+    },
+    "wsl_50ms": {
+      "status": "not_run",
+      "requested_s": 600,
+      "blocksize": 1102,
+      "request_exists": false,
+      "reason": "The previous stage failed; run_series never created the 50 ms request."
+    }
+  },
+  "series_errors": [
+    "RuntimeError: shared failure: {'status': 'failed', 'variant': 'wsl_smoke', 'timestamp': {'qpc': 3393005299873, 'utc': '2026-12-25T14:17:05.5400307Z', 'utc_ticks': 639338050255400307}, 'message': 'Offline marker analysis failed with exit code 3; see C:\\\\Users\\\\valer\\\\AppData\\\\Local\\\\Temp\\\\skull-wasapi-long-20261225\\\\capture_ok_wsl_smoke.json and failed_wsl_smoke.json', 'error_type': 'System.Management.Automation.RuntimeException', 'exception_details': 'System.Management.Automation.RuntimeException: Offline marker analysis failed with exit code 3; see C:\\\\Users\\\\valer\\\\AppData\\\\Local\\\\Temp\\\\skull-wasapi-long-20261225\\\\capture_ok_wsl_smoke.json and failed_wsl_smoke.json', 'script_stack_trace': 'в Invoke-Analysis, C:\\\\Users\\\\valer\\\\git\\\\skull-assistant\\\\research\\\\bench\\\\wasapi_loopback.ps1: строка 1044\\r\\nв <ScriptBlock>, C:\\\\Users\\\\valer\\\\git\\\\skull-assistant\\\\research\\\\bench\\\\wasapi_loopback.ps1: строка 1181'}"
+  ],
+  "series_validation": {
+    "complete": false,
+    "missing": [
+      "wsl_50ms",
+      "wsl_none"
+    ],
+    "errors": {},
+    "completed": {
+      "wsl_smoke": true
+    }
+  },
+  "services": {
+    "initial": {
+      "skull-capture": {
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "skull-tts": {
+        "ActiveState": "active",
+        "SubState": "running"
+      }
+    },
+    "restoration": {
+      "restored_utc": "2026-12-25T14:17:05.644286+00:00",
+      "operations": [
+        {
+          "operation": "start",
+          "unit": "skull-capture",
+          "returncode": 0,
+          "stderr": ""
+        },
+        {
+          "operation": "start",
+          "unit": "skull-tts",
+          "returncode": 0,
+          "stderr": ""
+        }
+      ],
+      "final": {
+        "skull-capture": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-tts": {
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "environment": {
+        "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
+        "mute": {
+          "seconds": 0.234813,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Mute: no"
+        },
+        "pulse": {
+          "seconds": 0.004187,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 113\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
+        }
+      }
+    }
+  },
+  "offline_checks": {
+    "focused_pytest": {
+      "command": ".venv/bin/pytest tests/unit/test_wasapi_wsl_playback.py",
+      "passed": 16,
+      "failed": 0,
+      "duration_s": 0.18
+    },
+    "full_pytest": {
+      "command": ".venv/bin/pytest",
+      "passed": 627,
+      "failed": 0,
+      "duration_s": 1.72
+    },
+    "py_compile": {
+      "command": ".venv/bin/python -m py_compile research/bench/wasapi_wsl_playback.py",
+      "returncode": 0
+    },
+    "git_diff_check": {
+      "returncode": 0
+    }
+  },
+  "harness_contract_update": {
+    "file": "research/bench/wasapi_wsl_playback.py",
+    "reason": "The accepted Windows analyzer emits status=done for valid marker analysis; host_capture_ok now accepts done only when count>0 and missing/duplicates are zero.",
+    "regression_test": "test_capture_done_requires_valid_marker_analysis"
+  },
+  "remaining_hypotheses": [
+    "Long-duration WSL playback with blocksize=None and 50 ms remains untested in this new coordinated sequence.",
+    "The initial smoke validates only the Windows host mix; physical audibility and the Bluetooth link were not tested.",
+    "No send-to-loopback latency distribution is available for the initial WSL smoke because the WSL capture path did not provide direct send-marker events."
+  ]
+}

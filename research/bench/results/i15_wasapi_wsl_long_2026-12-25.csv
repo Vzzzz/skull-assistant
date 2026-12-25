@@ -1,0 +1,5 @@
+record,variant,status,requested_s,playback_wall_s,chunks,capture_frames,capture_duration_s,markers,missing,duplicates,capture_discontinuities,capture_timestamp_errors,reason
+initial_capture,wsl_smoke,done,10,11.051018295001995,51,598560,12.47,1,0,0,1,0,Initial host capture passed; embedded in wsl_playback_full.json
+duplicate_capture,wsl_smoke,failed,10,11.051018295001995,51,0,0,0,0,0,0,0,Offline marker analysis failed with exit code 3; see C:\Users\valer\AppData\Local\Temp\skull-wasapi-long-20261225\capture_ok_wsl_smoke.json and failed_wsl_smoke.json
+series,wsl_none,not_run,600,,,,,,,,,,The duplicate smoke agent wrote failed.json before host_ready_wsl_none.json; no None playback or host capture occurred.
+series,wsl_50ms,not_run,600,,,,,,,,,,The previous stage failed; run_series never created the 50 ms request.

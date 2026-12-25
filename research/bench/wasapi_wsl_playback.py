@@ -116,6 +116,10 @@ def wait_json(path, timeout_s, predicate=lambda data: True, clock=time.monotonic
 
 
 def host_capture_ok(data):
+    if data.get("status") == "done":
+        analysis = data.get("marker_analysis") or {}
+        return (analysis.get("count", 0) > 0 and analysis.get("missing_count") == 0
+                and analysis.get("duplicate_count") == 0)
     return data.get("ok") is True or data.get("success") is True or data.get("status") == "ok"
 
 
