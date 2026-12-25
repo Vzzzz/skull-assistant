@@ -1,0 +1,419 @@
+{
+  "task": "T-066-wasapi-active-wsl",
+  "created_utc": "2026-12-25T15:50:52.488267+00:00",
+  "base": "d87e73889d326b6f51abc66a6c641a7e665ee82e",
+  "branch": "feat/T-066-wasapi-wsl-active",
+  "overall_success": false,
+  "stop_reason": "NamedParameterNotFound: CaptureServiceState; the snapshotted wasapi_loopback.ps1 does not expose this parameter",
+  "long_runs_performed": false,
+  "live_dialogue_claimed": false,
+  "physical_audibility_claimed": false,
+  "requested_root": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3",
+  "shared_directory": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3/run",
+  "child_directory_reason": "The requested root already contained a failed preflight caused by missing source_ready.json; all root evidence is preserved and the actual series uses this fresh child.",
+  "source": {
+    "path": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3/run/source.wav",
+    "samples": 13653408,
+    "duration_s": 619.2021768707483,
+    "pcm_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+    "rate": 22050,
+    "channels": 1,
+    "sample_width": 2,
+    "copied_from": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/source.wav",
+    "synthesis_performed": false
+  },
+  "direct_evidence": {
+    "copied_from": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi/host_direct_done.json",
+    "replayed": false,
+    "status": "done",
+    "capture_duration_s": 600.35,
+    "markers": 24,
+    "missing": 0,
+    "duplicates": 0,
+    "median_send_to_loopback_s": 0.2718671783935547
+  },
+  "variants": {
+    "wsl_smoke": {
+      "status": "failed_before_playback",
+      "request": {
+        "variant": "wsl_smoke",
+        "run_id": "wsl_smoke-baa37aac45e2",
+        "seconds": 10,
+        "source_sha256": "a76d7e6db871da5115be011b7335c9524fb9a1b3139fb2191ad283065da2eb1b",
+        "created": {
+          "utc": "2026-12-25T15:43:28.850550+00:00",
+          "monotonic": 28829.704785734
+        }
+      },
+      "host_ready_exists": false,
+      "playback_start_exists": false,
+      "playback_done_exists": false,
+      "capture_ok_exists": false,
+      "mic_done_exists": false,
+      "failure": {
+        "status": "failed",
+        "variant": "wsl_smoke",
+        "timestamp": {
+          "utc": "2026-12-25T15:50:52.469089+00:00",
+          "monotonic": 29273.323325302
+        },
+        "stage": "host parameter binding before host_ready and before WSL playback",
+        "error": "NamedParameterNotFound: CaptureServiceState; the snapshotted wasapi_loopback.ps1 does not expose this parameter",
+        "fully_qualified_error_id": "NamedParameterNotFound,wasapi_loopback.ps1",
+        "host_exit_code": 1,
+        "invocation": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3/run/agent_snapshot/wasapi_loopback.ps1 -Mode Capture -Variant wsl_smoke -WorkDir C:/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3/run -CaptureServiceState active -ReadyTimeoutSec 600 -RequestTimeoutSec 60 -PlaybackTimeoutSec 120 -DrainSec 2",
+        "script_sha256": "eab1af386c6f495a6bc5cd9f8412bb23192fe4243f742a4fb498c17182610725",
+        "host_ready_exists": false,
+        "playback_start_exists": false,
+        "playback_done_exists": false,
+        "capture_ok_exists": false,
+        "mic_done_exists": false,
+        "external_wait_timeout_s": 240,
+        "wsl_wait_cancelled": true,
+        "restoration": "manual bounded restore-active after cancellation"
+      }
+    },
+    "wsl_50ms": {
+      "status": "not_run",
+      "requested_s": 600,
+      "blocksize": 1102,
+      "reason": "The smoke host invocation failed before readiness; no 50 ms request was created."
+    },
+    "wsl_none": {
+      "status": "not_run",
+      "requested_s": 600,
+      "blocksize": null,
+      "reason": "The smoke host invocation failed before readiness; no None request was created."
+    }
+  },
+  "service_contract": {
+    "initial": {
+      "created_utc": "2026-12-25T15:42:48.159231+00:00",
+      "units": {
+        "skull.target": {
+          "ActiveState": "active",
+          "SubState": "active"
+        },
+        "skull-capture": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-wakeword": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-stt": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-brain": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-tts": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-llm": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-embed": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-dispatcher": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-vision": {
+          "ActiveState": "activating",
+          "SubState": "auto-restart"
+        }
+      },
+      "environment": {
+        "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
+        "mute": {
+          "seconds": 0.004956,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Mute: no"
+        },
+        "pulse": {
+          "seconds": 0.004085,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 615\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
+        }
+      },
+      "initial_mic_last_id": "b'1798213368556-0'"
+    },
+    "capture_only": {
+      "created_utc": "2026-12-25T15:42:49.935961+00:00",
+      "initial": {
+        "created_utc": "2026-12-25T15:42:48.159231+00:00",
+        "units": {
+          "skull.target": {
+            "ActiveState": "active",
+            "SubState": "active"
+          },
+          "skull-capture": {
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "skull-wakeword": {
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "skull-stt": {
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "skull-brain": {
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "skull-tts": {
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "skull-llm": {
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "skull-embed": {
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "skull-dispatcher": {
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "skull-vision": {
+            "ActiveState": "activating",
+            "SubState": "auto-restart"
+          }
+        },
+        "environment": {
+          "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
+          "mute": {
+            "seconds": 0.004956,
+            "returncode": 0,
+            "timed_out": false,
+            "text": "Mute: no"
+          },
+          "pulse": {
+            "seconds": 0.004085,
+            "returncode": 0,
+            "timed_out": false,
+            "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 615\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
+          }
+        },
+        "initial_mic_last_id": "b'1798213368556-0'"
+      },
+      "operations": [
+        {
+          "argv": [
+            "systemctl",
+            "--user",
+            "stop",
+            "skull.target"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "seconds": 0.005284845999995014
+        },
+        {
+          "argv": [
+            "systemctl",
+            "--user",
+            "start",
+            "skull-capture"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "seconds": 0.03255330799947842
+        }
+      ],
+      "current": {
+        "skull.target": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-capture": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-wakeword": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-stt": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-brain": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-tts": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-llm": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-embed": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-dispatcher": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        },
+        "skull-vision": {
+          "ActiveState": "inactive",
+          "SubState": "dead"
+        }
+      },
+      "environment": {
+        "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=inactive skull-brain=inactive\n  embed          resident   skull-embed=inactive\n  stt            resident   skull-stt=inactive\n  tts            resident   skull-tts=inactive\n  vision         resident   skull-vision=inactive\n  wakeword       resident   never_evict skull-wakeword=inactive",
+        "mute": {
+          "seconds": 0.006579,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Mute: no"
+        },
+        "pulse": {
+          "seconds": 0.003713,
+          "returncode": 0,
+          "timed_out": false,
+          "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 618\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
+        }
+      },
+      "capture_first_new_id": "b'1798213368586-0'"
+    },
+    "restoration": {
+      "restored_utc": "2026-12-25T15:48:36.640948+00:00",
+      "operations": [
+        {
+          "argv": [
+            "systemctl",
+            "--user",
+            "start",
+            "skull.target"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "seconds": 0.061313415000768146
+        }
+      ],
+      "final": {
+        "skull.target": {
+          "ActiveState": "active",
+          "SubState": "active"
+        },
+        "skull-capture": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-wakeword": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-stt": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-brain": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-tts": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-llm": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-embed": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-dispatcher": {
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "skull-vision": {
+          "ActiveState": "activating",
+          "SubState": "auto-restart"
+        }
+      },
+      "health": {
+        "environment": {
+          "mode": "mode:current A; transition None; skull-llm holds b'A'\n  audio_capture  resident   skull-capture=active\n  brain          resident   skull-llm=active skull-brain=active\n  embed          resident   skull-embed=active\n  stt            resident   skull-stt=active\n  tts            resident   skull-tts=active\n  vision         resident   skull-vision=activating\n  wakeword       resident   never_evict skull-wakeword=active",
+          "mute": {
+            "seconds": 0.005447,
+            "returncode": 0,
+            "timed_out": false,
+            "text": "Mute: no"
+          },
+          "pulse": {
+            "seconds": 0.005823,
+            "returncode": 0,
+            "timed_out": false,
+            "text": "Server String: unix:/mnt/wslg/PulseServer\nLibrary Protocol Version: 35\nServer Protocol Version: 35\nIs Local: yes\nClient Index: 622\nTile Size: 65472\nUser Name: wslg\nHost Name: LAPTOP-UVLAM3Q7\nServer Name: pulseaudio\nServer Version: 17.0-25-gc3305\nDefault Sample Specification: s16le 2ch 44100Hz\nDefault Channel Map: front-left,front-right\nDefault Sink: RDPSink\nDefault Source: RDPSource\nCookie: 6387:6fc6"
+          }
+        },
+        "redis_ping": true,
+        "states_match_initial_active_intent": true,
+        "capture_new_id": "b'1798213716640-0'"
+      },
+      "errors": []
+    }
+  },
+  "offline_checks": {
+    "focused_pytest": {
+      "command": ".venv/bin/pytest tests/unit/test_wasapi_active_wsl.py tests/unit/test_wasapi_wsl_playback.py",
+      "passed": 29,
+      "failed": 0,
+      "duration_s": 0.35
+    },
+    "full_pytest": {
+      "command": "run from a temporary /mnt/c copy of the current worktree so native PowerShell guard tests can resolve their script",
+      "passed": 661,
+      "failed": 0,
+      "duration_s": 14.5,
+      "note": "The same copy also exercised the two native guard tests; no unrelated test files were changed."
+    },
+    "py_compile": {
+      "command": ".venv/bin/python -m py_compile research/bench/wasapi_active_wsl.py",
+      "returncode": 0
+    },
+    "git_diff_check": {
+      "returncode": 0
+    }
+  },
+  "failure_history": {
+    "preflight_root": [
+      "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3/failed.json",
+      "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3/failed_wsl_smoke.json",
+      "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3/failed_wsl_smoke_active.json",
+      "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3/verification_active_host.json"
+    ],
+    "current_failure": "/mnt/c/Users/valer/AppData/Local/Temp/skull-wasapi-active-20261225-r3/run/failed.json"
+  },
+  "remaining_hypotheses": [
+    "No WSL playback occurred, so active-capture playback, reverse-order long-run stability and blocksize comparisons remain untested.",
+    "No mic recorder started, so audio:mic continuity and marker visibility have no measurement in this attempt.",
+    "A compatible Windows agent exposing CaptureServiceState and its readiness contract must be snapshotted and verified before a fresh run directory is used."
+  ]
+}
